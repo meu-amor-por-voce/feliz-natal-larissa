@@ -2,41 +2,43 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#050914">
+<meta name="color-scheme" content="dark">
 <title>Feliz Natal, Larissa ❄️</title>
 <meta name="description" content="Uma mensagem especial de Natal feita com carinho para a Larissa.">
 <meta name="author" content="Thalyson">
+<meta property="og:title" content="Feliz Natal, Larissa ❄️">
+<meta property="og:description" content="Uma mensagem especial de Natal feita com carinho.">
 
 <!-- ============================================================
-     ▼▼▼  PERSONALIZAÇÃO  ▼▼▼
+     PERSONALIZAÇÃO
      ============================================================ -->
 <script>
-  window.CONFIG = {
-    NOME_DELA: "Larissa",
-    MENSAGEM_1:
-      "Larissa,\n" +
-      "este primeiro presente é um abraço bem apertado.\n" +
-      "Que o seu Natal seja doce como você,\n" +
-      "e que a sua alegria contagie quem estiver por perto. 🎄❤️",
-    MENSAGEM_2:
-      "Este segundo presente é um pedido:\n" +
-      "que o ano que vem te traga tudo o que você sonha,\n" +
-      "que cada plano dê certo,\n" +
-      "e que eu possa estar ao seu lado pra ver tudo acontecer. ✨",
-    MENSAGEM_3:
-      "Larissa,\n" +
-      "você é o meu presente favorito,\n" +
-      "todos os dias do ano. 🎁❤️",
-    ASSINATURA: "Com todo o meu amor,\nThalyson",
-    TOCAR_MUSICA: true
-  };
+window.CONFIG = Object.freeze({
+  NOME_DELA: "Larissa",
+  MENSAGEM_1:
+    "Larissa,\n" +
+    "este primeiro presente é um abraço bem apertado.\n" +
+    "Que o seu Natal seja doce como você,\n" +
+    "e que a sua alegria contagie quem estiver por perto. 🎄❤️",
+  MENSAGEM_2:
+    "Este segundo presente é um pedido:\n" +
+    "que o ano que vem te traga tudo o que você sonha,\n" +
+    "que cada plano dê certo,\n" +
+    "e que eu possa estar ao seu lado pra ver tudo acontecer. ✨",
+  MENSAGEM_3:
+    "Larissa,\n" +
+    "você é o meu presente favorito,\n" +
+    "todos os dias do ano. 🎁❤️",
+  ASSINATURA: "Com todo o meu amor,\nThalyson",
+  TOCAR_MUSICA: true
+});
 </script>
-<!-- ▲▲▲ FIM DA PERSONALIZAÇÃO ▲▲▲ -->
 
 <style>
 /* ============================================================
-   1. RESET & BASE
+   1. RESET & TOKENS
    ============================================================ */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -46,53 +48,99 @@
 }
 
 :root {
-  --azul-noite:      #050914;
-  --azul-profundo:   #0a1428;
-  --azul-meio:       #13294b;
-  --dourado:         #f5c842;
-  --dourado-claro:   #ffe680;
-  --branco-gelo:     #e8f0ff;
-  --branco-suave:    #c9d6ee;
-  --fonte-titulo: 'Georgia', 'Times New Roman', serif;
-  --fonte-corpo:  'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ink:            #050914;
+  --ink-deep:       #020510;
+  --ink-mid:        #0a1428;
+  --ink-blue:       #13294b;
+
+  --gold:           #f5c842;
+  --gold-bright:    #ffe680;
+  --gold-warm:      #ffedb0;
+  --gold-deep:      #c9a030;
+
+  --ice:            #e8f0ff;
+  --ice-soft:       #c9d6ee;
+  --ice-faint:      rgba(232, 240, 255, 0.55);
+
+  --green-pine:     #1c6b34;
+  --green-fresh:    #2a9549;
+
+  --font-serif:     'Cormorant Garamond', 'Playfair Display',
+                    'Georgia', 'Times New Roman', serif;
+  --font-sans:      'Inter', 'Segoe UI', system-ui, -apple-system,
+                    'Helvetica Neue', sans-serif;
+
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 html, body {
   width: 100%;
   min-height: 100%;
   overflow-x: hidden;
-  background: var(--azul-noite);
-  color: var(--branco-gelo);
-  font-family: var(--fonte-corpo);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background: var(--ink-deep);
+  color-scheme: dark;
 }
 
 body {
-  position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 50% -20%, #1a3a6b 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 110%, #0d2a1a 0%, transparent 60%),
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgba(26, 58, 107, 0.75) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 108%, rgba(13, 42, 26, 0.65) 0%, transparent 62%),
     linear-gradient(180deg,
       #020510 0%,
-      #050914 25%,
-      #0a1428 60%,
-      #102542 100%);
+      #050914 24%,
+      #0a1428 58%,
+      #0d1e36 100%);
   background-attachment: fixed;
+  color: var(--ice);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  position: relative;
+  isolation: isolate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse at 50% 45%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.35) 100%);
 }
 
 /* ============================================================
-   2. CANVAS FULL-SCREEN
+   2. CANVAS EM CAMADAS
    ============================================================ */
-#canvas-fundo,
-#canvas-neve,
-#canvas-fogos {
+canvas[data-layer] {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -100,105 +148,121 @@ body {
   pointer-events: none;
   display: block;
 }
-
-#canvas-fundo  { z-index: 1; }
-#canvas-neve   { z-index: 5; }
-#canvas-fogos  { z-index: 8; }
+canvas[data-layer="stars"]      { z-index: 1; }
+canvas[data-layer="snow"]       { z-index: 5; }
+canvas[data-layer="fireworks"]  { z-index: 8; }
 
 /* ============================================================
-   3. WRAPPER DE CONTEÚDO
+   3. LAYOUT PRINCIPAL
    ============================================================ */
-.conteudo {
+.page {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 960px;
-  padding: 40px 24px 80px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px) clamp(60px, 9vw, 100px);
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: clamp(24px, 4vw, 40px);
   text-align: center;
-  gap: 44px;
 }
 
 /* ============================================================
    4. CABEÇALHO
    ============================================================ */
-.cabecalho {
+.header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  animation: flutuarEntrada 2.2s cubic-bezier(.22,.9,.28,1) both;
+  gap: var(--space-4);
+  animation: enterFadeUp 1.4s var(--ease-out) both;
 }
 
-.saudacao {
-  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--branco-suave);
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.4vw, 0.85rem);
   font-weight: 500;
-  opacity: 0.85;
-  padding-left: 0.35em;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ice-soft);
+  opacity: 0.78;
+  padding-left: 0.42em;
 }
 
-.titulo-principal {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(2.6rem, 8vw, 5.2rem);
+.title {
+  font-family: var(--font-serif);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 0.02em;
+  font-style: normal;
+  font-size: clamp(2.4rem, 7.2vw, 4.8rem);
+  line-height: 1.04;
+  letter-spacing: 0.005em;
   text-align: center;
   background: linear-gradient(180deg,
-    #fff9e0 0%,
-    var(--dourado-claro) 35%,
-    var(--dourado) 65%,
-    #c9a030 100%);
+    #fffdf0 0%,
+    var(--gold-warm) 22%,
+    var(--gold-bright) 42%,
+    var(--gold) 68%,
+    var(--gold-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgba(245, 200, 66, 0.55))
-          drop-shadow(0 0 44px rgba(245, 200, 66, 0.25));
-  animation: brilharTitulo 4s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 18px rgba(245, 200, 66, 0.45))
+    drop-shadow(0 0 42px rgba(245, 200, 66, 0.22));
+  animation: titleShimmer 4.4s ease-in-out infinite;
 }
 
-.titulo-principal .emoji {
+.title-name {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.title-rest {
+  display: block;
+}
+
+.title-tree {
   -webkit-text-fill-color: initial;
   color: initial;
-  font-size: 0.85em;
-  filter: drop-shadow(0 0 14px rgba(255,255,255,0.7));
+  font-size: 0.82em;
   display: inline-block;
-  animation: balancarLeve 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.65));
+  animation: gentleSway 3.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
 }
 
-.linha-dourada {
-  width: min(280px, 70vw);
-  height: 2px;
+.gold-divider {
+  width: clamp(200px, 34vw, 300px);
+  height: 1.5px;
   border: 0;
   background: linear-gradient(90deg,
     transparent 0%,
-    var(--dourado) 20%,
-    var(--dourado-claro) 50%,
-    var(--dourado) 80%,
+    rgba(245, 200, 66, 0.35) 18%,
+    var(--gold) 45%,
+    var(--gold-bright) 52%,
+    var(--gold) 59%,
+    rgba(245, 200, 66, 0.35) 82%,
     transparent 100%);
-  box-shadow: 0 0 12px rgba(245,200,66,0.7);
-  margin-top: 4px;
+  box-shadow: 0 0 14px rgba(245, 200, 66, 0.65);
+  border-radius: var(--radius-full);
 }
 
 /* ============================================================
-   5. ÁRVORE DE NATAL (canvas realista + estrela + pisca-pisca)
+   5. CENA DA ÁRVORE
    ============================================================ */
-.cena-arvore {
+.tree-scene {
   position: relative;
-  width: 520px;
-  max-width: 92vw;
-  height: 620px;
-  margin: 8px auto 0;
-  animation: flutuarEntrada 2.4s 0.3s cubic-bezier(.22,.9,.28,1) both;
-  filter: drop-shadow(0 16px 46px rgba(0,0,0,0.6));
+  width: clamp(320px, 78vw, 520px);
+  aspect-ratio: 520 / 620;
+  margin: clamp(8px, 2vw, 20px) auto 0;
+  animation: enterFadeUp 1.6s 0.15s var(--ease-out) both;
 }
 
-#canvas-arvore {
+#treeCanvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -208,177 +272,200 @@ body {
   pointer-events: none;
 }
 
-/* Brilho quente atrás da árvore */
-.cena-arvore::before {
+.tree-scene::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: 46%;
-  width: 680px;
-  height: 680px;
-  max-width: 150vw;
-  max-height: 150vw;
+  top: 44%;
+  width: 132%;
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle,
-    rgba(255, 220, 110, 0.22) 0%,
-    rgba(245, 200, 66, 0.08) 36%,
-    transparent 70%);
+    rgba(255, 214, 96, 0.22) 0%,
+    rgba(245, 200, 66, 0.09) 32%,
+    rgba(245, 200, 66, 0.02) 55%,
+    transparent 72%);
   filter: blur(10px);
   pointer-events: none;
-  animation: pulsarLuz 4s ease-in-out infinite;
+  animation: glowBreathe 4.6s ease-in-out infinite;
   z-index: 0;
 }
 
 /* ============================================================
-   ESTRELA NO TOPO — maior, mais detalhada e mais brilhante
+   6. ESTRELA (SVG)
    ============================================================ */
-.estrela-topo {
+.star {
   position: absolute;
-  top: -26px;
+  top: -6%;
   left: 50%;
   transform: translateX(-50%);
-  width: 128px;
-  height: 128px;
+  width: clamp(72px, 19%, 128px);
+  aspect-ratio: 1;
   z-index: 6;
   pointer-events: none;
-  animation: girarEstrela 12s linear infinite,
-             pulsarEstrela 2.2s ease-in-out infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 245, 200, 0.95))
-          drop-shadow(0 0 26px rgba(255, 213, 74, 0.85))
-          drop-shadow(0 0 62px rgba(255, 190, 40, 0.62));
+  animation: starSpin 24s linear infinite;
 }
 
-.estrela-topo svg {
+.star svg {
   width: 100%;
   height: 100%;
   display: block;
   overflow: visible;
+  animation: starPulse 3s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 245, 200, 0.95))
+    drop-shadow(0 0 22px rgba(255, 213, 74, 0.85))
+    drop-shadow(0 0 56px rgba(255, 190, 40, 0.58));
 }
 
 /* ============================================================
-   PISCA-PISCA ESPALHADO (ARCO-ÍRIS + DESSINCRONIZADO)
+   7. PISCA-PISCA (ARCO-ÍRIS, ESPALHADO, DESSINCRONIZADO)
    ============================================================ */
-.luzes-container {
+.lights-layer {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
 }
 
-.luz {
+.light {
+  --hue: 0;
   position: absolute;
-  width: 13px;
-  height: 13px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   will-change: transform, opacity, filter;
-  background: radial-gradient(circle,
-    #ffffff 0%,
-    #ffffff 20%,
-    var(--luz-cor, #ffe680) 55%,
-    var(--luz-escura, #c9a030) 100%);
+
+  background:
+    radial-gradient(circle at 32% 28%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.55) 14%,
+      rgba(255, 255, 255, 0.12) 32%,
+      transparent 48%),
+    radial-gradient(circle at 50% 50%,
+      hsl(var(--hue) 100% 68%) 0%,
+      hsl(var(--hue) 95%  55%) 55%,
+      hsl(var(--hue) 85%  35%) 100%);
+
   box-shadow:
-    0 0 8px var(--luz-cor, #ffe680),
-    0 0 20px var(--luz-cor, #ffe680),
-    0 0 38px var(--luz-brilho, rgba(255,230,128,0.65));
+    0 0 5px  hsl(var(--hue) 100% 65%),
+    0 0 12px hsl(var(--hue) 100% 58%),
+    0 0 26px hsl(var(--hue) 95%  55% / 0.75),
+    0 0 52px hsl(var(--hue) 95%  50% / 0.35);
+
+  animation-name: lightBlink, lightHue;
+  animation-timing-function: ease-in-out, linear;
+  animation-iteration-count: infinite, infinite;
 }
 
-.luz.luz-grande {
-  width: 17px;
-  height: 17px;
-}
+.light--small  { width: 10px; height: 10px; }
+.light--medium { width: 13px; height: 13px; }
+.light--large  { width: 16px; height: 16px; }
 
-.luz::after {
+.light::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 5px;
-  height: 5px;
+  top: 34%;
+  left: 34%;
+  width: 22%;
+  height: 22%;
   border-radius: 50%;
-  transform: translate(-50%, -50%);
   background: #ffffff;
-  box-shadow: 0 0 6px #ffffff;
+  box-shadow: 0 0 5px #ffffff, 0 0 10px rgba(255, 255, 255, 0.8);
   opacity: 0.95;
 }
 
 /* ============================================================
-   6. PRESENTES
+   8. PRESENTES
    ============================================================ */
-.cena-presentes {
-  position: relative;
-  width: 100%;
-  max-width: 620px;
-  min-height: 130px;
+.presents-scene {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 26px;
+  gap: clamp(14px, 3.5vw, 28px);
   flex-wrap: wrap;
-  margin-top: -6px;
-  animation: flutuarEntrada 2.6s 0.6s cubic-bezier(.22,.9,.28,1) both;
+  margin-top: -8px;
+  animation: enterFadeUp 1.8s 0.3s var(--ease-out) both;
 }
 
-.presente {
+.present {
   position: relative;
   cursor: pointer;
-  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
-  animation: balancarLeve 5s ease-in-out infinite;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  transition:
+    transform 0.4s var(--ease-bounce),
+    filter 0.4s var(--ease-out);
+  animation: gentleBob 5.4s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
 }
 
-.presente:nth-child(1) { animation-delay: 0.0s; }
-.presente:nth-child(2) { animation-delay: 1.2s; }
-.presente:nth-child(3) { animation-delay: 0.6s; }
+.present:nth-child(1) { animation-delay: 0s; }
+.present:nth-child(2) { animation-delay: 1.1s; }
+.present:nth-child(3) { animation-delay: 0.55s; }
 
-.presente:hover { transform: translateY(-10px) scale(1.06); }
-.presente:active { transform: translateY(-4px) scale(0.98); }
+.present:hover {
+  transform: translateY(-10px) scale(1.07);
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
+}
 
-.presente .caixa {
+.present:active {
+  transform: translateY(-3px) scale(0.97);
+  transition-duration: 0.15s;
+}
+
+.present:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 6px;
+  border-radius: var(--radius-md);
+}
+
+.present-box {
   position: relative;
-  width: 92px;
-  height: 78px;
-  border-radius: 6px;
+  width: clamp(64px, 15vw, 92px);
+  aspect-ratio: 92 / 78;
+  border-radius: var(--radius-sm);
+  overflow: visible;
   box-shadow:
-    inset -8px -8px 18px rgba(0,0,0,0.35),
-    inset 6px 6px 14px rgba(255,255,255,0.18),
-    0 10px 26px rgba(0,0,0,0.5);
+    inset -8px -8px 18px rgba(0, 0, 0, 0.38),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-.presente.p1 .caixa { background: linear-gradient(135deg, #d92b2b 0%, #8b1414 100%); }
-.presente.p2 .caixa { background: linear-gradient(135deg, #2a9549 0%, #145a2a 100%); }
-.presente.p3 .caixa { background: linear-gradient(135deg, #4a9ee0 0%, #1e5a8b 100%); }
+.present[data-present="1"] .present-box {
+  background: linear-gradient(135deg, #d92b2b 0%, #8b1414 100%);
+}
+.present[data-present="2"] .present-box {
+  background: linear-gradient(135deg, #2a9549 0%, #145a2a 100%);
+}
+.present[data-present="3"] .present-box {
+  background: linear-gradient(135deg, #4a9ee0 0%, #1e5a8b 100%);
+}
 
-.presente .tampa {
+.present-lid {
   position: absolute;
   top: -10px;
   left: -6px;
-  width: calc(100% + 12px);
+  right: -6px;
   height: 18px;
   border-radius: 5px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.presente.p1 .tampa { background: linear-gradient(180deg, #ff4545 0%, #b71c1c 100%); }
-.presente.p2 .tampa { background: linear-gradient(180deg, #38b85c 0%, #1a7038 100%); }
-.presente.p3 .tampa { background: linear-gradient(180deg, #6cb8f0 0%, #2a72b0 100%); }
-
-.presente::after {
-  content: "";
-  position: absolute;
-  top: -16px;
-  left: 2px;
-  right: 2px;
-  height: 12px;
-  background: linear-gradient(180deg,
-    rgba(255,255,255,0.95) 0%,
-    rgba(240,248,255,0.65) 55%,
-    transparent 100%);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  filter: blur(0.8px);
-  pointer-events: none;
-  z-index: 4;
+.present[data-present="1"] .present-lid {
+  background: linear-gradient(180deg, #ff4545 0%, #b71c1c 100%);
+}
+.present[data-present="2"] .present-lid {
+  background: linear-gradient(180deg, #38b85c 0%, #1a7038 100%);
+}
+.present[data-present="3"] .present-lid {
+  background: linear-gradient(180deg, #6cb8f0 0%, #2a72b0 100%);
 }
 
-.presente .fita-v {
+.present-ribbon-v {
   position: absolute;
   top: -10px;
   left: 50%;
@@ -386,1955 +473,2140 @@ body {
   width: 16px;
   height: calc(100% + 10px);
   background: linear-gradient(180deg,
-    var(--dourado-claro) 0%,
-    var(--dourado) 50%,
+    var(--gold-bright) 0%,
+    var(--gold) 50%,
     #b8901e 100%);
-  box-shadow: 0 0 10px rgba(245,200,66,0.55);
+  box-shadow:
+    0 0 8px rgba(245, 200, 66, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   z-index: 2;
 }
 
-.presente .fita-h {
+.present-ribbon-h {
   position: absolute;
   top: 50%;
   left: -6px;
+  right: -6px;
+  height: 13px;
   transform: translateY(-50%);
-  width: calc(100% + 12px);
-  height: 14px;
   background: linear-gradient(90deg,
-    var(--dourado-claro) 0%,
-    var(--dourado) 50%,
+    var(--gold-bright) 0%,
+    var(--gold) 50%,
     #b8901e 100%);
-  box-shadow: 0 0 10px rgba(245,200,66,0.55);
+  box-shadow: 0 0 8px rgba(245, 200, 66, 0.6);
   z-index: 2;
 }
 
-.presente .laco {
+.present-bow {
   position: absolute;
   top: -20px;
   left: 50%;
   transform: translateX(-50%);
   width: 30px;
-  height: 20px;
+  height: 18px;
   z-index: 3;
+  pointer-events: none;
 }
-.presente .laco::before,
-.presente .laco::after {
+.present-bow::before,
+.present-bow::after {
   content: "";
   position: absolute;
   top: 0;
-  width: 16px;
-  height: 20px;
-  border-radius: 50% 50% 50% 0;
-  background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
-  box-shadow: 0 0 10px rgba(245,200,66,0.7);
+  width: 15px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  box-shadow: 0 0 9px rgba(245, 200, 66, 0.75);
 }
-.presente .laco::before {
+.present-bow::before {
   left: 0;
-  transform: rotate(-15deg);
   border-radius: 50% 50% 0 50%;
+  transform: rotate(-14deg);
 }
-.presente .laco::after {
+.present-bow::after {
   right: 0;
-  transform: rotate(15deg);
   border-radius: 50% 50% 50% 0;
+  transform: rotate(14deg);
 }
 
-.presente .dica {
+.present::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 6%;
+  right: 6%;
+  height: 13px;
+  background:
+    radial-gradient(ellipse at 25% 70%, rgba(255,255,255,0.95) 0%, transparent 60%),
+    radial-gradient(ellipse at 65% 60%, rgba(255,255,255,0.95) 0%, transparent 60%),
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(240, 248, 255, 0.72) 55%,
+      transparent 100%);
+  border-radius: 50% 50% 20% 20% / 100% 100% 15% 15%;
+  filter: blur(0.6px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.present-hint {
   position: absolute;
   bottom: -26px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--dourado-claro);
-  opacity: 0;
-  white-space: nowrap;
-  transition: opacity 0.35s ease;
-  text-shadow: 0 0 8px rgba(245,200,66,0.7);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
   font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(245, 200, 66, 0.85);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  pointer-events: none;
+}
+.present:hover .present-hint,
+.present:focus-visible .present-hint {
+  opacity: 1;
 }
 
-.presente:hover .dica { opacity: 1; }
-
 /* ============================================================
-   7. OVERLAY DA MENSAGEM
+   9. DIÁLOGO DE MENSAGEM
    ============================================================ */
-.overlay-mensagem {
+.dialog-overlay {
   position: fixed;
   inset: 0;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: clamp(16px, 4vw, 32px);
   background: radial-gradient(ellipse at center,
     rgba(5, 9, 20, 0.82) 0%,
     rgba(2, 5, 12, 0.96) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.7s ease, visibility 0.7s ease;
+  transition:
+    opacity 0.45s var(--ease-out),
+    visibility 0s 0.45s;
 }
 
-.overlay-mensagem.ativa {
+.dialog-overlay.is-open {
   opacity: 1;
   visibility: visible;
+  transition:
+    opacity 0.45s var(--ease-out),
+    visibility 0s 0s;
 }
 
-.cartao-mensagem {
+.dialog-card {
   position: relative;
-  max-width: 720px;
+  max-width: 680px;
   width: 100%;
-  padding: 56px 44px 48px;
-  border-radius: 22px;
-  background: linear-gradient(160deg,
-    rgba(20, 42, 75, 0.92) 0%,
-    rgba(10, 20, 40, 0.95) 100%);
-  border: 1.5px solid rgba(245, 200, 66, 0.35);
+  padding: clamp(32px, 6vw, 52px) clamp(24px, 5vw, 44px) clamp(30px, 5vw, 42px);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(160deg,
+      rgba(24, 48, 82, 0.94) 0%,
+      rgba(12, 22, 42, 0.96) 100%);
+  border: 1.5px solid rgba(245, 200, 66, 0.28);
   box-shadow:
-    0 0 0 1px rgba(245, 200, 66, 0.15),
-    0 30px 80px rgba(0, 0, 0, 0.7),
-    0 0 90px rgba(245, 200, 66, 0.2),
+    0 0 0 1px rgba(245, 200, 66, 0.12),
+    0 34px 90px rgba(0, 0, 0, 0.72),
+    0 0 90px rgba(245, 200, 66, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: scale(0.86) translateY(30px);
+  transform: scale(0.88) translateY(24px);
   opacity: 0;
-  transition: transform 0.8s cubic-bezier(.22,.9,.28,1) 0.15s,
-              opacity 0.7s ease 0.15s;
+  transition:
+    transform 0.7s var(--ease-out) 0.1s,
+    opacity 0.55s var(--ease-out) 0.1s;
+  overflow: hidden;
 }
 
-.overlay-mensagem.ativa .cartao-mensagem {
+.dialog-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+  opacity: 0.85;
+}
+
+.dialog-overlay.is-open .dialog-card {
   transform: scale(1) translateY(0);
   opacity: 1;
 }
 
-.cartao-mensagem::before,
-.cartao-mensagem::after {
-  content: "❄";
+.dialog-card::after {
+  content: "";
   position: absolute;
-  font-size: 1.2rem;
-  color: var(--dourado);
-  opacity: 0.85;
-  filter: drop-shadow(0 0 8px var(--dourado));
-}
-.cartao-mensagem::before { top: 18px; left: 22px; }
-.cartao-mensagem::after  { bottom: 18px; right: 22px; }
-
-.titulo-cartao {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
-  color: var(--dourado-claro);
-  margin-bottom: 8px;
-  text-shadow: 0 0 20px rgba(245,200,66,0.55);
-  letter-spacing: 0.02em;
+  top: 16px;
+  left: 18px;
+  width: 22px;
+  height: 22px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c842' stroke-width='1.2' stroke-linecap='round' opacity='0.85'><g transform='translate(12,12)'><line x1='0' y1='-10' x2='0' y2='10'/><line x1='-10' y1='0' x2='10' y2='0'/><line x1='-7' y1='-7' x2='7' y2='7'/><line x1='-7' y1='7' x2='7' y2='-7'/><circle cx='0' cy='-8' r='1.6' fill='%23f5c842'/><circle cx='0' cy='8' r='1.6' fill='%23f5c842'/><circle cx='-8' cy='0' r='1.6' fill='%23f5c842'/><circle cx='8' cy='0' r='1.6' fill='%23f5c842'/></g></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 6px var(--gold));
 }
 
-.subtitulo-cartao {
-  font-size: 0.86rem;
-  letter-spacing: 0.4em;
+.dialog-card .dialog-flake {
+  position: absolute;
+  bottom: 16px;
+  right: 18px;
+  width: 22px;
+  height: 22px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c842' stroke-width='1.2' stroke-linecap='round' opacity='0.85'><g transform='translate(12,12)'><line x1='0' y1='-10' x2='0' y2='10'/><line x1='-10' y1='0' x2='10' y2='0'/><line x1='-7' y1='-7' x2='7' y2='7'/><line x1='-7' y1='7' x2='7' y2='-7'/><circle cx='0' cy='-8' r='1.6' fill='%23f5c842'/><circle cx='0' cy='8' r='1.6' fill='%23f5c842'/><circle cx='-8' cy='0' r='1.6' fill='%23f5c842'/><circle cx='8' cy='0' r='1.6' fill='%23f5c842'/></g></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 6px var(--gold));
+  pointer-events: none;
+}
+
+.dialog-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4.2vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--gold-bright);
+  text-shadow: 0 0 22px rgba(245, 200, 66, 0.55);
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+
+.dialog-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: var(--branco-suave);
-  opacity: 0.7;
-  padding-left: 0.4em;
-  margin-bottom: 30px;
+  color: var(--ice-soft);
+  opacity: 0.72;
+  padding-left: 0.42em;
+  margin-bottom: var(--space-6);
 }
 
-.divisor-cartao {
-  width: 160px;
+.dialog-divider {
+  width: 140px;
   height: 1.5px;
-  margin: 0 auto 30px;
+  margin: 0 auto var(--space-6);
   background: linear-gradient(90deg,
-    transparent, var(--dourado), transparent);
-  box-shadow: 0 0 10px rgba(245,200,66,0.6);
+    transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+  box-shadow: 0 0 10px rgba(245, 200, 66, 0.65);
 }
 
-.texto-cartao {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.05rem, 2.8vw, 1.32rem);
-  line-height: 1.85;
-  color: var(--branco-gelo);
+.dialog-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--ice);
   white-space: pre-line;
-  text-shadow: 0 0 12px rgba(232, 240, 255, 0.15);
-  margin-bottom: 34px;
+  text-shadow: 0 0 12px rgba(232, 240, 255, 0.14);
+  margin-bottom: var(--space-8);
 }
 
-.assinatura-cartao {
+.dialog-signature {
+  font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.02rem;
-  color: var(--dourado-claro);
-  opacity: 0.92;
-  letter-spacing: 0.04em;
+  font-size: clamp(1rem, 2vw, 1.14rem);
+  color: var(--gold-bright);
+  opacity: 0.94;
+  letter-spacing: 0.03em;
   white-space: pre-line;
 }
 
-.botao-fechar {
-  margin-top: 34px;
-  padding: 13px 40px;
-  font-size: 0.82rem;
+.dialog-close {
+  margin-top: var(--space-8);
+  padding: 13px 40px 13px calc(40px + 0.28em);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  font-weight: 600;
-  color: var(--azul-noite);
+  color: #1a1207;
   background: linear-gradient(135deg,
-    var(--dourado-claro) 0%,
-    var(--dourado) 100%);
+    var(--gold-bright) 0%,
+    var(--gold) 55%,
+    var(--gold-deep) 100%);
   border: none;
-  border-radius: 40px;
+  border-radius: var(--radius-full);
   cursor: pointer;
   box-shadow:
     0 6px 22px rgba(245, 200, 66, 0.5),
-    inset 0 1px 0 rgba(255,255,255,0.5);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  padding-left: calc(40px + 0.28em);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out);
 }
 
-.botao-fechar:hover {
+.dialog-close:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 10px 30px rgba(245, 200, 66, 0.7),
-    inset 0 1px 0 rgba(255,255,255,0.6);
+    0 10px 32px rgba(245, 200, 66, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
-.botao-fechar:active { transform: translateY(0) scale(0.98); }
+.dialog-close:active {
+  transform: translateY(0) scale(0.97);
+}
+.dialog-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
 
 /* ============================================================
-   8. BOTÃO DE MÚSICA
+   10. BOTÃO DE MÚSICA
    ============================================================ */
-.botao-musica {
+.music-toggle {
   position: fixed;
-  bottom: 26px;
-  right: 26px;
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  right: max(22px, env(safe-area-inset-right, 22px));
   z-index: 60;
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 1.5px solid rgba(245, 200, 66, 0.5);
-  background: rgba(10, 20, 40, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--dourado-claro);
-  font-size: 1.35rem;
+  border: 1.5px solid rgba(245, 200, 66, 0.45);
+  background: rgba(10, 20, 40, 0.72);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  color: var(--gold-bright);
+  font-size: 1.32rem;
+  line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 22px rgba(245, 200, 66, 0.35),
-    inset 0 0 12px rgba(245, 200, 66, 0.12);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    0 0 22px rgba(245, 200, 66, 0.32),
+    inset 0 0 12px rgba(245, 200, 66, 0.1);
+  transition:
+    transform 0.28s var(--ease-bounce),
+    box-shadow 0.3s var(--ease-out),
+    border-color 0.3s;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.botao-musica:hover {
+.music-toggle:hover {
   transform: scale(1.09);
   box-shadow:
     0 0 32px rgba(245, 200, 66, 0.7),
-    inset 0 0 16px rgba(245, 200, 66, 0.2);
+    inset 0 0 16px rgba(245, 200, 66, 0.18);
+  border-color: rgba(245, 200, 66, 0.7);
 }
 
-.botao-musica.tocando {
-  animation: pulsarBotao 1.8s ease-in-out infinite;
+.music-toggle:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+}
+
+.music-toggle.is-playing {
+  animation: musicPulse 1.8s ease-in-out infinite;
+  border-color: rgba(245, 200, 66, 0.75);
+}
+
+.music-toggle .music-icon {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.music-toggle.is-playing .music-icon {
+  transform: scale(1.15);
 }
 
 /* ============================================================
-   9. RODAPÉ
+   11. RODAPÉ
    ============================================================ */
-.rodape {
-  margin-top: 8px;
-  font-size: 0.72rem;
-  letter-spacing: 0.32em;
+.footer {
+  margin-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--branco-suave);
-  opacity: 0.55;
-  padding-left: 0.32em;
-  animation: flutuarEntrada 2.8s 0.9s cubic-bezier(.22,.9,.28,1) both;
+  color: var(--ice-soft);
+  opacity: 0.5;
+  padding-left: 0.34em;
+  animation: enterFadeUp 1.8s 0.45s var(--ease-out) both;
 }
 
 /* ============================================================
-   10. KEYFRAMES
+   12. ANIMAÇÕES
    ============================================================ */
-@keyframes flutuarEntrada {
-  0%   { opacity: 0; transform: translateY(40px); }
-  100% { opacity: 1; transform: translateY(0); }
+@keyframes enterFadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes brilharTitulo {
+@keyframes titleShimmer {
   0%, 100% {
-    filter: drop-shadow(0 0 22px rgba(245,200,66,0.55))
-            drop-shadow(0 0 44px rgba(245,200,66,0.25));
+    filter:
+      drop-shadow(0 0 18px rgba(245, 200, 66, 0.45))
+      drop-shadow(0 0 42px rgba(245, 200, 66, 0.22));
   }
   50% {
-    filter: drop-shadow(0 0 34px rgba(245,200,66,0.9))
-            drop-shadow(0 0 70px rgba(245,200,66,0.5));
+    filter:
+      drop-shadow(0 0 26px rgba(245, 200, 66, 0.75))
+      drop-shadow(0 0 62px rgba(245, 200, 66, 0.45));
   }
 }
 
-@keyframes balancarLeve {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  25%      { transform: translateY(-4px) rotate(-1.2deg); }
-  75%      { transform: translateY(-2px) rotate(1.2deg); }
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
 }
 
-@keyframes pulsarLuz {
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes glowBreathe {
   0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(1); }
-  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.07); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.05); }
 }
 
-@keyframes girarEstrela {
+@keyframes starSpin {
   from { transform: translateX(-50%) rotate(0deg); }
   to   { transform: translateX(-50%) rotate(360deg); }
 }
 
-/* Estrela: brilho pulsante forte */
-@keyframes pulsarEstrela {
+@keyframes starPulse {
   0%, 100% {
-    filter: drop-shadow(0 0 10px rgba(255, 245, 200, 0.92))
-            drop-shadow(0 0 24px rgba(255, 213, 74, 0.82))
-            drop-shadow(0 0 56px rgba(255, 190, 40, 0.58));
+    filter:
+      drop-shadow(0 0 8px rgba(255, 245, 200, 0.95))
+      drop-shadow(0 0 22px rgba(255, 213, 74, 0.85))
+      drop-shadow(0 0 56px rgba(255, 190, 40, 0.58));
+    transform: scale(1);
   }
   50% {
-    filter: drop-shadow(0 0 18px rgba(255, 253, 235, 1))
-            drop-shadow(0 0 40px rgba(255, 220, 100, 0.98))
-            drop-shadow(0 0 90px rgba(255, 190, 40, 0.88));
+    filter:
+      drop-shadow(0 0 14px rgba(255, 253, 235, 1))
+      drop-shadow(0 0 34px rgba(255, 220, 100, 0.98))
+      drop-shadow(0 0 84px rgba(255, 190, 40, 0.85));
+    transform: scale(1.06);
   }
 }
 
-/* Piscadas do pisca-pisca (3 ritmos diferentes) */
-@keyframes piscarArco1 {
-  0%, 100% {
-    opacity: 0.25;
-    transform: translate(-50%, -50%) scale(0.72);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.22);
-  }
+@keyframes lightBlink {
+  0%, 100% { opacity: 0.22; transform: translate(-50%, -50%) scale(0.72); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.18); }
 }
 
-@keyframes piscarArco2 {
-  0%, 100% {
-    opacity: 0.16;
-    transform: translate(-50%, -50%) scale(0.66);
-  }
-  42% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.28);
-  }
-  68% {
-    opacity: 0.55;
-    transform: translate(-50%, -50%) scale(0.92);
-  }
+@keyframes lightHue {
+  from { filter: hue-rotate(0deg) saturate(1.15); }
+  to   { filter: hue-rotate(360deg) saturate(1.15); }
 }
 
-@keyframes piscarArco3 {
-  0%, 100% {
-    opacity: 0.3;
-    transform: translate(-50%, -50%) scale(0.78);
-  }
-  28% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.24);
-  }
-  52% {
-    opacity: 0.4;
-    transform: translate(-50%, -50%) scale(0.82);
-  }
-  78% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.18);
-  }
-}
-
-/* Giro suave de matiz: cada luz percorre o arco-íris devagar */
-@keyframes corArcoIris {
-  from { filter: hue-rotate(0deg) saturate(1.08); }
-  to   { filter: hue-rotate(360deg) saturate(1.08); }
-}
-
-@keyframes pulsarBotao {
-  0%, 100% { box-shadow: 0 0 22px rgba(245,200,66,0.35); }
-  50%      { box-shadow: 0 0 40px rgba(245,200,66,0.85); }
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 22px rgba(245, 200, 66, 0.32), inset 0 0 12px rgba(245, 200, 66, 0.1); }
+  50%      { box-shadow: 0 0 40px rgba(245, 200, 66, 0.85), inset 0 0 16px rgba(245, 200, 66, 0.2); }
 }
 
 /* ============================================================
-   11. RESPONSIVO
+   13. RESPONSIVO
    ============================================================ */
-@media (max-width: 640px) {
-  .conteudo { padding: 28px 18px 70px; gap: 30px; }
-
-  .cena-arvore {
-    width: 360px;
-    height: 460px;
-  }
-  .estrela-topo {
-    width: 92px;
-    height: 92px;
-    top: -20px;
-  }
-  .luz { width: 10px; height: 10px; }
-  .luz.luz-grande { width: 13px; height: 13px; }
-  .luz::after { width: 4px; height: 4px; }
-
-  .presente .caixa { width: 72px; height: 62px; }
-  .presente .fita-v { width: 12px; }
-  .presente .fita-h { height: 10px; }
-  .presente .laco { width: 24px; height: 16px; }
-  .presente .laco::before,
-  .presente .laco::after { width: 12px; height: 16px; }
-
-  .cena-presentes { gap: 18px; }
-
-  .cartao-mensagem { padding: 40px 24px 34px; }
-  .botao-musica { width: 46px; height: 46px; font-size: 1.15rem; bottom: 18px; right: 18px; }
+@media (max-width: 480px) {
+  .page { gap: 26px; }
+  .tree-scene { width: min(88vw, 380px); }
+  .music-toggle { width: 48px; height: 48px; font-size: 1.15rem; }
+  .present-hint { font-size: 0.6rem; letter-spacing: 0.18em; }
 }
 
-@media (max-width: 380px) {
-  .cena-arvore {
-    width: 310px;
-    height: 400px;
+@media (min-width: 1024px) {
+  .tree-scene { width: 520px; }
+}
+
+@media (min-width: 1440px) {
+  .page { max-width: 1000px; }
+  .tree-scene { width: 560px; }
+}
+
+@media (min-width: 2000px) {
+  body { font-size: 17px; }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .page {
+    padding-top: 24px;
+    padding-bottom: 60px;
+    gap: 22px;
   }
-  .cena-presentes { gap: 12px; }
+  .tree-scene {
+    width: min(46vh, 320px);
+  }
+  .eyebrow { display: none; }
 }
 
 /* ============================================================
-   12. ACESSIBILIDADE
+   14. ACESSIBILIDADE
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.001ms !important;
   }
+  .title, .star svg, .music-toggle { filter: none; }
+}
+
+@media (prefers-contrast: more) {
+  .title { filter: none; }
+  .dialog-card { border-color: var(--gold); }
+}
+
+@supports not (aspect-ratio: 1 / 1) {
+  .tree-scene { height: 620px; }
+  @media (max-width: 480px) { .tree-scene { height: 460px; } }
 }
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     CANVAS DE FUNDO
-     ============================================================ -->
-<canvas id="canvas-fundo" aria-hidden="true"></canvas>
-<canvas id="canvas-neve"  aria-hidden="true"></canvas>
-<canvas id="canvas-fogos" aria-hidden="true"></canvas>
+<canvas data-layer="stars"      aria-hidden="true"></canvas>
+<canvas data-layer="snow"       aria-hidden="true"></canvas>
+<canvas data-layer="fireworks"  aria-hidden="true"></canvas>
 
-<!-- ============================================================
-     CONTEÚDO PRINCIPAL
-     ============================================================ -->
-<main class="conteudo">
-
-  <header class="cabecalho">
-    <div class="saudacao">Uma mensagem especial para</div>
-    <h1 class="titulo-principal">
-      <span id="nome-dela">Larissa</span><br>
-      Feliz Natal <span class="emoji">🎄</span>
+<main class="page">
+  <header class="header">
+    <p class="eyebrow">Uma mensagem especial para</p>
+    <h1 class="title">
+      <span class="title-name" id="nameHost">Larissa</span>
+      <span class="title-rest">Feliz Natal <span class="title-tree" aria-hidden="true">🎄</span></span>
     </h1>
-    <hr class="linha-dourada" aria-hidden="true">
+    <hr class="gold-divider" aria-hidden="true">
   </header>
 
-  <!-- Árvore realista + estrela brilhante + pisca-pisca arco-íris -->
-  <section class="cena-arvore" aria-label="Árvore de Natal iluminada">
-    <canvas id="canvas-arvore" aria-hidden="true"></canvas>
+  <section class="tree-scene" aria-label="Árvore de Natal iluminada">
+    <canvas id="treeCanvas" aria-hidden="true"></canvas>
 
-    <!-- Estrela nova, em SVG com halo, raios e gradientes -->
-    <div class="estrela-topo" aria-hidden="true">
+    <div class="star" aria-hidden="true">
       <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="starFill" cx="50%" cy="42%" r="62%">
-            <stop offset="0%"   stop-color="#ffffff"/>
-            <stop offset="28%"  stop-color="#fff8cc"/>
-            <stop offset="55%"  stop-color="#ffd84a"/>
-            <stop offset="82%"  stop-color="#f2a91c"/>
-            <stop offset="100%" stop-color="#b57510"/>
-          </radialGradient>
           <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
             <stop offset="0%"   stop-color="#fff6c4" stop-opacity="0.95"/>
             <stop offset="35%"  stop-color="#ffd24a" stop-opacity="0.55"/>
             <stop offset="70%"  stop-color="#ffb300" stop-opacity="0.18"/>
             <stop offset="100%" stop-color="#ffb300" stop-opacity="0"/>
           </radialGradient>
+          <radialGradient id="starBody" cx="50%" cy="42%" r="60%">
+            <stop offset="0%"   stop-color="#ffffff"/>
+            <stop offset="26%"  stop-color="#fff8cc"/>
+            <stop offset="54%"  stop-color="#ffd84a"/>
+            <stop offset="82%"  stop-color="#f2a91c"/>
+            <stop offset="100%" stop-color="#b57510"/>
+          </radialGradient>
           <radialGradient id="starCore" cx="50%" cy="45%" r="50%">
             <stop offset="0%"   stop-color="#ffffff"/>
             <stop offset="60%"  stop-color="#fff9dd"/>
             <stop offset="100%" stop-color="#ffe47a"/>
           </radialGradient>
-          <filter id="starBlur" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="5"/>
+          <linearGradient id="starRay" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="40%"  stop-color="#ffd24a" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#ffd24a" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="blurLg" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="14"/>
           </filter>
-          <filter id="starBlurBig" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="12"/>
+          <filter id="blurMd" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+          <filter id="blurSm" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2"/>
           </filter>
         </defs>
 
-        <!-- Halo difuso -->
-        <circle cx="100" cy="100" r="92" fill="url(#starHalo)" filter="url(#starBlurBig)"/>
+        <circle cx="100" cy="100" r="96" fill="url(#starHalo)" filter="url(#blurLg)"/>
 
-        <!-- Raios de luz -->
-        <g stroke="url(#starHalo)" stroke-linecap="round" opacity="0.9">
-          <line x1="100" y1="8"   x2="100" y2="52"  stroke-width="4"/>
-          <line x1="100" y1="148" x2="100" y2="192" stroke-width="3"/>
-          <line x1="8"   y1="100" x2="52"  y2="100" stroke-width="4"/>
-          <line x1="148" y1="100" x2="192" y2="100" stroke-width="3"/>
-          <line x1="30"  y1="30"  x2="62"  y2="62"  stroke-width="2.5"/>
-          <line x1="138" y1="138" x2="170" y2="170" stroke-width="2.5"/>
-          <line x1="170" y1="30"  x2="138" y2="62"  stroke-width="2.5"/>
-          <line x1="62"  y1="138" x2="30"  y2="170" stroke-width="2.5"/>
+        <g stroke="url(#starRay)" stroke-linecap="round">
+          <line x1="100" y1="6"   x2="100" y2="56"  stroke-width="4"   opacity="0.9"/>
+          <line x1="100" y1="144" x2="100" y2="194" stroke-width="3"   opacity="0.85"/>
+          <line x1="6"   y1="100" x2="56"  y2="100" stroke-width="4"   opacity="0.9"/>
+          <line x1="144" y1="100" x2="194" y2="100" stroke-width="3"   opacity="0.85"/>
+          <line x1="26"  y1="26"  x2="62"  y2="62"  stroke-width="2.5" opacity="0.7"/>
+          <line x1="138" y1="138" x2="174" y2="174" stroke-width="2.5" opacity="0.7"/>
+          <line x1="174" y1="26"  x2="138" y2="62"  stroke-width="2.5" opacity="0.7"/>
+          <line x1="62"  y1="138" x2="26"  y2="174" stroke-width="2.5" opacity="0.7"/>
         </g>
 
-        <!-- Glow atrás da estrela -->
-        <path d="M100 18 L121 74 L181 76 L134 112 L151 170 L100 136 L49 170 L66 112 L19 76 L79 74 Z"
-              fill="#ffd24a" filter="url(#starBlur)" opacity="0.95"/>
+        <path d="M100 20 L120 74 L180 78 L135 112 L151 174 L100 138 L49 174 L65 112 L20 78 L80 74 Z"
+              fill="#ffd24a" filter="url(#blurMd)" opacity="0.9"/>
 
-        <!-- Estrela principal -->
-        <path d="M100 18 L121 74 L181 76 L134 112 L151 170 L100 136 L49 170 L66 112 L19 76 L79 74 Z"
-              fill="url(#starFill)" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M100 20 L120 74 L180 78 L135 112 L151 174 L100 138 L49 174 L65 112 L20 78 L80 74 Z"
+              fill="url(#starBody)" stroke="#fff3b0" stroke-width="2.4" stroke-linejoin="round"/>
 
-        <!-- Núcleo brilhante -->
-        <path d="M100 54 L109 84 L140 85 L115 103 L124 132 L100 115 L76 132 L85 103 L60 85 L91 84 Z"
+        <path d="M100 52 L110 84 L142 86 L117 104 L125 134 L100 116 L75 134 L83 104 L58 86 L90 84 Z"
               fill="url(#starCore)" opacity="0.96"/>
 
-        <!-- Reflexo pontual -->
-        <circle cx="100" cy="96" r="9" fill="#ffffff" opacity="0.9" filter="url(#starBlur)"/>
+        <circle cx="100" cy="96" r="7" fill="#ffffff" opacity="0.95" filter="url(#blurSm)"/>
       </svg>
     </div>
 
-    <div class="luzes-container" id="luzes-container" aria-hidden="true"></div>
+    <div class="lights-layer" id="lightsLayer" aria-hidden="true"></div>
   </section>
 
-  <!-- Presentes -->
-  <section class="cena-presentes" aria-label="Presentes de Natal">
-    <div class="presente p1" role="button" tabindex="0"
-         aria-label="Abrir presente vermelho" data-presente="1">
-      <div class="caixa">
-        <div class="tampa"></div>
-        <div class="fita-v"></div>
-        <div class="fita-h"></div>
+  <section class="presents-scene" aria-label="Presentes de Natal">
+    <button class="present" data-present="1" type="button" aria-label="Abrir presente vermelho">
+      <div class="present-box">
+        <div class="present-lid"></div>
+        <div class="present-ribbon-v"></div>
+        <div class="present-ribbon-h"></div>
       </div>
-      <div class="laco"></div>
-      <div class="dica">clique aqui</div>
-    </div>
+      <div class="present-bow"></div>
+      <span class="present-hint">Toque aqui</span>
+    </button>
 
-    <div class="presente p2" role="button" tabindex="0"
-         aria-label="Abrir presente verde" data-presente="2">
-      <div class="caixa">
-        <div class="tampa"></div>
-        <div class="fita-v"></div>
-        <div class="fita-h"></div>
+    <button class="present" data-present="2" type="button" aria-label="Abrir presente verde">
+      <div class="present-box">
+        <div class="present-lid"></div>
+        <div class="present-ribbon-v"></div>
+        <div class="present-ribbon-h"></div>
       </div>
-      <div class="laco"></div>
-      <div class="dica">clique aqui</div>
-    </div>
+      <div class="present-bow"></div>
+      <span class="present-hint">Toque aqui</span>
+    </button>
 
-    <div class="presente p3" role="button" tabindex="0"
-         aria-label="Abrir presente azul" data-presente="3">
-      <div class="caixa">
-        <div class="tampa"></div>
-        <div class="fita-v"></div>
-        <div class="fita-h"></div>
+    <button class="present" data-present="3" type="button" aria-label="Abrir presente azul">
+      <div class="present-box">
+        <div class="present-lid"></div>
+        <div class="present-ribbon-v"></div>
+        <div class="present-ribbon-h"></div>
       </div>
-      <div class="laco"></div>
-      <div class="dica">clique aqui</div>
-    </div>
+      <div class="present-bow"></div>
+      <span class="present-hint">Toque aqui</span>
+    </button>
   </section>
 
-  <footer class="rodape">✦ feito com carinho ✦</footer>
+  <footer class="footer">✦ feito com carinho ✦</footer>
 </main>
 
-<!-- ============================================================
-     OVERLAY DA MENSAGEM
-     ============================================================ -->
-<div class="overlay-mensagem" id="overlay-mensagem" role="dialog" aria-modal="true" aria-labelledby="titulo-cartao">
-  <div class="cartao-mensagem">
-    <h2 class="titulo-cartao" id="titulo-cartao">Feliz Natal 🎄</h2>
-    <div class="subtitulo-cartao" id="subtitulo-cartao">para você</div>
-    <div class="divisor-cartao"></div>
-    <p class="texto-cartao" id="texto-cartao"></p>
-    <p class="assinatura-cartao" id="assinatura-cartao"></p>
-    <button class="botao-fechar" id="botao-fechar" type="button">Fechar</button>
-  </div>
+<div class="dialog-overlay" id="dialogOverlay" role="dialog"
+     aria-modal="true" aria-labelledby="dialogTitle" aria-hidden="true">
+  <article class="dialog-card">
+    <span class="dialog-flake" aria-hidden="true"></span>
+    <h2 class="dialog-title" id="dialogTitle">Feliz Natal 🎄</h2>
+    <p class="dialog-subtitle" id="dialogSubtitle">para você</p>
+    <div class="dialog-divider" aria-hidden="true"></div>
+    <p class="dialog-body" id="dialogBody"></p>
+    <p class="dialog-signature" id="dialogSignature"></p>
+    <button class="dialog-close" id="dialogClose" type="button">Fechar</button>
+  </article>
 </div>
 
-<button class="botao-musica" id="botao-musica" type="button"
-        aria-label="Ligar ou desligar música">♪</button>
+<button class="music-toggle" id="musicToggle" type="button"
+        aria-label="Ligar ou desligar música" aria-pressed="false">
+  <span class="music-icon" aria-hidden="true">♪</span>
+</button>
 
-<!-- ============================================================
-     JAVASCRIPT PRINCIPAL
-     ============================================================ -->
 <script>
-"use strict";
+(() => {
+  'use strict';
 
-/* ============================================================
-   UTILITÁRIOS
-   ============================================================ */
-const $ = (sel) => document.querySelector(sel);
-const aleatorio = (min, max) => Math.random() * (max - min) + min;
-const aleatorioInt = (min, max) => Math.floor(aleatorio(min, max + 1));
-const escolher = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  /* ==========================================================
+     UTILS
+     ========================================================== */
+  const $  = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const rand    = (min, max) => Math.random() * (max - min) + min;
+  const randInt = (min, max) => Math.floor(rand(min, max + 1));
+  const pick    = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const clamp   = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp    = (a, b, t) => a + (b - a) * t;
 
-function prepararCanvas(canvas) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  canvas.width  = Math.floor(w * dpr);
-  canvas.height = Math.floor(h * dpr);
-  canvas.style.width  = w + "px";
-  canvas.style.height = h + "px";
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { ctx, w, h };
-}
-
-/* ============================================================
-   GEOMETRIA COMPARTILHADA DA ÁRVORE
-   (mesmas proporções usadas no desenho e no posicionamento
-    do pisca-pisca — garante que TODAS as luzes fiquem na árvore)
-   ============================================================ */
-const GEOM = {
-  TOPO: 0.15,          // topo da copa (fração da altura)
-  BASE: 0.86,          // base da copa (fração da altura)
-  LARGURA_BASE: 0.90   // largura total na base (fração da largura)
-};
-
-/* Meia-largura da copa (em fração da largura do container)
-   para uma dada altura yFrac (fração da altura). */
-function meiaLarguraFracArvore(yFrac) {
-  if (yFrac < GEOM.TOPO || yFrac > GEOM.BASE) return 0;
-  const t = (yFrac - GEOM.TOPO) / (GEOM.BASE - GEOM.TOPO); // 0 topo → 1 base
-  const tierT = 1 - t;
-  return (GEOM.LARGURA_BASE / 2) * (1 - tierT * 0.88);
-}
-
-/* ============================================================
-   1. APLICAR CONFIG
-   ============================================================ */
-function aplicarConfig() {
-  const cfg = window.CONFIG || {};
-  const nome = (cfg.NOME_DELA || "Meu Amor").trim();
-  $("#nome-dela").textContent = nome;
-  $("#subtitulo-cartao").textContent = "para " + nome;
-  document.title = "Feliz Natal, " + nome + " ❄️";
-}
-
-/* ============================================================
-   2. PISCA-PISCA ARCO-ÍRIS — TODOS DENTRO DA ÁRVORE
-      - Sorteia pontos DENTRO do cone real da copa
-      - Valida cada ponto contra a meia-largura da árvore naquela altura
-      - Rejeição por distância mínima (nunca em linha reta)
-      - 10 cores do arco-íris + 3 ritmos de piscada + giro de matiz
-   ============================================================ */
-function criarLuzesDaArvore() {
-  const container = $("#luzes-container");
-  if (!container) return;
-  container.innerHTML = "";
-
-  const PALETA_ARCO_IRIS = [
-    { cor: "#ff2a2a", escura: "#b71c1c", brilho: "rgba(255, 42, 42, 0.65)"  },
-    { cor: "#ff7b00", escura: "#b84d00", brilho: "rgba(255, 123, 0, 0.65)"  },
-    { cor: "#ffe600", escura: "#c9a300", brilho: "rgba(255, 230, 0, 0.65)"  },
-    { cor: "#7dff00", escura: "#4ca300", brilho: "rgba(125, 255, 0, 0.65)"  },
-    { cor: "#00e64d", escura: "#008f30", brilho: "rgba(0, 230, 77, 0.65)"   },
-    { cor: "#00e5ff", escura: "#008c9e", brilho: "rgba(0, 229, 255, 0.65)"  },
-    { cor: "#2979ff", escura: "#1546a3", brilho: "rgba(41, 121, 255, 0.65)" },
-    { cor: "#651fff", escura: "#380b9e", brilho: "rgba(101, 31, 255, 0.65)" },
-    { cor: "#aa00ff", escura: "#660099", brilho: "rgba(170, 0, 255, 0.65)"  },
-    { cor: "#ff00aa", escura: "#990066", brilho: "rgba(255, 0, 170, 0.65)"  }
-  ];
-
-  const TOTAL = 58;
-
-  // Tamanho real do container (onde o canvas é desenhado)
-  const W = container.clientWidth  || 520;
-  const H = container.clientHeight || 620;
-
-  const Y_TOPO_LUZ = 0.185; // começa abaixo do topo (não fica perto da estrela)
-  const Y_BASE_LUZ = 0.80;  // termina acima da base/neve
-  const MARGEM = 0.82;      // mantém a luz bem dentro dos galhos (nunca na borda)
-  const MIN_DIST_PX = W * 0.050; // ~26px no desktop, escala com o container
-
-  const pontos = [];
-  let tentativas = 0;
-
-  while (pontos.length < TOTAL && tentativas < 15000) {
-    tentativas++;
-
-    // Amostragem em área: mais luzes embaixo (onde a árvore é mais larga)
-    const tArea = Math.sqrt(Math.random());
-    const yFrac = Y_TOPO_LUZ + tArea * (Y_BASE_LUZ - Y_TOPO_LUZ);
-
-    // Meia-largura REAL da árvore naquela altura (com margem de segurança)
-    const halfFrac = meiaLarguraFracArvore(yFrac) * MARGEM;
-    if (halfFrac <= 0.005) continue;
-
-    // X sorteado dentro do cone, em fração da largura
-    const offsetFrac = aleatorio(-1, 1) * halfFrac;
-    const xFrac = 0.5 + offsetFrac;
-
-    const px = xFrac * W;
-    const py = yFrac * H;
-
-    // Confere distância mínima dos pontos já colocados
-    let muitoPerto = false;
-    for (const p of pontos) {
-      if (Math.hypot(px - p.px, py - p.py) < MIN_DIST_PX) {
-        muitoPerto = true;
-        break;
-      }
-    }
-
-    if (!muitoPerto) {
-      pontos.push({ px, py, xFrac, yFrac });
-    }
+  function getLayerCanvas(name) {
+    return document.querySelector(`canvas[data-layer="${name}"]`);
   }
 
-  // Embaralha a paleta para distribuir as cores pelo arco-íris inteiro
-  const cores = [];
-  for (let i = 0; i < pontos.length; i++) {
-    cores.push(PALETA_ARCO_IRIS[i % PALETA_ARCO_IRIS.length]);
+  function prepareFullscreen(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width  = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width  = w + 'px';
+    canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h, dpr };
   }
-  for (let i = cores.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [cores[i], cores[j]] = [cores[j], cores[i]];
+
+  function debounce(fn, wait) {
+    let timer = null;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(null, args), wait);
+    };
   }
 
-  // Cria os elementos .luz
-  pontos.forEach((pt, idx) => {
-    const corObj = cores[idx];
-    const luz = document.createElement("div");
-    luz.className = "luz";
-    if (Math.random() < 0.30) luz.classList.add("luz-grande");
+  /* ==========================================================
+     CONFIG
+     ========================================================== */
+  const CFG = window.CONFIG || {};
+  const NOME        = (CFG.NOME_DELA || 'Meu Amor').trim();
+  const MENSAGENS = {
+    '1': CFG.MENSAGEM_1 || 'Feliz Natal!',
+    '2': CFG.MENSAGEM_2 || 'Feliz Natal!',
+    '3': CFG.MENSAGEM_3 || 'Feliz Natal!'
+  };
+  const ASSINATURA  = CFG.ASSINATURA || '';
+  const TOCAR_MUSICA = CFG.TOCAR_MUSICA !== false;
 
-    // Cor base via variáveis CSS
-    luz.style.setProperty("--luz-cor", corObj.cor);
-    luz.style.setProperty("--luz-escura", corObj.escura);
-    luz.style.setProperty("--luz-brilho", corObj.brilho);
-
-    // Posição (em % do container) — sempre dentro do cone da árvore
-    luz.style.left = (pt.xFrac * 100).toFixed(3) + "%";
-    luz.style.top  = (pt.yFrac * 100).toFixed(3) + "%";
-
-    // Ritmo de piscada + giro de cor (arco-íris) totalmente independentes
-    const ritmo = aleatorioInt(1, 3);
-    const duracaoPisca = aleatorio(1.15, 2.85);
-    const atrasoPisca = -aleatorio(0, 5.0);
-
-    const duracaoCor = aleatorio(9, 17);
-    const atrasoCor = -aleatorio(0, 12);
-
-    luz.style.animation =
-      `piscarArco${ritmo} ${duracaoPisca.toFixed(2)}s ease-in-out ` +
-      `${atrasoPisca.toFixed(2)}s infinite, ` +
-      `corArcoIris ${duracaoCor.toFixed(2)}s linear ` +
-      `${atrasoCor.toFixed(2)}s infinite`;
-
-    container.appendChild(luz);
+  /* ==========================================================
+     GEOMETRIA DA ÁRVORE
+     ========================================================== */
+  const TREE = Object.freeze({
+    TOP:      0.15,
+    BASE:     0.86,
+    HALF_W:   0.45,
+    TAPER:    0.88,
+    LIGHT_MIN_Y: 0.18,
+    LIGHT_MAX_Y: 0.82,
+    LIGHT_MARGIN: 0.78
   });
-}
 
-/* ============================================================
-   3. ÁRVORE REALISTA — galhos, agulhas, pinhas, frutinhas,
-      tronco com casca e neve (tudo em canvas)
-   ============================================================ */
-let canvasArvore = null;
-let arvoreResizeTimer = null;
+  function treeHalfWidthAt(yFrac) {
+    if (yFrac <= TREE.TOP || yFrac >= TREE.BASE) return 0;
+    const t = (yFrac - TREE.TOP) / (TREE.BASE - TREE.TOP);
+    return TREE.HALF_W * (1 - (1 - t) * TREE.TAPER);
+  }
 
-// Contadores de detalhes por redesenho
-let _pinhasDesenhadas = 0;
-let _frutinhasDesenhadas = 0;
-const MAX_PINHAS = 16;
-const MAX_FRUTINHAS = 12;
-
-function inicializarArvore() {
-  canvasArvore = $("#canvas-arvore");
-  if (!canvasArvore) return;
-
-  const tentarDesenhar = (attempt) => {
-    const w = canvasArvore.offsetWidth;
-    const h = canvasArvore.offsetHeight;
-    if (w < 10 || h < 10) {
-      if ((attempt || 0) < 25) {
-        setTimeout(() => tentarDesenhar((attempt || 0) + 1), 60);
-      }
-      return;
-    }
-    desenharArvore();
+  /* ==========================================================
+     STATE
+     ========================================================== */
+  const state = {
+    paused: false,
+    mouse: { x: 0.5, y: 0.5 },
+    musicPlaying: false,
+    dpr: Math.min(window.devicePixelRatio || 1, 2)
   };
 
-  tentarDesenhar(0);
+  /* ==========================================================
+     STARFIELD
+     ========================================================== */
+  const StarField = (() => {
+    const canvas = getLayerCanvas('stars');
+    let ctx, W, H;
+    let stars = [];
+    let auroraT = 0;
 
-  window.addEventListener("resize", () => {
-    clearTimeout(arvoreResizeTimer);
-    arvoreResizeTimer = setTimeout(desenharArvore, 280);
-  });
-}
-
-function desenharArvore() {
-  const canvas = canvasArvore;
-  if (!canvas) return;
-
-  const w = canvas.offsetWidth;
-  const h = canvas.offsetHeight;
-  if (w < 10 || h < 10) return;
-
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width  = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-
-  const cx = w / 2;
-  const treeTopY = h * GEOM.TOPO;
-  const treeBottomY = h * GEOM.BASE;
-  const baseHalf = (w * GEOM.LARGURA_BASE) / 2;
-
-  _pinhasDesenhadas = 0;
-  _frutinhasDesenhadas = 0;
-
-  // 1) Massa escura interna da copa (dá profundidade entre os galhos)
-  desenharMassaInterna(ctx, cx, treeTopY, treeBottomY, baseHalf);
-
-  // 2) Tronco (com casca e raízes)
-  desenharTronco(ctx, cx, treeBottomY, h, w);
-
-  // 3) Galhos com raminhos, agulhas, neve, pinhas e frutinhas
-  const numTiers = 20;
-
-  for (let tier = 0; tier < numTiers; tier++) {
-    const tierT = tier / (numTiers - 1); // 0 = base, 1 = topo
-    const tierY = treeBottomY - tierT * (treeBottomY - treeTopY);
-    const tierHalf = baseHalf * (1 - tierT * 0.88);
-    const numBranches = 5 + Math.floor((1 - tierT) * 5);
-
-    // Galhos dos dois lados
-    for (let side = -1; side <= 1; side += 2) {
-      for (let i = 0; i < numBranches; i++) {
-        const t = (i + 1) / numBranches;
-        const baseX = cx + side * tierHalf * 0.04;
-        const baseY = tierY - 5 + Math.random() * 7;
-
-        const tipX = cx + side * tierHalf * (0.18 + 0.82 * t) * aleatorio(0.94, 1.03);
-        // Galhos pendem levemente para baixo nas pontas
-        const tipY = tierY + 9 + i * 2.2 + Math.random() * 9 + t * tierHalf * 0.10;
-
-        desenharGalho(ctx, baseX, baseY, tipX, tipY, tierT);
+    function buildStars() {
+      const count = Math.floor((W * H) / 8000);
+      stars = [];
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H * 0.92,
+          r: rand(0.25, 1.8),
+          brightness: rand(0.35, 1.0),
+          speed: rand(0.4, 1.2),
+          phase: Math.random() * Math.PI * 2
+        });
       }
     }
 
-    // Galho central (preenche o meio)
-    if (tierT < 0.90) {
-      const cTipX = cx + (Math.random() - 0.5) * tierHalf * 0.42;
-      const cTipY = tierY + 16 + Math.random() * 16;
-      desenharGalho(ctx, cx, tierY - 5, cTipX, cTipY, tierT);
+    function resize() {
+      const prep = prepareFullscreen(canvas);
+      ctx = prep.ctx; W = prep.w; H = prep.h;
+      buildStars();
     }
-  }
 
-  // 4) Líderes no topo (onde a estrela se apoia)
-  for (let i = 0; i < 4; i++) {
-    const spread = 10 + i * 5;
-    const baseY = treeTopY + 24 + i * 9;
-    desenharGalho(ctx, cx, baseY, cx - spread, baseY - 8, 1);
-    desenharGalho(ctx, cx, baseY, cx + spread, baseY - 8, 1);
-  }
-  desenharGalho(ctx, cx, treeTopY + 30, cx, treeTopY - 4, 1);
+    function draw(now) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, W, H);
 
-  // 5) Luz quente vinda da estrela (dá brilho à copa)
-  ctx.save();
-  ctx.globalCompositeOperation = "lighter";
-  const luzEstrela = ctx.createRadialGradient(
-    cx, treeTopY + 24, 0,
-    cx, treeTopY + 24, w * 0.58
-  );
-  luzEstrela.addColorStop(0,    "rgba(255, 226, 130, 0.20)");
-  luzEstrela.addColorStop(0.35, "rgba(255, 205, 95, 0.075)");
-  luzEstrela.addColorStop(1,    "rgba(255, 205, 95, 0)");
-  ctx.fillStyle = luzEstrela;
-  ctx.fillRect(0, 0, w, h);
-  ctx.restore();
+      auroraT += 0.00022 * (state.paused ? 0 : 1);
+      const px = state.mouse.x - 0.5;
+      const py = state.mouse.y - 0.5;
 
-  // 6) Neve acumulada na base (por cima do tronco)
-  desenharNeveBase(ctx, cx, h, w);
-}
+      const a1x = W * (0.28 + 0.14 * Math.sin(auroraT) + px * 0.04);
+      const a1y = H * (0.12 + 0.04 * Math.cos(auroraT * 1.4) + py * 0.03);
+      const a1 = ctx.createRadialGradient(a1x, a1y, 0, a1x, a1y, W * 0.6);
+      a1.addColorStop(0, 'rgba(60, 140, 220, 0.11)');
+      a1.addColorStop(1, 'rgba(60, 140, 220, 0)');
+      ctx.fillStyle = a1;
+      ctx.fillRect(0, 0, W, H);
 
-/* --- Massa interna (cone escuro) --- */
-function desenharMassaInterna(ctx, cx, treeTopY, treeBottomY, baseHalf) {
-  const grad = ctx.createLinearGradient(0, treeTopY, 0, treeBottomY);
-  grad.addColorStop(0,    "rgba(18, 62, 30, 0.55)");
-  grad.addColorStop(0.35, "rgba(14, 52, 26, 0.72)");
-  grad.addColorStop(0.75, "rgba(10, 42, 20, 0.82)");
-  grad.addColorStop(1,    "rgba(6, 30, 14, 0.90)");
+      const a2x = W * (0.74 + 0.08 * Math.cos(auroraT * 0.8) + px * 0.04);
+      const a2y = H * (0.86 + 0.05 * Math.sin(auroraT * 1.1) + py * 0.03);
+      const a2 = ctx.createRadialGradient(a2x, a2y, 0, a2x, a2y, W * 0.55);
+      a2.addColorStop(0, 'rgba(80, 200, 130, 0.09)');
+      a2.addColorStop(1, 'rgba(80, 200, 130, 0)');
+      ctx.fillStyle = a2;
+      ctx.fillRect(0, 0, W, H);
 
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(cx - baseHalf * 0.10, treeTopY + 2);
-  ctx.lineTo(cx + baseHalf * 0.10, treeTopY + 2);
-  ctx.lineTo(cx + baseHalf * 0.86, treeBottomY);
-  ctx.lineTo(cx - baseHalf * 0.86, treeBottomY);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  // Sombra central para volume
-  ctx.beginPath();
-  ctx.moveTo(cx - baseHalf * 0.06, treeTopY + (treeBottomY - treeTopY) * 0.06);
-  ctx.lineTo(cx + baseHalf * 0.06, treeTopY + (treeBottomY - treeTopY) * 0.06);
-  ctx.lineTo(cx + baseHalf * 0.52, treeBottomY);
-  ctx.lineTo(cx - baseHalf * 0.52, treeBottomY);
-  ctx.closePath();
-  ctx.fillStyle = "rgba(4, 22, 10, 0.35)";
-  ctx.fill();
-  ctx.restore();
-}
-
-/* --- Tronco detalhado --- */
-function desenharTronco(ctx, cx, bottomY, h, w) {
-  const trunkTop = bottomY - h * 0.015;
-  const trunkBottom = h * 0.965;
-  const topHalf = w * 0.036;
-  const bottomHalf = w * 0.058; // raízes mais largas
-
-  const grad = ctx.createLinearGradient(cx - bottomHalf, 0, cx + bottomHalf, 0);
-  grad.addColorStop(0,    "#120a04");
-  grad.addColorStop(0.22, "#2f1d10");
-  grad.addColorStop(0.48, "#5c3a1e");
-  grad.addColorStop(0.72, "#2f1d10");
-  grad.addColorStop(1,    "#120a04");
-
-  ctx.beginPath();
-  ctx.moveTo(cx - bottomHalf, trunkBottom);
-  ctx.quadraticCurveTo(cx - bottomHalf * 0.72, trunkBottom - 12, cx - topHalf, trunkTop);
-  ctx.lineTo(cx + topHalf, trunkTop);
-  ctx.quadraticCurveTo(cx + bottomHalf * 0.72, trunkBottom - 12, cx + bottomHalf, trunkBottom);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  // Sulcos de casca
-  ctx.strokeStyle = "rgba(15, 8, 3, 0.55)";
-  for (let i = 0; i < 9; i++) {
-    const t = i / 8;
-    const x = cx + (t - 0.5) * (topHalf + bottomHalf) * 0.95;
-    const y0 = trunkTop + 2 + Math.random() * 4;
-    const y1 = trunkBottom - 2;
-    ctx.lineWidth = 0.7 + Math.random() * 0.9;
-    ctx.beginPath();
-    ctx.moveTo(x, y0);
-    ctx.bezierCurveTo(
-      x + (Math.random() - 0.5) * 6, (y0 + y1) / 2,
-      x + (Math.random() - 0.5) * 8, (y0 + y1) / 2 + 10,
-      x + (Math.random() - 0.5) * 5, y1
-    );
-    ctx.stroke();
-  }
-
-  // Realce de luz (lado direito)
-  const luzGrad = ctx.createLinearGradient(cx, 0, cx + bottomHalf, 0);
-  luzGrad.addColorStop(0,   "rgba(255, 210, 120, 0)");
-  luzGrad.addColorStop(0.6, "rgba(255, 210, 120, 0.14)");
-  luzGrad.addColorStop(1,   "rgba(255, 210, 120, 0.02)");
-  ctx.fillStyle = luzGrad;
-  ctx.beginPath();
-  ctx.moveTo(cx + topHalf * 0.15, trunkTop);
-  ctx.lineTo(cx + topHalf, trunkTop);
-  ctx.quadraticCurveTo(cx + bottomHalf * 0.72, trunkBottom - 12, cx + bottomHalf, trunkBottom);
-  ctx.lineTo(cx + bottomHalf * 0.45, trunkBottom);
-  ctx.closePath();
-  ctx.fill();
-
-  // Neve no ombro das raízes
-  ctx.fillStyle = "rgba(240, 248, 255, 0.9)";
-  ctx.beginPath();
-  ctx.ellipse(cx - bottomHalf * 0.35, trunkBottom - 6, bottomHalf * 0.55, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(cx + bottomHalf * 0.40, trunkBottom - 4, bottomHalf * 0.42, 4, 0, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-/* --- Galho com raminhos, agulhas, neve e detalhes --- */
-function desenharGalho(ctx, x1, y1, x2, y2, tierT) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  if (len < 4) return;
-  const ang = Math.atan2(dy, dx);
-
-  ctx.lineCap = "round";
-
-  // Galho principal em 3 segmentos (espessura diminui para a ponta)
-  const segs = 3;
-  for (let s = 0; s < segs; s++) {
-    const t0 = s / segs;
-    const t1 = (s + 1) / segs;
-    ctx.beginPath();
-    ctx.moveTo(x1 + dx * t0, y1 + dy * t0);
-    ctx.lineTo(x1 + dx * t1, y1 + dy * t1);
-    ctx.lineWidth = Math.max(0.9, 2.6 - s * 0.55);
-    ctx.strokeStyle = `rgba(${52 - s * 6}, ${34 - s * 4}, ${20 - s * 2}, ${(0.86 - s * 0.09).toFixed(2)})`;
-    ctx.stroke();
-  }
-
-  // Raminhos secundários
-  const nSub = len > 48 ? 3 : 2;
-  for (let i = 0; i < nSub; i++) {
-    const t = 0.38 + i * (0.5 / nSub) + Math.random() * 0.08;
-    const sx = x1 + dx * t;
-    const sy = y1 + dy * t;
-    const lado = (i % 2 === 0) ? 1 : -1;
-    const subAng = ang + lado * aleatorio(0.55, 0.95);
-    const subLen = len * aleatorio(0.26, 0.42);
-    const ex = sx + Math.cos(subAng) * subLen;
-    const ey = sy + Math.sin(subAng) * subLen + subLen * 0.08;
-
-    ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(ex, ey);
-    ctx.lineWidth = 1.1;
-    ctx.strokeStyle = "rgba(48, 31, 18, 0.75)";
-    ctx.stroke();
-
-    desenharAgulhas(ctx, sx, sy, ex, ey, tierT, 0.85);
-    desenharNeveNoGalho(ctx, sx, sy, ex, ey, 0.85);
-  }
-
-  // Agulhas e neve do galho principal
-  desenharAgulhas(ctx, x1, y1, x2, y2, tierT, 1.0);
-  desenharNeveNoGalho(ctx, x1, y1, x2, y2, 1.0);
-
-  // Pinha pendurada (rara)
-  if (_pinhasDesenhadas < MAX_PINHAS && Math.random() < 0.030) {
-    const tt = aleatorio(0.45, 0.85);
-    const px = x1 + dx * tt;
-    const py = y1 + dy * tt + 8;
-    desenharPinha(ctx, px, py, aleatorio(5.5, 8.5), aleatorio(-0.5, 0.5));
-    _pinhasDesenhadas++;
-  }
-
-  // Frutinhas vermelhas (raras)
-  if (_frutinhasDesenhadas < MAX_FRUTINHAS && Math.random() < 0.018) {
-    const tt = aleatorio(0.4, 0.8);
-    const px = x1 + dx * tt;
-    const py = y1 + dy * tt - 6;
-    desenharFrutinhas(ctx, px, py, 6);
-    _frutinhasDesenhadas++;
-  }
-}
-
-/* --- Agulhas de pinheiro individuais --- */
-function desenharAgulhas(ctx, x1, y1, x2, y2, tierT, densidade) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  if (len < 3) return;
-  const ang = Math.atan2(dy, dx);
-  const perp = ang + Math.PI / 2;
-
-  const num = Math.max(4, Math.floor(len * 0.55 * densidade));
-
-  for (let i = 0; i < num; i++) {
-    const t = (i + 0.5) / num;
-    const px = x1 + dx * t;
-    const py = y1 + dy * t;
-
-    const lado = (i % 2 === 0) ? 1 : -1;
-    const jitter = aleatorio(-0.45, 0.45);
-    const needleAng = perp + lado * aleatorio(0.65, 1.15) + jitter;
-
-    const fatorLen = Math.sin(Math.min(1, t * 1.15) * Math.PI) * 0.55 + 0.6;
-    const needleLen = aleatorio(5, 11) * fatorLen * (len > 30 ? 1 : 0.8);
-
-    const nx = px + Math.cos(needleAng) * needleLen;
-    const ny = py + Math.sin(needleAng) * needleLen;
-
-    const brilho = 0.30 + tierT * 0.34 + Math.random() * 0.30;
-    const r = Math.round(12 + brilho * 34 + Math.random() * 12);
-    const g = Math.round(46 + brilho * 78 + Math.random() * 22);
-    const b = Math.round(14 + brilho * 24 + Math.random() * 12);
-
-    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(0.78 + Math.random() * 0.2).toFixed(2)})`;
-    ctx.lineWidth = 0.7 + Math.random() * 0.7;
-    ctx.beginPath();
-    ctx.moveTo(px, py);
-    ctx.lineTo(nx, ny);
-    ctx.stroke();
-
-    // Agulha "com geada" ocasional
-    if (Math.random() < 0.06) {
-      ctx.strokeStyle = "rgba(220, 240, 255, 0.75)";
-      ctx.lineWidth = 0.7;
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(nx, ny);
-      ctx.stroke();
-    }
-  }
-
-  // Broto mais claro na ponta (parte de cima da árvore)
-  if (tierT > 0.4) {
-    const angTopo = ang + aleatorio(-0.25, 0.25);
-    ctx.strokeStyle = "rgba(90, 150, 70, 0.85)";
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 + Math.cos(angTopo) * 7, y2 + Math.sin(angTopo) * 7);
-    ctx.stroke();
-  }
-}
-
-/* --- Neve acumulada sobre o galho --- */
-function desenharNeveNoGalho(ctx, x1, y1, x2, y2, fator) {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  if (len < 6) return;
-  const ang = Math.atan2(dy, dx);
-
-  let dirNeve = ang - Math.PI / 2;
-  if (Math.sin(dirNeve) > 0) dirNeve += Math.PI; // aponta para cima
-
-  const num = Math.floor(len * 0.42 * fator);
-  const offset = 3.4;
-
-  for (let i = 0; i < num; i++) {
-    if (Math.random() < 0.32) continue;
-
-    const t = Math.random();
-    const px = x1 + dx * t + Math.cos(dirNeve) * offset + aleatorio(-2.5, 2.5);
-    const py = y1 + dy * t + Math.sin(dirNeve) * offset + aleatorio(-1.5, 1.5);
-    const r = aleatorio(1.4, 3.2) * fator;
-
-    // Sombra azulada (volume)
-    ctx.fillStyle = "rgba(170, 196, 228, 0.45)";
-    ctx.beginPath();
-    ctx.arc(px, py + r * 0.55, r * 0.9, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Neve
-    ctx.fillStyle = `rgba(250, 253, 255, ${(0.78 + Math.random() * 0.22).toFixed(2)})`;
-    ctx.beginPath();
-    ctx.arc(px, py, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-/* --- Pinha detalhada --- */
-function desenharPinha(ctx, x, y, size, ang) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(ang);
-
-  const grad = ctx.createLinearGradient(0, -size, 0, size);
-  grad.addColorStop(0,    "#6b4726");
-  grad.addColorStop(0.55, "#4a2f17");
-  grad.addColorStop(1,    "#2e1c0d");
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, size * 0.58, size, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Escamas
-  for (let i = -2; i <= 2; i++) {
-    const yy = i * size * 0.32;
-    for (let j = -1; j <= 1; j++) {
-      const xx = j * size * 0.28 + ((i % 2 === 0) ? 0 : size * 0.14);
-
-      ctx.beginPath();
-      ctx.arc(xx, yy, size * 0.24, Math.PI * 0.1, Math.PI * 0.9);
-      ctx.strokeStyle = "rgba(20, 12, 5, 0.55)";
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(xx, yy - 0.8, size * 0.20, Math.PI * 0.15, Math.PI * 0.85);
-      ctx.strokeStyle = "rgba(180, 140, 90, 0.35)";
-      ctx.stroke();
-    }
-  }
-
-  ctx.restore();
-}
-
-/* --- Frutinhas vermelhas (cachecóis de Natal) --- */
-function desenharFrutinhas(ctx, x, y, raio) {
-  const qtd = 3 + Math.floor(Math.random() * 3);
-  for (let i = 0; i < qtd; i++) {
-    const bx = x + aleatorio(-raio, raio);
-    const by = y + aleatorio(-raio, raio);
-    const r = aleatorio(1.4, 2.6);
-
-    const g = ctx.createRadialGradient(bx - r * 0.3, by - r * 0.3, 0.2, bx, by, r);
-    g.addColorStop(0,    "#ff9a9a");
-    g.addColorStop(0.45, "#e02424");
-    g.addColorStop(1,    "#7c0d0d");
-
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(bx, by, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-/* --- Neve irregular na base --- */
-function desenharNeveBase(ctx, cx, h, w) {
-  const baseY = h * 0.92;
-  const baseWidth = w * 0.96;
-
-  ctx.fillStyle = "rgba(120, 150, 190, 0.35)";
-  ctx.beginPath();
-  ctx.ellipse(cx, baseY + 16, baseWidth * 0.55, h * 0.05, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Montes de neve (camada de baixo)
-  for (let i = 0; i < 14; i++) {
-    const t = i / 13;
-    const x = cx + (t - 0.5) * baseWidth * 0.9;
-    const moundW = w * (0.10 + Math.random() * 0.05);
-    const moundH = h * (0.045 + Math.random() * 0.03);
-    const y = baseY + Math.sin(i * 1.3) * h * 0.015;
-
-    const grad = ctx.createLinearGradient(0, y - moundH, 0, y + moundH);
-    grad.addColorStop(0,   "rgba(255, 255, 255, 0.98)");
-    grad.addColorStop(0.6, "rgba(235, 245, 255, 0.92)");
-    grad.addColorStop(1,   "rgba(180, 205, 235, 0.60)");
-
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.ellipse(x, y, moundW, moundH, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Realces brancos
-  for (let i = 0; i < 9; i++) {
-    const t = i / 8;
-    const x = cx + (t - 0.5) * baseWidth * 0.7;
-    const moundW = w * (0.06 + Math.random() * 0.04);
-    const moundH = h * (0.022 + Math.random() * 0.018);
-    const y = baseY - h * 0.012 + Math.sin(i * 2) * h * 0.01;
-
-    ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
-    ctx.beginPath();
-    ctx.ellipse(x, y, moundW, moundH, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Pontinhos cintilantes
-  for (let i = 0; i < 36; i++) {
-    const x = cx + (Math.random() - 0.5) * baseWidth * 0.82;
-    const y = baseY - Math.random() * h * 0.045;
-    ctx.fillStyle = `rgba(255, 255, 255, ${0.5 + Math.random() * 0.5})`;
-    ctx.beginPath();
-    ctx.arc(x, y, 0.5 + Math.random() * 1.1, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-/* ============================================================
-   4. ESTRELAS + AURORA
-   ============================================================ */
-let estrelas = [];
-
-function initEstrelas() {
-  const canvas = $("#canvas-fundo");
-  const { ctx, w, h } = prepararCanvas(canvas);
-  const qtdEstrelas = Math.floor((w * h) / 6000);
-  estrelas = [];
-  for (let i = 0; i < qtdEstrelas; i++) {
-    estrelas.push({
-      x: Math.random() * w,
-      y: Math.random() * h * 0.9,
-      r: aleatorio(0.3, 1.8),
-      brilho: aleatorio(0.3, 1.0),
-      velBrilho: aleatorio(0.002, 0.008),
-      fase: Math.random() * Math.PI * 2
-    });
-  }
-
-  function desenharEstrelas(tempo) {
-    ctx.clearRect(0, 0, w, h);
-
-    const t = tempo * 0.0002;
-    const aur1 = ctx.createRadialGradient(
-      w * (0.3 + 0.15 * Math.sin(t)),
-      h * (0.15 + 0.05 * Math.cos(t * 1.3)),
-      0,
-      w * 0.35, h * 0.25, w * 0.6
-    );
-    aur1.addColorStop(0, "rgba(60, 140, 220, 0.10)");
-    aur1.addColorStop(1, "rgba(60, 140, 220, 0)");
-    ctx.fillStyle = aur1;
-    ctx.fillRect(0, 0, w, h);
-
-    const aur2 = ctx.createRadialGradient(
-      w * (0.72 + 0.10 * Math.cos(t * 0.8)),
-      h * (0.85 + 0.06 * Math.sin(t * 1.1)),
-      0,
-      w * 0.75, h * 0.9, w * 0.55
-    );
-    aur2.addColorStop(0, "rgba(80, 200, 130, 0.09)");
-    aur2.addColorStop(1, "rgba(80, 200, 130, 0)");
-    ctx.fillStyle = aur2;
-    ctx.fillRect(0, 0, w, h);
-
-    for (const s of estrelas) {
-      const twinkle = 0.55 + 0.45 * Math.sin(tempo * s.velBrilho * 3 + s.fase);
-      const alpha = s.brilho * twinkle;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
-      ctx.fill();
-
-      if (s.r > 1.2) {
+      const t = now * 0.001;
+      for (const s of stars) {
+        const tw = 0.55 + 0.45 * Math.sin(t * s.speed * 2.2 + s.phase);
+        const alpha = s.brightness * tw;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * 2.4, 0, Math.PI * 2);
-        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.4);
-        grad.addColorStop(0, `rgba(232, 240, 255, ${(alpha * 0.35).toFixed(3)})`);
-        grad.addColorStop(1, "rgba(232, 240, 255, 0)");
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (s.r > 1.1) {
+          const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.6);
+          halo.addColorStop(0, `rgba(232, 240, 255, ${(alpha * 0.35).toFixed(3)})`);
+          halo.addColorStop(1, 'rgba(232, 240, 255, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    return {
+      init() { resize(); window.addEventListener('resize', debounce(resize, 200)); },
+      draw
+    };
+  })();
+
+  /* ==========================================================
+     SNOW
+     ========================================================== */
+  const Snow = (() => {
+    const canvas = getLayerCanvas('snow');
+    let ctx, W, H;
+    let flakes = [];
+    const MAX_FLAKES = 220;
+
+    function buildFlakes() {
+      const count = Math.min(MAX_FLAKES, Math.floor((W * H) / 5500));
+      flakes = [];
+      for (let i = 0; i < count; i++) {
+        const roll = Math.random();
+        let r, layer;
+        if (roll < 0.55)      { r = rand(0.5, 1.6);  layer = 0; }
+        else if (roll < 0.85) { r = rand(1.6, 3.0);  layer = 1; }
+        else                  { r = rand(3.0, 4.6);  layer = 2; }
+
+        flakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r,
+          layer,
+          speed: r * 0.32 + rand(0.2, 0.65) + layer * 0.12,
+          drift: rand(-0.45, 0.45),
+          phase: Math.random() * Math.PI * 2,
+          phaseSpeed: rand(0.0005, 0.0014),
+          sway: rand(0.14, 0.55)
+        });
+      }
+    }
+
+    function resize() {
+      const prep = prepareFullscreen(canvas);
+      ctx = prep.ctx; W = prep.w; H = prep.h;
+      buildFlakes();
+    }
+
+    function draw(now) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, W, H);
+
+      const t = now * 0.001;
+      const windBase = Math.sin(t * 0.25) * 0.4;
+      const mouseWind = (state.mouse.x - 0.5) * 0.35;
+
+      for (const f of flakes) {
+        if (!state.paused) {
+          f.y += f.speed;
+          f.x += f.drift + windBase + mouseWind +
+                 Math.sin(now * f.phaseSpeed + f.phase) * f.sway;
+
+          if (f.y > H + 20) { f.y = -20; f.x = Math.random() * W; }
+          if (f.x > W + 20) f.x = -20;
+          if (f.x < -20)    f.x = W + 20;
+        }
+
+        const alpha = 0.85 * (0.62 + 0.38 * Math.sin(now * 0.001 + f.phase));
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        grad.addColorStop(0,   `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.72, `rgba(240, 248, 255, ${(alpha * 0.82).toFixed(3)})`);
+        grad.addColorStop(1,   'rgba(220, 235, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        if (f.r > 2) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 3, 0, Math.PI * 2);
+          const glow = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3);
+          glow.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.24).toFixed(3)})`);
+          glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = glow;
+          ctx.fill();
+        }
+      }
+    }
+
+    return {
+      init() { resize(); window.addEventListener('resize', debounce(resize, 200)); },
+      draw
+    };
+  })();
+
+  /* ==========================================================
+     FIREWORKS
+     ========================================================== */
+  const Fireworks = (() => {
+    const canvas = getLayerCanvas('fireworks');
+    let ctx, W, H;
+    let particles = [];
+
+    const PALETTES = [
+      [0, 30, 45],
+      [120, 150, 180],
+      [200, 220, 260],
+      [320, 340, 360],
+      [45, 55, 60],
+      [180, 200, 240]
+    ];
+
+    function resize() {
+      const prep = prepareFullscreen(canvas);
+      ctx = prep.ctx; W = prep.w; H = prep.h;
+      particles = [];
+    }
+
+    function burst(xTarget, yTarget) {
+      if (!ctx) return;
+      const x = xTarget ?? rand(W * 0.15, W * 0.85);
+      const y = yTarget ?? rand(H * 0.12, H * 0.42);
+
+      const style = pick(['sphere', 'ring', 'willow']);
+      const palette = pick(PALETTES);
+      const count = style === 'ring' ? randInt(70, 100) : randInt(55, 95);
+
+      for (let i = 0; i < count; i++) {
+        let ang, vel;
+        if (style === 'ring') {
+          ang = (i / count) * Math.PI * 2 + rand(-0.08, 0.08);
+          vel = rand(3.6, 4.6);
+        } else if (style === 'willow') {
+          ang = Math.random() * Math.PI * 2;
+          vel = rand(1.2, 4.2);
+        } else {
+          ang = Math.random() * Math.PI * 2;
+          vel = rand(1.8, 6.2);
+        }
+
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * vel,
+          vy: Math.sin(ang) * vel,
+          gravity: style === 'willow' ? 0.05 : 0.028,
+          drag: style === 'willow' ? 0.99 : 0.985,
+          r: rand(0.55, 1.85),
+          life: randInt(50, 95),
+          lifeMax: 95,
+          alpha: 1,
+          hue: pick(palette) + rand(-14, 14)
+        });
+      }
+    }
+
+    function draw() {
+      if (!ctx) return;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+
+      if (!state.paused) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= p.drag;
+          p.vy *= p.drag;
+          p.life -= 1;
+          p.alpha = Math.max(0, p.life / p.lifeMax);
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+        }
+      }
+
+      for (const p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 100%, 65%, ${p.alpha.toFixed(3)})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+        grad.addColorStop(0, `hsla(${p.hue}, 100%, 65%, ${(p.alpha * 0.35).toFixed(3)})`);
+        grad.addColorStop(1, `hsla(${p.hue}, 100%, 65%, 0)`);
         ctx.fillStyle = grad;
         ctx.fill();
       }
+
+      if (!state.paused && Math.random() < 0.0035) burst();
     }
-  }
 
-  function loop(tempo) {
-    desenharEstrelas(tempo);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-}
+    return {
+      init() {
+        resize();
+        window.addEventListener('resize', debounce(resize, 200));
+        setTimeout(() => burst(), 2200);
+      },
+      draw, burst
+    };
+  })();
 
-/* ============================================================
-   5. NEVE CAINDO
-   ============================================================ */
-let flocos = [];
+  /* ==========================================================
+     TREE RENDERER
+     ========================================================== */
+  const Tree = (() => {
+    const canvas = $('#treeCanvas');
+    let resizeTimer = null;
+    let pinhasDrawn = 0;
+    let frutinhasDrawn = 0;
+    const MAX_PINHAS = 18;
+    const MAX_FRUTINHAS = 14;
 
-function initNeve() {
-  const canvas = $("#canvas-neve");
-  const { ctx, w, h } = prepararCanvas(canvas);
+    function resize() {
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+      if (w < 10 || h < 10) return;
 
-  const qtd = Math.min(280, Math.floor((w * h) / 4500));
-  flocos = [];
-  for (let i = 0; i < qtd; i++) {
-    const roll = Math.random();
-    let r;
-    if (roll < 0.55)      r = aleatorio(0.5, 1.6);
-    else if (roll < 0.85) r = aleatorio(1.6, 3.0);
-    else                  r = aleatorio(3.0, 4.6);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width  = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
 
-    flocos.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r,
-      velY: r * 0.35 + aleatorio(0.2, 0.7),
-      deriva: aleatorio(-0.5, 0.5),
-      fase: Math.random() * Math.PI * 2,
-      velFase: aleatorio(0.0005, 0.0015),
-      sway: aleatorio(0.15, 0.6)
-    });
-  }
+      pinhasDrawn = 0;
+      frutinhasDrawn = 0;
 
-  function atualizarNeve(tempo) {
-    ctx.clearRect(0, 0, w, h);
-    const wind = Math.sin(tempo * 0.0003) * 0.4;
+      const cx = w / 2;
+      const topY = h * TREE.TOP;
+      const bottomY = h * TREE.BASE;
+      const baseHalf = w * TREE.HALF_W;
 
-    for (const f of flocos) {
-      f.y += f.velY;
-      f.x += f.deriva + wind + Math.sin(tempo * f.velFase + f.fase) * f.sway;
+      drawBackVolume(ctx, cx, topY, bottomY, baseHalf);
+      drawTrunk(ctx, cx, bottomY, h, w);
+      drawFoliage(ctx, cx, topY, bottomY, baseHalf);
+      drawTopLeaders(ctx, cx, topY);
+      drawStarWarmth(ctx, cx, topY, w, h);
+      drawSnowBase(ctx, cx, h, w);
+    }
 
-      if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
-      if (f.x > w + 20) f.x = -20;
-      if (f.x < -20)    f.x = w + 20;
-
-      const alpha = 0.85 * (0.65 + 0.35 * Math.sin(tempo * 0.001 + f.fase));
+    function drawBackVolume(ctx, cx, topY, bottomY, baseHalf) {
+      const g = ctx.createLinearGradient(0, topY, 0, bottomY);
+      g.addColorStop(0,    'rgba(18, 62, 30, 0.52)');
+      g.addColorStop(0.30, 'rgba(14, 52, 26, 0.70)');
+      g.addColorStop(0.72, 'rgba(10, 42, 20, 0.82)');
+      g.addColorStop(1,    'rgba(5, 28, 13, 0.92)');
 
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-      grad.addColorStop(0,   `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
-      grad.addColorStop(0.7, `rgba(240, 248, 255, ${(alpha * 0.8).toFixed(3)})`);
-      grad.addColorStop(1,   `rgba(220, 235, 255, 0)`);
-      ctx.fillStyle = grad;
+      ctx.moveTo(cx - baseHalf * 0.10, topY + 2);
+      ctx.lineTo(cx + baseHalf * 0.10, topY + 2);
+      ctx.lineTo(cx + baseHalf * 0.88, bottomY);
+      ctx.lineTo(cx - baseHalf * 0.88, bottomY);
+      ctx.closePath();
+      ctx.fillStyle = g;
       ctx.fill();
 
-      if (f.r > 2) {
+      ctx.beginPath();
+      ctx.moveTo(cx - baseHalf * 0.06, topY + (bottomY - topY) * 0.06);
+      ctx.lineTo(cx + baseHalf * 0.06, topY + (bottomY - topY) * 0.06);
+      ctx.lineTo(cx + baseHalf * 0.50, bottomY);
+      ctx.lineTo(cx - baseHalf * 0.50, bottomY);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(3, 20, 9, 0.38)';
+      ctx.fill();
+    }
+
+    function drawTrunk(ctx, cx, bottomY, h, w) {
+      const trunkTop = bottomY - h * 0.015;
+      const trunkBottom = h * 0.965;
+      const topHalf = w * 0.036;
+      const bottomHalf = w * 0.058;
+
+      const g = ctx.createLinearGradient(cx - bottomHalf, 0, cx + bottomHalf, 0);
+      g.addColorStop(0,    '#0f0703');
+      g.addColorStop(0.22, '#2f1d10');
+      g.addColorStop(0.48, '#5c3a1e');
+      g.addColorStop(0.72, '#2f1d10');
+      g.addColorStop(1,    '#0f0703');
+
+      ctx.beginPath();
+      ctx.moveTo(cx - bottomHalf, trunkBottom);
+      ctx.quadraticCurveTo(cx - bottomHalf * 0.72, trunkBottom - 12, cx - topHalf, trunkTop);
+      ctx.lineTo(cx + topHalf, trunkTop);
+      ctx.quadraticCurveTo(cx + bottomHalf * 0.72, trunkBottom - 12, cx + bottomHalf, trunkBottom);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(12, 6, 2, 0.55)';
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const x = cx + (t - 0.5) * (topHalf + bottomHalf) * 0.94;
+        const y0 = trunkTop + 2 + Math.random() * 4;
+        const y1 = trunkBottom - 2;
+        ctx.lineWidth = 0.7 + Math.random() * 0.9;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 3, 0, Math.PI * 2);
-        const glow = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3);
-        glow.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.25).toFixed(3)})`);
-        glow.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = glow;
+        ctx.moveTo(x, y0);
+        ctx.bezierCurveTo(
+          x + (Math.random() - 0.5) * 6, (y0 + y1) / 2,
+          x + (Math.random() - 0.5) * 8, (y0 + y1) / 2 + 10,
+          x + (Math.random() - 0.5) * 5, y1
+        );
+        ctx.stroke();
+      }
+
+      const luz = ctx.createLinearGradient(cx, 0, cx + bottomHalf, 0);
+      luz.addColorStop(0,   'rgba(255, 210, 120, 0)');
+      luz.addColorStop(0.6, 'rgba(255, 210, 120, 0.14)');
+      luz.addColorStop(1,   'rgba(255, 210, 120, 0.02)');
+      ctx.fillStyle = luz;
+      ctx.beginPath();
+      ctx.moveTo(cx + topHalf * 0.15, trunkTop);
+      ctx.lineTo(cx + topHalf, trunkTop);
+      ctx.quadraticCurveTo(cx + bottomHalf * 0.72, trunkBottom - 12, cx + bottomHalf, trunkBottom);
+      ctx.lineTo(cx + bottomHalf * 0.45, trunkBottom);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(240, 248, 255, 0.9)';
+      ctx.beginPath();
+      ctx.ellipse(cx - bottomHalf * 0.35, trunkBottom - 6, bottomHalf * 0.55, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx + bottomHalf * 0.40, trunkBottom - 4, bottomHalf * 0.42, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawFoliage(ctx, cx, topY, bottomY, baseHalf) {
+      const TIERS = 20;
+      ctx.lineCap = 'round';
+
+      for (let tier = 0; tier < TIERS; tier++) {
+        const tierT = tier / (TIERS - 1);
+        const tierY = bottomY - tierT * (bottomY - topY);
+        const tierHalf = baseHalf * (1 - tierT * TREE.TAPER);
+        const numBranches = 5 + Math.floor((1 - tierT) * 5);
+
+        for (let side = -1; side <= 1; side += 2) {
+          for (let i = 0; i < numBranches; i++) {
+            const t = (i + 1) / numBranches;
+            const baseX = cx + side * tierHalf * 0.04;
+            const baseY = tierY - 5 + Math.random() * 7;
+            const tipX = cx + side * tierHalf * (0.18 + 0.82 * t) * rand(0.94, 1.03);
+            const tipY = tierY + 9 + i * 2.2 + Math.random() * 9 + t * tierHalf * 0.10;
+            drawBranch(ctx, baseX, baseY, tipX, tipY, tierT, tierHalf);
+          }
+        }
+
+        if (tierT < 0.90) {
+          const cTipX = cx + (Math.random() - 0.5) * tierHalf * 0.42;
+          const cTipY = tierY + 16 + Math.random() * 16;
+          drawBranch(ctx, cx, tierY - 5, cTipX, cTipY, tierT, tierHalf);
+        }
+      }
+    }
+
+    function drawBranch(ctx, x1, y1, x2, y2, tierT, tierHalf) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 4) return;
+      const ang = Math.atan2(dy, dx);
+
+      for (let s = 0; s < 3; s++) {
+        const t0 = s / 3, t1 = (s + 1) / 3;
+        ctx.beginPath();
+        ctx.moveTo(x1 + dx * t0, y1 + dy * t0);
+        ctx.lineTo(x1 + dx * t1, y1 + dy * t1);
+        ctx.lineWidth = Math.max(0.9, 2.6 - s * 0.55);
+        ctx.strokeStyle = `rgba(${52 - s * 6}, ${34 - s * 4}, ${20 - s * 2}, ${(0.86 - s * 0.09).toFixed(2)})`;
+        ctx.stroke();
+      }
+
+      const nSub = len > 48 ? 3 : 2;
+      for (let i = 0; i < nSub; i++) {
+        const t = 0.38 + i * (0.5 / nSub) + Math.random() * 0.08;
+        const sx = x1 + dx * t, sy = y1 + dy * t;
+        const lado = (i % 2 === 0) ? 1 : -1;
+        const subAng = ang + lado * rand(0.55, 0.95);
+        const subLen = len * rand(0.26, 0.42);
+        const ex = sx + Math.cos(subAng) * subLen;
+        const ey = sy + Math.sin(subAng) * subLen + subLen * 0.08;
+
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = 'rgba(48, 31, 18, 0.75)';
+        ctx.stroke();
+
+        drawNeedles(ctx, sx, sy, ex, ey, tierT, 0.85);
+        drawSnowOnBranch(ctx, sx, sy, ex, ey, 0.85);
+      }
+
+      drawNeedles(ctx, x1, y1, x2, y2, tierT, 1.0);
+      drawSnowOnBranch(ctx, x1, y1, x2, y2, 1.0);
+
+      if (pinhasDrawn < MAX_PINHAS && Math.random() < 0.028) {
+        const tt = rand(0.45, 0.85);
+        const px = x1 + dx * tt;
+        const py = y1 + dy * tt + 8;
+        drawPinecone(ctx, px, py, rand(5.5, 8.5), rand(-0.5, 0.5));
+        pinhasDrawn++;
+      }
+
+      if (frutinhasDrawn < MAX_FRUTINHAS && Math.random() < 0.018) {
+        const tt = rand(0.4, 0.8);
+        const px = x1 + dx * tt;
+        const py = y1 + dy * tt - 6;
+        drawBerries(ctx, px, py, 6);
+        frutinhasDrawn++;
+      }
+    }
+
+    function drawNeedles(ctx, x1, y1, x2, y2, tierT, density) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const ang = Math.atan2(dy, dx);
+      const perp = ang + Math.PI / 2;
+
+      const num = Math.max(4, Math.floor(len * 0.55 * density));
+      for (let i = 0; i < num; i++) {
+        const t = (i + 0.5) / num;
+        const px = x1 + dx * t;
+        const py = y1 + dy * t;
+
+        const side = (i % 2 === 0) ? 1 : -1;
+        const jitter = rand(-0.45, 0.45);
+        const needleAng = perp + side * rand(0.65, 1.15) + jitter;
+
+        const lenFactor = Math.sin(Math.min(1, t * 1.15) * Math.PI) * 0.55 + 0.6;
+        const needleLen = rand(5, 11) * lenFactor * (len > 30 ? 1 : 0.8);
+
+        const nx = px + Math.cos(needleAng) * needleLen;
+        const ny = py + Math.sin(needleAng) * needleLen;
+
+        const brilho = 0.30 + tierT * 0.34 + Math.random() * 0.30;
+        const r = Math.round(12 + brilho * 34 + Math.random() * 12);
+        const g = Math.round(46 + brilho * 78 + Math.random() * 22);
+        const b = Math.round(14 + brilho * 24 + Math.random() * 12);
+
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(0.78 + Math.random() * 0.2).toFixed(2)})`;
+        ctx.lineWidth = 0.7 + Math.random() * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(nx, ny);
+        ctx.stroke();
+
+        if (Math.random() < 0.06) {
+          ctx.strokeStyle = 'rgba(220, 240, 255, 0.75)';
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(nx, ny);
+          ctx.stroke();
+        }
+      }
+
+      if (tierT > 0.4) {
+        const angTopo = ang + rand(-0.25, 0.25);
+        ctx.strokeStyle = 'rgba(90, 150, 70, 0.85)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 + Math.cos(angTopo) * 7, y2 + Math.sin(angTopo) * 7);
+        ctx.stroke();
+      }
+    }
+
+    function drawSnowOnBranch(ctx, x1, y1, x2, y2, weight) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 6) return;
+      const ang = Math.atan2(dy, dx);
+
+      let snowAng = ang - Math.PI / 2;
+      if (Math.sin(snowAng) > 0) snowAng += Math.PI;
+
+      const count = Math.floor(len * 0.42 * weight);
+      const offset = 3.4;
+
+      for (let i = 0; i < count; i++) {
+        if (Math.random() < 0.32) continue;
+        const t = Math.random();
+        const nx = x1 + dx * t + Math.cos(snowAng) * offset + rand(-2.5, 2.5);
+        const ny = y1 + dy * t + Math.sin(snowAng) * offset + rand(-1.5, 1.5);
+        const r = rand(1.4, 3.2) * weight;
+
+        ctx.fillStyle = 'rgba(170, 196, 228, 0.45)';
+        ctx.beginPath();
+        ctx.arc(nx, ny + r * 0.55, r * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(250, 253, 255, ${(0.78 + Math.random() * 0.22).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(nx, ny, r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
-  }
 
-  function loop(tempo) {
-    atualizarNeve(tempo);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-}
+    function drawPinecone(ctx, x, y, size, ang) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
 
-/* ============================================================
-   6. FOGOS DE ARTIFÍCIO
-   ============================================================ */
-let particulasFogos = [];
-let canvasFogos, ctxFogos, wFogos, hFogos;
+      const g = ctx.createLinearGradient(0, -size, 0, size);
+      g.addColorStop(0,    '#6b4726');
+      g.addColorStop(0.55, '#4a2f17');
+      g.addColorStop(1,    '#2e1c0d');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size * 0.58, size, 0, 0, Math.PI * 2);
+      ctx.fill();
 
-function initFogos() {
-  canvasFogos = $("#canvas-fogos");
-  const prep = prepararCanvas(canvasFogos);
-  ctxFogos = prep.ctx;
-  wFogos = prep.w;
-  hFogos = prep.h;
+      for (let i = -2; i <= 2; i++) {
+        const yy = i * size * 0.32;
+        for (let j = -1; j <= 1; j++) {
+          const xx = j * size * 0.28 + ((i % 2 === 0) ? 0 : size * 0.14);
 
-  function loop() {
-    ctxFogos.globalCompositeOperation = "destination-out";
-    ctxFogos.fillStyle = "rgba(0, 0, 0, 0.14)";
-    ctxFogos.fillRect(0, 0, wFogos, hFogos);
-    ctxFogos.globalCompositeOperation = "lighter";
+          ctx.beginPath();
+          ctx.arc(xx, yy, size * 0.24, Math.PI * 0.1, Math.PI * 0.9);
+          ctx.strokeStyle = 'rgba(20, 12, 5, 0.55)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
 
-    for (let i = particulasFogos.length - 1; i >= 0; i--) {
-      const p = particulasFogos[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += p.grav;
-      p.vx *= 0.985;
-      p.vy *= 0.985;
-      p.vida -= 1;
-      p.alfa = Math.max(0, p.vida / p.vidaMax);
-      if (p.vida <= 0) {
-        particulasFogos.splice(i, 1);
-        continue;
+          ctx.beginPath();
+          ctx.arc(xx, yy - 0.8, size * 0.20, Math.PI * 0.15, Math.PI * 0.85);
+          ctx.strokeStyle = 'rgba(180, 140, 90, 0.35)';
+          ctx.stroke();
+        }
       }
-
-      ctxFogos.beginPath();
-      ctxFogos.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctxFogos.fillStyle = `hsla(${p.matiz}, 100%, 65%, ${p.alfa.toFixed(3)})`;
-      ctxFogos.fill();
-
-      ctxFogos.beginPath();
-      ctxFogos.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
-      const grad = ctxFogos.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
-      grad.addColorStop(0, `hsla(${p.matiz}, 100%, 65%, ${(p.alfa * 0.35).toFixed(3)})`);
-      grad.addColorStop(1, `hsla(${p.matiz}, 100%, 65%, 0)`);
-      ctxFogos.fillStyle = grad;
-      ctxFogos.fill();
+      ctx.restore();
     }
 
-    if (Math.random() < 0.004) dispararFogo();
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
+    function drawBerries(ctx, x, y, radius) {
+      const count = 3 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < count; i++) {
+        const bx = x + rand(-radius, radius);
+        const by = y + rand(-radius, radius);
+        const r = rand(1.4, 2.6);
 
-  setTimeout(dispararFogo, 2000);
-}
+        const g = ctx.createRadialGradient(bx - r * 0.3, by - r * 0.3, 0.2, bx, by, r);
+        g.addColorStop(0,    '#ff9a9a');
+        g.addColorStop(0.45, '#e02424');
+        g.addColorStop(1,    '#7c0d0d');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(bx, by, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
-function dispararFogo(xAlvo, yAlvo) {
-  if (!ctxFogos) return;
-  const x = xAlvo ?? aleatorio(wFogos * 0.15, wFogos * 0.85);
-  const y = yAlvo ?? aleatorio(hFogos * 0.12, hFogos * 0.42);
-  const paletas = [
-    [0, 30, 45],
-    [120, 150, 180],
-    [200, 220, 260],
-    [320, 340, 360],
-    [45, 55, 60]
-  ];
-  const paleta = escolher(paletas);
-  const qtd = aleatorioInt(60, 110);
-  for (let i = 0; i < qtd; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const vel = aleatorio(1.5, 6.5);
-    particulasFogos.push({
-      x, y,
-      vx: Math.cos(ang) * vel,
-      vy: Math.sin(ang) * vel,
-      grav: 0.028,
-      r: aleatorio(0.6, 1.8),
-      vida: aleatorioInt(50, 90),
-      vidaMax: 90,
-      alfa: 1,
-      matiz: escolher(paleta) + aleatorio(-15, 15)
-    });
-  }
-}
+    function drawTopLeaders(ctx, cx, topY) {
+      for (let i = 0; i < 4; i++) {
+        const spread = 10 + i * 5;
+        const baseY = topY + 24 + i * 9;
+        drawBranch(ctx, cx, baseY, cx - spread, baseY - 8, 1, 40);
+        drawBranch(ctx, cx, baseY, cx + spread, baseY - 8, 1, 40);
+      }
+      drawBranch(ctx, cx, topY + 30, cx, topY - 4, 1, 20);
+    }
 
-/* ============================================================
-   7. INTERAÇÃO — PRESENTES
-   ============================================================ */
-function configurarPresentes() {
-  const presentes = document.querySelectorAll(".presente");
-  const overlay = $("#overlay-mensagem");
-  const cfg = window.CONFIG || {};
+    function drawStarWarmth(ctx, cx, topY, w, h) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(cx, topY + 24, 0, cx, topY + 24, w * 0.58);
+      g.addColorStop(0,    'rgba(255, 226, 130, 0.20)');
+      g.addColorStop(0.35, 'rgba(255, 205, 95, 0.075)');
+      g.addColorStop(1,    'rgba(255, 205, 95, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
 
-  function abrir(presente) {
-    const rect = presente.getBoundingClientRect();
-    dispararFogo(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    function drawSnowBase(ctx, cx, h, w) {
+      const baseY = h * 0.92;
+      const baseW = w * 0.96;
 
-    const num = presente.getAttribute("data-presente");
-    const mensagens = {
-      "1": cfg.MENSAGEM_1 || "Feliz Natal!",
-      "2": cfg.MENSAGEM_2 || "Feliz Natal!",
-      "3": cfg.MENSAGEM_3 || "Feliz Natal!"
+      ctx.fillStyle = 'rgba(120, 150, 190, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(cx, baseY + 16, baseW * 0.55, h * 0.05, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let i = 0; i < 14; i++) {
+        const t = i / 13;
+        const x = cx + (t - 0.5) * baseW * 0.9;
+        const mw = w * (0.10 + Math.random() * 0.05);
+        const mh = h * (0.045 + Math.random() * 0.03);
+        const y = baseY + Math.sin(i * 1.3) * h * 0.015;
+
+        const g = ctx.createLinearGradient(0, y - mh, 0, y + mh);
+        g.addColorStop(0,   'rgba(255, 255, 255, 0.98)');
+        g.addColorStop(0.6, 'rgba(235, 245, 255, 0.92)');
+        g.addColorStop(1,   'rgba(180, 205, 235, 0.60)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(x, y, mw, mh, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const x = cx + (t - 0.5) * baseW * 0.7;
+        const mw = w * (0.06 + Math.random() * 0.04);
+        const mh = h * (0.022 + Math.random() * 0.018);
+        const y = baseY - h * 0.012 + Math.sin(i * 2) * h * 0.01;
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.beginPath();
+        ctx.ellipse(x, y, mw, mh, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < 36; i++) {
+        const x = cx + (Math.random() - 0.5) * baseW * 0.82;
+        const y = baseY - Math.random() * h * 0.045;
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.5 + Math.random() * 0.5).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 0.5 + Math.random() * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    return {
+      init() {
+        const tryDraw = (attempt = 0) => {
+          if (canvas.offsetWidth < 10 || canvas.offsetHeight < 10) {
+            if (attempt < 25) setTimeout(() => tryDraw(attempt + 1), 60);
+            return;
+          }
+          resize();
+        };
+        tryDraw();
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 260);
+        });
+      }
+    };
+  })();
+
+  /* ==========================================================
+     LIGHTS MANAGER
+     ========================================================== */
+  const Lights = (() => {
+    const layer = $('#lightsLayer');
+    const TOTAL = 62;
+    const MIN_DIST_FRAC = 0.052;
+
+    function generatePositions(canvasW, canvasH) {
+      const positions = [];
+      const minDist = canvasW * MIN_DIST_FRAC;
+      const maxAttempts = TOTAL * 60;
+      let attempts = 0;
+
+      while (positions.length < TOTAL && attempts < maxAttempts) {
+        attempts++;
+
+        const u = Math.random();
+        const tArea = Math.sqrt(u);
+        const yFrac = TREE.LIGHT_MIN_Y + tArea * (TREE.LIGHT_MAX_Y - TREE.LIGHT_MIN_Y);
+
+        const halfFrac = treeHalfWidthAt(yFrac) * TREE.LIGHT_MARGIN;
+        if (halfFrac < 0.004) continue;
+
+        const offsetFrac = rand(-1, 1) * halfFrac;
+        const xFrac = 0.5 + offsetFrac;
+
+        const px = xFrac * canvasW;
+        const py = yFrac * canvasH;
+
+        let tooClose = false;
+        for (const p of positions) {
+          if (Math.hypot(px - p.px, py - p.py) < minDist) { tooClose = true; break; }
+        }
+        if (tooClose) continue;
+
+        positions.push({ px, py, xFrac, yFrac });
+      }
+      return positions;
+    }
+
+    function build() {
+      if (!layer) return;
+      layer.innerHTML = '';
+
+      const canvasW = layer.clientWidth  || 520;
+      const canvasH = layer.clientHeight || 620;
+
+      const positions = generatePositions(canvasW, canvasH);
+
+      const baseHues = [];
+      for (let i = 0; i < positions.length; i++) {
+        baseHues.push((i * 360 / positions.length) + rand(-14, 14));
+      }
+      for (let i = baseHues.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [baseHues[i], baseHues[j]] = [baseHues[j], baseHues[i]];
+      }
+
+      positions.forEach((pt, i) => {
+        const el = document.createElement('div');
+        el.className = 'light ' + pick(['light--small', 'light--medium', 'light--medium', 'light--large']);
+        el.style.setProperty('--hue', baseHues[i].toFixed(1));
+
+        el.style.left = (pt.xFrac * 100).toFixed(3) + '%';
+        el.style.top  = (pt.yFrac * 100).toFixed(3) + '%';
+
+        const blinkDur   = rand(1.4, 3.1);
+        const blinkDelay = -rand(0, 6);
+        const hueDur   = rand(11, 20);
+        const hueDelay = -rand(0, 15);
+
+        el.style.animationDuration =
+          `${blinkDur.toFixed(2)}s, ${hueDur.toFixed(2)}s`;
+        el.style.animationDelay =
+          `${blinkDelay.toFixed(2)}s, ${hueDelay.toFixed(2)}s`;
+
+        layer.appendChild(el);
+      });
+    }
+
+    let rebuildTimer = null;
+    return {
+      init() {
+        const tryBuild = (attempt = 0) => {
+          if (!layer.clientWidth || layer.clientWidth < 50) {
+            if (attempt < 25) setTimeout(() => tryBuild(attempt + 1), 80);
+            return;
+          }
+          build();
+        };
+        tryBuild();
+
+        window.addEventListener('resize', () => {
+          clearTimeout(rebuildTimer);
+          rebuildTimer = setTimeout(build, 260);
+        });
+      }
+    };
+  })();
+
+  /* ==========================================================
+     PIANO SYNTH — reserva automática
+     ========================================================== */
+  const Piano = (() => {
+    let audioCtx = null;
+    let entrada = null;
+    let master = null;
+    let ondaPiano = null;
+    let playing = false;
+    let agendados = [];
+    let loopId = null;
+
+    const NOTAS = {
+      'G2': 98.00,  'A2': 110.00, 'B2': 123.47,
+      'C3': 130.81, 'D3': 146.83, 'E3': 164.81, 'F3': 174.61,
+      'G3': 196.00, 'A3': 220.00, 'B3': 246.94,
+      'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23,
+      'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
+      'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46,
+      'G5': 783.99, 'A5': 880.00
     };
 
-    $("#texto-cartao").textContent = mensagens[num] || "Feliz Natal!";
-    $("#assinatura-cartao").textContent = cfg.ASSINATURA || "";
+    const MELODIA = [
+      ['E5', 1], ['E5', 1], ['E5', 2],
+      ['E5', 1], ['E5', 1], ['E5', 2],
+      ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', 0.5], ['E5', 3],
+      ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', 0.5],
+      ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
+      ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2]
+    ];
 
-    overlay.classList.add("ativa");
-    document.body.style.overflow = "hidden";
-  }
+    const ACCOMP = [
+      [0, 'C3', 1.8, 0.065], [0.5, 'G3', 1.2, 0.045],
+      [2, 'C3', 1.8, 0.060], [2.5, 'E3', 1.2, 0.045],
+      [4, 'C3', 1.8, 0.065], [4.5, 'G3', 1.2, 0.045],
+      [6, 'C3', 1.8, 0.060], [6.5, 'E3', 1.2, 0.045],
 
-  presentes.forEach((el) => {
-    el.addEventListener("click", () => abrir(el));
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        abrir(el);
+      [8, 'C3', 1.6, 0.065], [8.5, 'G3', 1.2, 0.045],
+      [10, 'G3', 1.6, 0.062], [10.5, 'B3', 1.2, 0.045],
+      [11, 'D4', 1.8, 0.042],
+
+      [12, 'F3', 1.8, 0.065], [12.5, 'A3', 1.2, 0.048],
+      [14, 'F3', 1.6, 0.060], [14.5, 'C4', 1.2, 0.045],
+      [16, 'C3', 1.8, 0.065], [16.5, 'G3', 1.2, 0.045],
+      [18, 'C3', 1.8, 0.060], [18.5, 'E3', 1.2, 0.045],
+
+      [20, 'C3', 1.6, 0.065], [20.5, 'G3', 1.2, 0.045],
+      [22, 'G3', 1.6, 0.062], [22.5, 'B3', 1.2, 0.045],
+      [23, 'F3', 1.6, 0.050],
+
+      [24, 'G3', 2.0, 0.065], [24.5, 'B3', 1.4, 0.046],
+      [26, 'D4', 2.0, 0.046],
+      [28, 'C3', 2.4, 0.068], [28.4, 'E3', 1.8, 0.048],
+      [28.8, 'G3', 1.8, 0.046], [29.2, 'C4', 2.2, 0.048]
+    ];
+
+    function buildWave(ctxAudio) {
+      const N = 24;
+      const real = new Float32Array(N + 1);
+      const imag = new Float32Array(N + 1);
+      for (let k = 1; k <= N; k++) {
+        let a;
+        if (k === 1) a = 1.00;
+        else if (k === 2) a = 0.64;
+        else if (k === 3) a = 0.42;
+        else if (k === 4) a = 0.27;
+        else if (k === 5) a = 0.18;
+        else if (k === 6) a = 0.125;
+        else if (k === 7) a = 0.088;
+        else if (k === 8) a = 0.064;
+        else a = 0.62 / Math.pow(k, 1.65);
+        imag[k] = a * (k % 2 === 0 ? 0.92 : 1.0);
+      }
+      return ctxAudio.createPeriodicWave(real, imag, { disableNormalization: false });
+    }
+
+    function buildReverb(ctxAudio) {
+      const rate = ctxAudio.sampleRate;
+      const dur = 2.2;
+      const len = Math.floor(rate * dur);
+      const buf = ctxAudio.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          const t = i / len;
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.7) * 0.55;
+        }
+        const refs = ch === 0
+          ? [[0.022, 0.35], [0.049, 0.24], [0.081, 0.16]]
+          : [[0.027, 0.33], [0.055, 0.22], [0.089, 0.15]];
+        for (const [seg, force] of refs) {
+          const idx = Math.floor(seg * rate);
+          if (idx < len) d[idx] += force * (ch === 0 ? 1 : -1);
+        }
+      }
+      return buf;
+    }
+
+    function setupChain() {
+      if (master) return;
+
+      entrada = audioCtx.createGain();
+      entrada.gain.value = 1.0;
+
+      const filtroCorpo = audioCtx.createBiquadFilter();
+      filtroCorpo.type = 'lowpass';
+      filtroCorpo.frequency.value = 7200;
+      filtroCorpo.Q.value = 0.55;
+
+      const seca = audioCtx.createGain();
+      seca.gain.value = 0.84;
+
+      const reverbe = audioCtx.createGain();
+      reverbe.gain.value = 0.28;
+
+      const convolver = audioCtx.createConvolver();
+      convolver.buffer = buildReverb(audioCtx);
+
+      master = audioCtx.createGain();
+      master.gain.value = 0.92;
+
+      entrada.connect(filtroCorpo);
+      filtroCorpo.connect(seca);
+      filtroCorpo.connect(convolver);
+      convolver.connect(reverbe);
+      seca.connect(master);
+      reverbe.connect(master);
+      master.connect(audioCtx.destination);
+
+      if (!ondaPiano) ondaPiano = buildWave(audioCtx);
+    }
+
+    function martelo(inicio, volume) {
+      const dur = 0.018;
+      const rate = audioCtx.sampleRate;
+      const n = Math.max(1, Math.floor(rate * dur));
+      const buf = audioCtx.createBuffer(1, n, rate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) {
+        const t = i / n;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 3.2);
+      }
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+
+      const filtro = audioCtx.createBiquadFilter();
+      filtro.type = 'bandpass';
+      filtro.frequency.value = rand(1600, 2500);
+      filtro.Q.value = 1.1;
+
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(volume * 0.18, inicio);
+      g.gain.exponentialRampToValueAtTime(0.0001, inicio + dur);
+
+      src.connect(filtro);
+      filtro.connect(g);
+      g.connect(entrada);
+      src.start(inicio);
+      src.stop(inicio + dur + 0.005);
+
+      agendados.push({ oscs: [src], gains: [g] });
+    }
+
+    function tocarNota(freq, inicio, dur, vol) {
+      const tempoTotal = Math.max(dur * 1.55, 1.85);
+
+      const o1 = audioCtx.createOscillator();
+      const o2 = audioCtx.createOscillator();
+      const o3 = audioCtx.createOscillator();
+      o1.setPeriodicWave(ondaPiano);
+      o2.setPeriodicWave(ondaPiano);
+      o3.type = 'sine';
+      o1.frequency.setValueAtTime(freq, inicio);
+      o2.frequency.setValueAtTime(freq, inicio);
+      o3.frequency.setValueAtTime(freq, inicio);
+      o1.detune.setValueAtTime(-2.2, inicio);
+      o2.detune.setValueAtTime(+3.0, inicio);
+      o3.detune.setValueAtTime(0, inicio);
+
+      const g1 = audioCtx.createGain();
+      const g2 = audioCtx.createGain();
+      const g3 = audioCtx.createGain();
+      g1.gain.value = 0.58;
+      g2.gain.value = 0.38;
+      g3.gain.value = 0.26;
+
+      const filtro = audioCtx.createBiquadFilter();
+      filtro.type = 'lowpass';
+      const fAberta = clamp(freq * 8.5, 1800, 5600);
+      const fFechada = Math.max(freq * 2.1, 520);
+      filtro.Q.setValueAtTime(0.65, inicio);
+      filtro.frequency.setValueAtTime(fAberta, inicio);
+      filtro.frequency.exponentialRampToValueAtTime(
+        fFechada, inicio + Math.max(dur * 1.15, 0.85)
+      );
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, inicio);
+      env.gain.linearRampToValueAtTime(vol, inicio + 0.011);
+      env.gain.exponentialRampToValueAtTime(Math.max(vol * 0.42, 0.0005), inicio + 0.13);
+      env.gain.exponentialRampToValueAtTime(Math.max(vol * 0.13, 0.0004), inicio + dur * 0.88);
+      env.gain.exponentialRampToValueAtTime(0.0001, inicio + tempoTotal);
+
+      o1.connect(g1); o2.connect(g2); o3.connect(g3);
+      g1.connect(filtro); g2.connect(filtro); g3.connect(filtro);
+      filtro.connect(env); env.connect(entrada);
+
+      const fim = inicio + tempoTotal + 0.08;
+      o1.start(inicio); o1.stop(fim);
+      o2.start(inicio); o2.stop(fim);
+      o3.start(inicio); o3.stop(fim);
+
+      agendados.push({ oscs: [o1, o2, o3], gains: [g1, g2, g3, env] });
+
+      martelo(inicio, vol);
+    }
+
+    function agendar(inicioEm) {
+      const tempoBase = 0.42;
+      let tempo = inicioEm;
+      for (const [nota, dur] of MELODIA) {
+        const freq = NOTAS[nota];
+        if (!freq) { tempo += dur * tempoBase; continue; }
+        const durSeg = dur * tempoBase;
+        tocarNota(freq, tempo, durSeg, 0.155);
+        tempo += durSeg;
+      }
+      for (const [batida, nota, dur, vol] of ACCOMP) {
+        const freq = NOTAS[nota];
+        if (!freq) continue;
+        tocarNota(freq, inicioEm + batida * tempoBase, dur * tempoBase, vol);
+      }
+      return tempo;
+    }
+
+    function start() {
+      if (playing) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        setupChain();
+
+        playing = true;
+        const now = audioCtx.currentTime + 0.12;
+        const fim = agendar(now);
+        const intervalo = Math.max(6000, (fim - now + 2.2) * 1000);
+        loopId = setInterval(() => {
+          if (!playing) return;
+          agendar(audioCtx.currentTime + 0.12);
+        }, intervalo);
+      } catch (e) {
+        console.warn('Piano: Web Audio indisponível', e);
+      }
+    }
+
+    function stop() {
+      if (!playing) return;
+      playing = false;
+      if (loopId) { clearInterval(loopId); loopId = null; }
+      const now = audioCtx ? audioCtx.currentTime : 0;
+      agendados.forEach(item => {
+        try {
+          if (item.gains) item.gains.forEach(g => {
+            g.gain.cancelScheduledValues(now);
+            g.gain.setValueAtTime(g.gain.value || 0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          });
+          if (item.oscs) item.oscs.forEach(o => {
+            try { o.stop(now + 0.22); } catch (_) {}
+          });
+        } catch (_) {}
+      });
+      agendados = [];
+    }
+
+    return {
+      start, stop,
+      isPlaying: () => playing
+    };
+  })();
+
+  /* ==========================================================
+     MUSIC — música principal (musica.mp3) com fallback ao Piano
+     ========================================================== */
+  const Music = (() => {
+    const audio = new Audio('musica.mp3');
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0.85;
+
+    let audioCtx = null;
+    let source = null;
+    let analyser = null;
+    let dataArray = null;
+
+    let playing = false;
+    let useFile = false;
+    let triedFile = false;
+    let bassSmooth = 0;
+
+    function setupAudio() {
+      if (audioCtx) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        source = audioCtx.createMediaElementSource(audio);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.75;
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+      } catch (e) {
+        console.warn('Music: analisador indisponível', e);
+      }
+    }
+
+    function startFile() {
+      setupAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audio.play().then(() => {
+        useFile = true;
+        playing = true;
+        return true;
+      }).catch(() => {
+        useFile = false;
+        playing = false;
+        return false;
+      });
+    }
+
+    function startPiano() {
+      try { Piano.start(); } catch (_) {}
+      useFile = false;
+      playing = true;
+    }
+
+    function start() {
+      if (playing) return;
+      if (!triedFile) {
+        triedFile = true;
+        startFile().then(ok => {
+          if (!ok) startPiano();
+          syncUI();
+        });
+        return;
+      }
+      if (useFile) {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        audio.play()
+          .then(() => { playing = true; syncUI(); })
+          .catch(() => { startPiano(); syncUI(); });
+      } else {
+        startPiano();
+        syncUI();
+      }
+    }
+
+    function stop() {
+      if (!playing) return;
+      if (useFile) {
+        try { audio.pause(); } catch (_) {}
+      } else {
+        try { Piano.stop(); } catch (_) {}
+      }
+      playing = false;
+      syncUI();
+    }
+
+    function syncUI() {
+      const btn = document.getElementById('musicToggle');
+      if (!btn) return;
+      btn.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+
+    function update() {
+      if (!playing) {
+        bassSmooth *= 0.94;
+        return;
+      }
+      if (useFile && analyser && dataArray) {
+        analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for (let i = 0; i < 8; i++) sum += dataArray[i];
+        const bass = sum / 8 / 255;
+        bassSmooth = bassSmooth * 0.72 + bass * 0.28;
+      } else {
+        const t = performance.now() * 0.001;
+        bassSmooth = 0.55 + 0.18 * Math.sin(t * 8.2);
+      }
+    }
+
+    // Se o arquivo der erro no meio da reprodução, cai no piano
+    audio.addEventListener('error', () => {
+      if (!triedFile) return;
+      if (playing && useFile) {
+        useFile = false;
+        startPiano();
       }
     });
-  });
 
-  const fechar = () => {
-    overlay.classList.remove("ativa");
-    document.body.style.overflow = "";
-  };
-  $("#botao-fechar").addEventListener("click", fechar);
-  overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) fechar();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay.classList.contains("ativa")) fechar();
-  });
-}
+    // Log de diagnóstico
+    audio.addEventListener('canplaythrough', () => {
+      console.log('🎵 Music: musica.mp3 carregada e pronta.');
+    }, { once: true });
 
-/* ============================================================
-   8. MÚSICA — JINGLE BELLS TOCADA NO PIANO (Web Audio API)
-      Síntese realista de piano:
-      - PeriodicWave com 24 harmônicos
-      - 3 osciladores por nota (uníssono desafinado + sub-corda)
-      - Filtro passa-baixa dinâmico fechando conforme decai
-      - Ruído de martelo na batida
-      - Reverb acústico por convolução
-      - Acompanhamento de mão esquerda (baixo + acordes)
-   ============================================================ */
-let contextoAudio = null;
-let musicaTocando = false;
-let nosAgendados = [];
-let loopMusicaId = null;
-
-let pianoEntrada = null;
-let pianoMaster = null;
-let ondaPiano = null;
-
-const NOTAS = {
-  "G2": 98.00,  "A2": 110.00, "B2": 123.47,
-  "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61,
-  "G3": 196.00, "A3": 220.00, "B3": 246.94,
-  "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23,
-  "G4": 392.00, "A4": 440.00, "B4": 493.88,
-  "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46,
-  "G5": 783.99, "A5": 880.00
-};
-
-const MELODIA_JINGLE = [
-  ["E5", 1], ["E5", 1], ["E5", 2],
-  ["E5", 1], ["E5", 1], ["E5", 2],
-  ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 3],
-  ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5],
-  ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
-  ["E5", 1], ["D5", 1], ["D5", 1], ["E5", 1], ["D5", 2], ["G5", 2]
-];
-
-// Acompanhamento de piano (mão esquerda)
-const ACOMPANHAMENTO_JINGLE = [
-  [0,  "C3", 1.8, 0.065], [0.5, "G3", 1.2, 0.045],
-  [2,  "C3", 1.8, 0.060], [2.5, "E3", 1.2, 0.045],
-  [4,  "C3", 1.8, 0.065], [4.5, "G3", 1.2, 0.045],
-  [6,  "C3", 1.8, 0.060], [6.5, "E3", 1.2, 0.045],
-
-  [8,  "C3", 1.6, 0.065], [8.5, "G3", 1.2, 0.045],
-  [10, "G3", 1.6, 0.062], [10.5, "B3", 1.2, 0.045],
-  [11, "D4", 1.8, 0.042],
-
-  [12, "F3", 1.8, 0.065], [12.5, "A3", 1.2, 0.048],
-  [14, "F3", 1.6, 0.060], [14.5, "C4", 1.2, 0.045],
-  [16, "C3", 1.8, 0.065], [16.5, "G3", 1.2, 0.045],
-  [18, "C3", 1.8, 0.060], [18.5, "E3", 1.2, 0.045],
-
-  [20, "C3", 1.6, 0.065], [20.5, "G3", 1.2, 0.045],
-  [22, "G3", 1.6, 0.062], [22.5, "B3", 1.2, 0.045],
-  [23, "F3", 1.6, 0.050],
-
-  [24, "G3", 2.0, 0.065], [24.5, "B3", 1.4, 0.046],
-  [26, "D4", 2.0, 0.046],
-  [28, "C3", 2.4, 0.068], [28.4, "E3", 1.8, 0.048],
-  [28.8, "G3", 1.8, 0.046], [29.2, "C4", 2.2, 0.048]
-];
-
-function criarOndaPiano(ctxAudio) {
-  const numHarmonicos = 24;
-  const real = new Float32Array(numHarmonicos + 1);
-  const imag = new Float32Array(numHarmonicos + 1);
-
-  for (let k = 1; k <= numHarmonicos; k++) {
-    let amp;
-    if (k === 1) amp = 1.00;
-    else if (k === 2) amp = 0.64;
-    else if (k === 3) amp = 0.42;
-    else if (k === 4) amp = 0.27;
-    else if (k === 5) amp = 0.18;
-    else if (k === 6) amp = 0.125;
-    else if (k === 7) amp = 0.088;
-    else if (k === 8) amp = 0.064;
-    else amp = 0.62 / Math.pow(k, 1.65);
-
-    imag[k] = amp * (k % 2 === 0 ? 0.92 : 1.0);
-  }
-
-  return ctxAudio.createPeriodicWave(real, imag, { disableNormalization: false });
-}
-
-function criarReverbPiano(ctxAudio) {
-  const taxa = ctxAudio.sampleRate;
-  const duracao = 2.2;
-  const comprimento = Math.floor(taxa * duracao);
-  const buffer = ctxAudio.createBuffer(2, comprimento, taxa);
-
-  for (let canal = 0; canal < 2; canal++) {
-    const dados = buffer.getChannelData(canal);
-    for (let i = 0; i < comprimento; i++) {
-      const t = i / comprimento;
-      const envelope = Math.pow(1 - t, 2.7);
-      dados[i] = (Math.random() * 2 - 1) * envelope * 0.55;
-    }
-    const reflexos = canal === 0
-      ? [[0.022, 0.35], [0.049, 0.24], [0.081, 0.16]]
-      : [[0.027, 0.33], [0.055, 0.22], [0.089, 0.15]];
-
-    for (const [seg, forca] of reflexos) {
-      const idx = Math.floor(seg * taxa);
-      if (idx < comprimento) dados[idx] += forca * (canal === 0 ? 1 : -1);
-    }
-  }
-  return buffer;
-}
-
-function configurarCadeiaPiano() {
-  if (pianoMaster) return;
-
-  pianoEntrada = contextoAudio.createGain();
-  pianoEntrada.gain.value = 1.0;
-
-  const filtroCorpo = contextoAudio.createBiquadFilter();
-  filtroCorpo.type = "lowpass";
-  filtroCorpo.frequency.value = 7200;
-  filtroCorpo.Q.value = 0.55;
-
-  const ganhoSeco = contextoAudio.createGain();
-  ganhoSeco.gain.value = 0.84;
-
-  const ganhoReverb = contextoAudio.createGain();
-  ganhoReverb.gain.value = 0.28;
-
-  const convolver = contextoAudio.createConvolver();
-  convolver.buffer = criarReverbPiano(contextoAudio);
-
-  pianoMaster = contextoAudio.createGain();
-  pianoMaster.gain.value = 0.92;
-
-  pianoEntrada.connect(filtroCorpo);
-  filtroCorpo.connect(ganhoSeco);
-  filtroCorpo.connect(convolver);
-  convolver.connect(ganhoReverb);
-  ganhoSeco.connect(pianoMaster);
-  ganhoReverb.connect(pianoMaster);
-  pianoMaster.connect(contextoAudio.destination);
-
-  if (!ondaPiano) {
-    ondaPiano = criarOndaPiano(contextoAudio);
-  }
-}
-
-function tocarMarteloPiano(inicio, volume) {
-  const duracao = 0.018;
-  const taxa = contextoAudio.sampleRate;
-  const amostras = Math.max(1, Math.floor(taxa * duracao));
-  const buffer = contextoAudio.createBuffer(1, amostras, taxa);
-  const dados = buffer.getChannelData(0);
-  for (let i = 0; i < amostras; i++) {
-    const t = i / amostras;
-    dados[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 3.2);
-  }
-
-  const fonte = contextoAudio.createBufferSource();
-  fonte.buffer = buffer;
-
-  const filtro = contextoAudio.createBiquadFilter();
-  filtro.type = "bandpass";
-  filtro.frequency.value = aleatorio(1600, 2500);
-  filtro.Q.value = 1.1;
-
-  const gain = contextoAudio.createGain();
-  gain.gain.setValueAtTime(volume * 0.18, inicio);
-  gain.gain.exponentialRampToValueAtTime(0.0001, inicio + duracao);
-
-  fonte.connect(filtro);
-  filtro.connect(gain);
-  gain.connect(pianoEntrada);
-
-  fonte.start(inicio);
-  fonte.stop(inicio + duracao + 0.005);
-
-  nosAgendados.push({ oscs: [fonte], gains: [gain] });
-}
-
-function tocarNotaPiano(freq, inicio, duracao, volume) {
-  const tempoTotal = Math.max(duracao * 1.55, 1.85);
-
-  const osc1 = contextoAudio.createOscillator();
-  const osc2 = contextoAudio.createOscillator();
-  const osc3 = contextoAudio.createOscillator();
-
-  osc1.setPeriodicWave(ondaPiano);
-  osc2.setPeriodicWave(ondaPiano);
-  osc3.type = "sine";
-
-  osc1.frequency.setValueAtTime(freq, inicio);
-  osc2.frequency.setValueAtTime(freq, inicio);
-  osc3.frequency.setValueAtTime(freq, inicio);
-
-  osc1.detune.setValueAtTime(-2.2, inicio);
-  osc2.detune.setValueAtTime(+3.0, inicio);
-  osc3.detune.setValueAtTime(0, inicio);
-
-  const g1 = contextoAudio.createGain();
-  const g2 = contextoAudio.createGain();
-  const g3 = contextoAudio.createGain();
-  g1.gain.value = 0.58;
-  g2.gain.value = 0.38;
-  g3.gain.value = 0.26;
-
-  const filtroNota = contextoAudio.createBiquadFilter();
-  filtroNota.type = "lowpass";
-  const freqAberta = Math.min(Math.max(freq * 8.5, 1800), 5600);
-  const freqFechada = Math.max(freq * 2.1, 520);
-  filtroNota.Q.setValueAtTime(0.65, inicio);
-  filtroNota.frequency.setValueAtTime(freqAberta, inicio);
-  filtroNota.frequency.exponentialRampToValueAtTime(
-    freqFechada,
-    inicio + Math.max(duracao * 1.15, 0.85)
-  );
-
-  const env = contextoAudio.createGain();
-  env.gain.setValueAtTime(0.0001, inicio);
-  env.gain.linearRampToValueAtTime(volume, inicio + 0.011);
-  env.gain.exponentialRampToValueAtTime(Math.max(volume * 0.42, 0.0005), inicio + 0.13);
-  env.gain.exponentialRampToValueAtTime(Math.max(volume * 0.13, 0.0004), inicio + duracao * 0.88);
-  env.gain.exponentialRampToValueAtTime(0.0001, inicio + tempoTotal);
-
-  osc1.connect(g1);
-  osc2.connect(g2);
-  osc3.connect(g3);
-  g1.connect(filtroNota);
-  g2.connect(filtroNota);
-  g3.connect(filtroNota);
-  filtroNota.connect(env);
-  env.connect(pianoEntrada);
-
-  const fimOsc = inicio + tempoTotal + 0.08;
-  osc1.start(inicio); osc1.stop(fimOsc);
-  osc2.start(inicio); osc2.stop(fimOsc);
-  osc3.start(inicio); osc3.stop(fimOsc);
-
-  nosAgendados.push({
-    oscs: [osc1, osc2, osc3],
-    gains: [g1, g2, g3, env],
-    filtro: filtroNota
-  });
-
-  tocarMarteloPiano(inicio, volume);
-}
-
-function agendarMelodia(inicioEm) {
-  const tempoBase = 0.42;
-
-  // Melodia (mão direita)
-  let tempo = inicioEm;
-  for (const [nota, dur] of MELODIA_JINGLE) {
-    const freq = NOTAS[nota];
-    if (!freq) { tempo += dur * tempoBase; continue; }
-    const duracaoSeg = dur * tempoBase;
-    tocarNotaPiano(freq, tempo, duracaoSeg, 0.155);
-    tempo += duracaoSeg;
-  }
-
-  // Acompanhamento (mão esquerda)
-  for (const [batida, nota, dur, vol] of ACOMPANHAMENTO_JINGLE) {
-    const freq = NOTAS[nota];
-    if (!freq) continue;
-    const instante = inicioEm + batida * tempoBase;
-    tocarNotaPiano(freq, instante, dur * tempoBase, vol);
-  }
-
-  return tempo;
-}
-
-function iniciarMusica() {
-  if (musicaTocando) return;
-  try {
-    if (!contextoAudio) {
-      contextoAudio = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (contextoAudio.state === "suspended") {
-      contextoAudio.resume();
-    }
-
-    configurarCadeiaPiano();
-    if (!ondaPiano) {
-      ondaPiano = criarOndaPiano(contextoAudio);
-    }
-
-    musicaTocando = true;
-    const agora = contextoAudio.currentTime + 0.12;
-    const fim = agendarMelodia(agora);
-    const intervaloMs = Math.max(6000, (fim - agora + 2.2) * 1000);
-
-    loopMusicaId = setInterval(() => {
-      if (!musicaTocando) return;
-      const t = contextoAudio.currentTime + 0.12;
-      agendarMelodia(t);
-    }, intervaloMs);
-
-    $("#botao-musica").classList.add("tocando");
-  } catch (e) {
-    console.warn("Web Audio não disponível:", e);
-  }
-}
-
-function pararMusica() {
-  if (!musicaTocando) return;
-  musicaTocando = false;
-  if (loopMusicaId) { clearInterval(loopMusicaId); loopMusicaId = null; }
-
-  const agora = contextoAudio ? contextoAudio.currentTime : 0;
-  nosAgendados.forEach((item) => {
-    try {
-      if (item.gains) {
-        item.gains.forEach((g) => {
-          g.gain.cancelScheduledValues(agora);
-          g.gain.setValueAtTime(g.gain.value || 0.0001, agora);
-          g.gain.exponentialRampToValueAtTime(0.0001, agora + 0.18);
-        });
-      }
-      if (item.oscs) {
-        item.oscs.forEach((osc) => {
-          try { osc.stop(agora + 0.22); } catch (_) {}
-        });
-      }
-    } catch (_) { /* ignora */ }
-  });
-  nosAgendados = [];
-  $("#botao-musica").classList.remove("tocando");
-}
-
-function configurarBotaoMusica() {
-  const btn = $("#botao-musica");
-  btn.addEventListener("click", () => {
-    if (musicaTocando) pararMusica();
-    else iniciarMusica();
-  });
-
-  if (window.CONFIG && window.CONFIG.TOCAR_MUSICA) {
-    const iniciarUmaVez = () => {
-      iniciarMusica();
-      document.removeEventListener("click", iniciarUmaVez);
-      document.removeEventListener("touchstart", iniciarUmaVez);
+    return {
+      start, stop, update,
+      isPlaying: () => playing,
+      isUsingFile: () => useFile
     };
-    document.addEventListener("click", iniciarUmaVez, { once: false });
-    document.addEventListener("touchstart", iniciarUmaVez, { once: false });
+  })();
+
+  /* ==========================================================
+     DIALOG
+     ========================================================== */
+  const Dialog = (() => {
+    const overlay = $('#dialogOverlay');
+    const body = $('#dialogBody');
+    const signature = $('#dialogSignature');
+    const subtitle = $('#dialogSubtitle');
+    const closeBtn = $('#dialogClose');
+    let lastFocused = null;
+
+    function open(text) {
+      if (!overlay) return;
+      lastFocused = document.activeElement;
+
+      body.textContent = text;
+      signature.textContent = ASSINATURA;
+      subtitle.textContent = 'para ' + NOME;
+
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(() => closeBtn.focus(), 260);
+    }
+
+    function close() {
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      if (lastFocused && lastFocused.focus) {
+        lastFocused.focus();
+      }
+    }
+
+    function init() {
+      if (!overlay) return;
+      closeBtn.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          close();
+        }
+      });
+    }
+
+    return { init, open, close };
+  })();
+
+  /* ==========================================================
+     PRESENTS UI
+     ========================================================== */
+  const Presents = (() => {
+    function open(presentEl) {
+      const rect = presentEl.getBoundingClientRect();
+      Fireworks.burst(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2
+      );
+
+      const num = presentEl.getAttribute('data-present');
+      const text = MENSAGENS[num] || MENSAGENS['1'];
+      Dialog.open(text);
+    }
+
+    function init() {
+      $$('.present').forEach(el => {
+        el.addEventListener('click', () => open(el));
+      });
+    }
+
+    return { init };
+  })();
+
+  /* ==========================================================
+     MUSIC TOGGLE
+     ========================================================== */
+  const MusicToggle = (() => {
+    const btn = $('#musicToggle');
+
+    function init() {
+      if (!btn) return;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (Music.isPlaying()) Music.stop();
+        else Music.start();
+      });
+
+      if (TOCAR_MUSICA) {
+        const activate = () => {
+          if (!Music.isPlaying()) Music.start();
+          document.removeEventListener('click', activate);
+          document.removeEventListener('touchstart', activate);
+          document.removeEventListener('keydown', activate);
+        };
+        document.addEventListener('click', activate, { once: true });
+        document.addEventListener('touchstart', activate, { once: true });
+        document.addEventListener('keydown', activate, { once: true });
+      }
+    }
+
+    return { init };
+  })();
+
+  /* ==========================================================
+     GLOBAL EVENTS
+     ========================================================== */
+  function bindGlobalEvents() {
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.present')) return;
+      if (e.target.closest('.music-toggle')) return;
+      if (e.target.closest('.dialog-card')) return;
+      if (e.target.closest('.dialog-overlay')) return;
+      Fireworks.burst(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      state.mouse.x = e.clientX / window.innerWidth;
+      state.mouse.y = e.clientY / window.innerHeight;
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      state.paused = document.hidden;
+    });
   }
-}
 
-/* ============================================================
-   9. RESIZE
-   ============================================================ */
-let resizeDebounce;
-window.addEventListener("resize", () => {
-  clearTimeout(resizeDebounce);
-  resizeDebounce = setTimeout(() => {
-    if ($("#canvas-fundo")) {
-      const prep = prepararCanvas($("#canvas-fundo"));
-      const qtdEstrelas = Math.floor((prep.w * prep.h) / 6000);
-      estrelas = [];
-      for (let i = 0; i < qtdEstrelas; i++) {
-        estrelas.push({
-          x: Math.random() * prep.w,
-          y: Math.random() * prep.h * 0.9,
-          r: aleatorio(0.3, 1.8),
-          brilho: aleatorio(0.3, 1.0),
-          velBrilho: aleatorio(0.002, 0.008),
-          fase: Math.random() * Math.PI * 2
-        });
-      }
+  /* ==========================================================
+     RENDER LOOP
+     ========================================================== */
+  function startRenderLoop() {
+    function frame(now) {
+      StarField.draw(now);
+      Snow.draw(now);
+      Fireworks.draw();
+      Music.update();
+      requestAnimationFrame(frame);
     }
-    if ($("#canvas-neve")) {
-      const prep = prepararCanvas($("#canvas-neve"));
-      const qtd = Math.min(280, Math.floor((prep.w * prep.h) / 4500));
-      flocos = [];
-      for (let i = 0; i < qtd; i++) {
-        const roll = Math.random();
-        let r;
-        if (roll < 0.55)      r = aleatorio(0.5, 1.6);
-        else if (roll < 0.85) r = aleatorio(1.6, 3.0);
-        else                  r = aleatorio(3.0, 4.6);
+    requestAnimationFrame(frame);
+  }
 
-        flocos.push({
-          x: Math.random() * prep.w,
-          y: Math.random() * prep.h,
-          r,
-          velY: r * 0.35 + aleatorio(0.2, 0.7),
-          deriva: aleatorio(-0.5, 0.5),
-          fase: Math.random() * Math.PI * 2,
-          velFase: aleatorio(0.0005, 0.0015),
-          sway: aleatorio(0.15, 0.6)
-        });
-      }
-    }
-    if ($("#canvas-fogos")) {
-      const prep = prepararCanvas($("#canvas-fogos"));
-      ctxFogos = prep.ctx;
-      wFogos = prep.w;
-      hFogos = prep.h;
-      particulasFogos = [];
-    }
-  }, 250);
-});
+  /* ==========================================================
+     INIT
+     ========================================================== */
+  function init() {
+    const nameHost = $('#nameHost');
+    if (nameHost) nameHost.textContent = NOME;
+    document.title = `Feliz Natal, ${NOME} ❄️`;
 
-/* ============================================================
-   10. INICIALIZAÇÃO
-   ============================================================ */
-window.addEventListener("DOMContentLoaded", () => {
-  aplicarConfig();
-  criarLuzesDaArvore();
-  inicializarArvore();
-  initEstrelas();
-  initNeve();
-  initFogos();
-  configurarPresentes();
-  configurarBotaoMusica();
+    StarField.init();
+    Snow.init();
+    Fireworks.init();
+    Tree.init();
+    Lights.init();
+    Dialog.init();
+    Presents.init();
+    MusicToggle.init();
+    bindGlobalEvents();
+    startRenderLoop();
 
-  document.addEventListener("click", (e) => {
-    if (e.target.closest(".presente")) return;
-    if (e.target.closest(".botao-musica")) return;
-    dispararFogo(e.clientX, e.clientY);
-  });
+    console.log(
+      `%c🎄 Feliz Natal, ${NOME}! %cFeito com carinho por Thalyson.`,
+      'font-size: 20px; color: #f5c842; font-weight: bold;',
+      'font-size: 12px; color: #c9d6ee;'
+    );
+  }
 
-  console.log(
-    "%c🎄 Feliz Natal, Larissa! %cFeito com carinho por Thalyson.",
-    "font-size: 20px; color: #f5c842; font-weight: bold;",
-    "font-size: 12px; color: #c9d6ee;"
-  );
-});
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 </script>
+
 </body>
 </html>
