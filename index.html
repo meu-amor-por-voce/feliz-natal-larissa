@@ -186,7 +186,7 @@ body {
 }
 
 /* ============================================================
-   5. ÁRVORE DE NATAL MAIOR (canvas realista + estrela + luzes)
+   5. ÁRVORE DE NATAL (canvas realista + estrela + pisca-pisca)
    ============================================================ */
 .cena-arvore {
   position: relative;
@@ -208,7 +208,7 @@ body {
   pointer-events: none;
 }
 
-/* Brilho quente atrás da árvore ampliado */
+/* Brilho quente atrás da árvore */
 .cena-arvore::before {
   content: "";
   position: absolute;
@@ -220,8 +220,8 @@ body {
   max-height: 150vw;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle,
-    rgba(245, 200, 66, 0.20) 0%,
-    rgba(245, 200, 66, 0.07) 36%,
+    rgba(255, 220, 110, 0.22) 0%,
+    rgba(245, 200, 66, 0.08) 36%,
     transparent 70%);
   filter: blur(10px);
   pointer-events: none;
@@ -229,25 +229,30 @@ body {
   z-index: 0;
 }
 
-/* Estrela no topo (maior para acompanhar a árvore) */
+/* ============================================================
+   ESTRELA NO TOPO — maior, mais detalhada e mais brilhante
+   ============================================================ */
 .estrela-topo {
   position: absolute;
-  top: -14px;
+  top: -26px;
   left: 50%;
   transform: translateX(-50%);
-  width: 98px;
-  height: 98px;
-  z-index: 4;
-  animation: girarEstrela 8s linear infinite,
-             pulsarEstrela 2.4s ease-in-out infinite;
+  width: 128px;
+  height: 128px;
+  z-index: 6;
+  pointer-events: none;
+  animation: girarEstrela 12s linear infinite,
+             pulsarEstrela 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 245, 200, 0.95))
+          drop-shadow(0 0 26px rgba(255, 213, 74, 0.85))
+          drop-shadow(0 0 62px rgba(255, 190, 40, 0.62));
 }
 
-.estrela-topo svg { width: 100%; height: 100%; display: block; }
-
-.estrela-topo svg path {
-  fill: var(--dourado-claro);
-  filter: drop-shadow(0 0 14px var(--dourado))
-          drop-shadow(0 0 32px rgba(245,200,66,0.65));
+.estrela-topo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
 /* ============================================================
@@ -262,24 +267,27 @@ body {
 
 .luz {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  will-change: transform, opacity;
-  /* Cor e brilho vêm de variáveis CSS definidas pelo JS */
+  will-change: transform, opacity, filter;
   background: radial-gradient(circle,
     #ffffff 0%,
-    #ffffff 22%,
-    var(--luz-cor, #ffe680) 58%,
+    #ffffff 20%,
+    var(--luz-cor, #ffe680) 55%,
     var(--luz-escura, #c9a030) 100%);
   box-shadow:
-    0 0 10px var(--luz-cor, #ffe680),
-    0 0 22px var(--luz-cor, #ffe680),
-    0 0 40px var(--luz-brilho, rgba(255,230,128,0.65));
+    0 0 8px var(--luz-cor, #ffe680),
+    0 0 20px var(--luz-cor, #ffe680),
+    0 0 38px var(--luz-brilho, rgba(255,230,128,0.65));
 }
 
-/* Núcleo branco quente para dar aspecto de lâmpada acesa */
+.luz.luz-grande {
+  width: 17px;
+  height: 17px;
+}
+
 .luz::after {
   content: "";
   position: absolute;
@@ -292,25 +300,6 @@ body {
   background: #ffffff;
   box-shadow: 0 0 6px #ffffff;
   opacity: 0.95;
-}
-
-/* 3 ritmos distintos de piscada para nunca ficarem sincronizadas */
-.luz.piscar-1 {
-  animation-name: piscarArco1;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.luz.piscar-2 {
-  animation-name: piscarArco2;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.luz.piscar-3 {
-  animation-name: piscarArco3;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
 }
 
 /* ============================================================
@@ -696,18 +685,21 @@ body {
   to   { transform: translateX(-50%) rotate(360deg); }
 }
 
+/* Estrela: brilho pulsante forte */
 @keyframes pulsarEstrela {
   0%, 100% {
-    filter: drop-shadow(0 0 12px var(--dourado))
-            drop-shadow(0 0 28px rgba(245,200,66,0.6));
+    filter: drop-shadow(0 0 10px rgba(255, 245, 200, 0.92))
+            drop-shadow(0 0 24px rgba(255, 213, 74, 0.82))
+            drop-shadow(0 0 56px rgba(255, 190, 40, 0.58));
   }
   50% {
-    filter: drop-shadow(0 0 22px var(--dourado-claro))
-            drop-shadow(0 0 50px rgba(245,200,66,0.9));
+    filter: drop-shadow(0 0 18px rgba(255, 253, 235, 1))
+            drop-shadow(0 0 40px rgba(255, 220, 100, 0.98))
+            drop-shadow(0 0 90px rgba(255, 190, 40, 0.88));
   }
 }
 
-/* Piscadas do pisca-pisca arco-íris (3 ritmos diferentes) */
+/* Piscadas do pisca-pisca (3 ritmos diferentes) */
 @keyframes piscarArco1 {
   0%, 100% {
     opacity: 0.25;
@@ -753,6 +745,12 @@ body {
   }
 }
 
+/* Giro suave de matiz: cada luz percorre o arco-íris devagar */
+@keyframes corArcoIris {
+  from { filter: hue-rotate(0deg) saturate(1.08); }
+  to   { filter: hue-rotate(360deg) saturate(1.08); }
+}
+
 @keyframes pulsarBotao {
   0%, 100% { box-shadow: 0 0 22px rgba(245,200,66,0.35); }
   50%      { box-shadow: 0 0 40px rgba(245,200,66,0.85); }
@@ -765,22 +763,17 @@ body {
   .conteudo { padding: 28px 18px 70px; gap: 30px; }
 
   .cena-arvore {
-    width: 340px;
-    height: 430px;
+    width: 360px;
+    height: 460px;
   }
   .estrela-topo {
-    width: 66px;
-    height: 66px;
-    top: -9px;
+    width: 92px;
+    height: 92px;
+    top: -20px;
   }
-  .luz {
-    width: 11px;
-    height: 11px;
-  }
-  .luz::after {
-    width: 4px;
-    height: 4px;
-  }
+  .luz { width: 10px; height: 10px; }
+  .luz.luz-grande { width: 13px; height: 13px; }
+  .luz::after { width: 4px; height: 4px; }
 
   .presente .caixa { width: 72px; height: 62px; }
   .presente .fita-v { width: 12px; }
@@ -797,8 +790,8 @@ body {
 
 @media (max-width: 380px) {
   .cena-arvore {
-    width: 300px;
-    height: 385px;
+    width: 310px;
+    height: 400px;
   }
   .cena-presentes { gap: 12px; }
 }
@@ -838,13 +831,69 @@ body {
     <hr class="linha-dourada" aria-hidden="true">
   </header>
 
-  <!-- Árvore realista maior + estrela + pisca-pisca arco-íris -->
+  <!-- Árvore realista + estrela brilhante + pisca-pisca arco-íris -->
   <section class="cena-arvore" aria-label="Árvore de Natal iluminada">
     <canvas id="canvas-arvore" aria-hidden="true"></canvas>
 
+    <!-- Estrela nova, em SVG com halo, raios e gradientes -->
     <div class="estrela-topo" aria-hidden="true">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 5 L61 38 L96 38 L68 58 L79 92 L50 71 L21 92 L32 58 L4 38 L39 38 Z"/>
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="starFill" cx="50%" cy="42%" r="62%">
+            <stop offset="0%"   stop-color="#ffffff"/>
+            <stop offset="28%"  stop-color="#fff8cc"/>
+            <stop offset="55%"  stop-color="#ffd84a"/>
+            <stop offset="82%"  stop-color="#f2a91c"/>
+            <stop offset="100%" stop-color="#b57510"/>
+          </radialGradient>
+          <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#fff6c4" stop-opacity="0.95"/>
+            <stop offset="35%"  stop-color="#ffd24a" stop-opacity="0.55"/>
+            <stop offset="70%"  stop-color="#ffb300" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#ffb300" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="starCore" cx="50%" cy="45%" r="50%">
+            <stop offset="0%"   stop-color="#ffffff"/>
+            <stop offset="60%"  stop-color="#fff9dd"/>
+            <stop offset="100%" stop-color="#ffe47a"/>
+          </radialGradient>
+          <filter id="starBlur" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+          <filter id="starBlurBig" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="12"/>
+          </filter>
+        </defs>
+
+        <!-- Halo difuso -->
+        <circle cx="100" cy="100" r="92" fill="url(#starHalo)" filter="url(#starBlurBig)"/>
+
+        <!-- Raios de luz -->
+        <g stroke="url(#starHalo)" stroke-linecap="round" opacity="0.9">
+          <line x1="100" y1="8"   x2="100" y2="52"  stroke-width="4"/>
+          <line x1="100" y1="148" x2="100" y2="192" stroke-width="3"/>
+          <line x1="8"   y1="100" x2="52"  y2="100" stroke-width="4"/>
+          <line x1="148" y1="100" x2="192" y2="100" stroke-width="3"/>
+          <line x1="30"  y1="30"  x2="62"  y2="62"  stroke-width="2.5"/>
+          <line x1="138" y1="138" x2="170" y2="170" stroke-width="2.5"/>
+          <line x1="170" y1="30"  x2="138" y2="62"  stroke-width="2.5"/>
+          <line x1="62"  y1="138" x2="30"  y2="170" stroke-width="2.5"/>
+        </g>
+
+        <!-- Glow atrás da estrela -->
+        <path d="M100 18 L121 74 L181 76 L134 112 L151 170 L100 136 L49 170 L66 112 L19 76 L79 74 Z"
+              fill="#ffd24a" filter="url(#starBlur)" opacity="0.95"/>
+
+        <!-- Estrela principal -->
+        <path d="M100 18 L121 74 L181 76 L134 112 L151 170 L100 136 L49 170 L66 112 L19 76 L79 74 Z"
+              fill="url(#starFill)" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round"/>
+
+        <!-- Núcleo brilhante -->
+        <path d="M100 54 L109 84 L140 85 L115 103 L124 132 L100 115 L76 132 L85 103 L60 85 L91 84 Z"
+              fill="url(#starCore)" opacity="0.96"/>
+
+        <!-- Reflexo pontual -->
+        <circle cx="100" cy="96" r="9" fill="#ffffff" opacity="0.9" filter="url(#starBlur)"/>
       </svg>
     </div>
 
@@ -935,6 +984,26 @@ function prepararCanvas(canvas) {
 }
 
 /* ============================================================
+   GEOMETRIA COMPARTILHADA DA ÁRVORE
+   (mesmas proporções usadas no desenho e no posicionamento
+    do pisca-pisca — garante que TODAS as luzes fiquem na árvore)
+   ============================================================ */
+const GEOM = {
+  TOPO: 0.15,          // topo da copa (fração da altura)
+  BASE: 0.86,          // base da copa (fração da altura)
+  LARGURA_BASE: 0.90   // largura total na base (fração da largura)
+};
+
+/* Meia-largura da copa (em fração da largura do container)
+   para uma dada altura yFrac (fração da altura). */
+function meiaLarguraFracArvore(yFrac) {
+  if (yFrac < GEOM.TOPO || yFrac > GEOM.BASE) return 0;
+  const t = (yFrac - GEOM.TOPO) / (GEOM.BASE - GEOM.TOPO); // 0 topo → 1 base
+  const tierT = 1 - t;
+  return (GEOM.LARGURA_BASE / 2) * (1 - tierT * 0.88);
+}
+
+/* ============================================================
    1. APLICAR CONFIG
    ============================================================ */
 function aplicarConfig() {
@@ -946,126 +1015,132 @@ function aplicarConfig() {
 }
 
 /* ============================================================
-   2. PISCA-PISCA ARCO-ÍRIS ESPALHADO PELA ÁRVORE
-      - 56 luzes distribuídas aleatoriamente dentro do cone da árvore
-      - Distância mínima entre luzes (nada de linhas retas ou sincronizadas)
-      - 10 cores do arco-íris + 3 padrões de piscada dessincronizados
+   2. PISCA-PISCA ARCO-ÍRIS — TODOS DENTRO DA ÁRVORE
+      - Sorteia pontos DENTRO do cone real da copa
+      - Valida cada ponto contra a meia-largura da árvore naquela altura
+      - Rejeição por distância mínima (nunca em linha reta)
+      - 10 cores do arco-íris + 3 ritmos de piscada + giro de matiz
    ============================================================ */
 function criarLuzesDaArvore() {
   const container = $("#luzes-container");
   if (!container) return;
   container.innerHTML = "";
 
-  // Paleta completa do arco-íris (10 cores bem vivas)
   const PALETA_ARCO_IRIS = [
-    { cor: "#ff2a2a", escura: "#b71c1c", brilho: "rgba(255, 42, 42, 0.65)"  }, // Vermelho
-    { cor: "#ff7b00", escura: "#b84d00", brilho: "rgba(255, 123, 0, 0.65)"  }, // Laranja
-    { cor: "#ffe600", escura: "#c9a300", brilho: "rgba(255, 230, 0, 0.65)"  }, // Amarelo
-    { cor: "#7dff00", escura: "#4ca300", brilho: "rgba(125, 255, 0, 0.65)"  }, // Verde-limão
-    { cor: "#00e64d", escura: "#008f30", brilho: "rgba(0, 230, 77, 0.65)"   }, // Verde
-    { cor: "#00e5ff", escura: "#008c9e", brilho: "rgba(0, 229, 255, 0.65)"  }, // Ciano/Turquesa
-    { cor: "#2979ff", escura: "#1546a3", brilho: "rgba(41, 121, 255, 0.65)" }, // Azul
-    { cor: "#651fff", escura: "#380b9e", brilho: "rgba(101, 31, 255, 0.65)" }, // Anil/Índigo
-    { cor: "#aa00ff", escura: "#660099", brilho: "rgba(170, 0, 255, 0.65)"  }, // Violeta
-    { cor: "#ff00aa", escura: "#990066", brilho: "rgba(255, 0, 170, 0.65)"  }  // Rosa/Magenta
+    { cor: "#ff2a2a", escura: "#b71c1c", brilho: "rgba(255, 42, 42, 0.65)"  },
+    { cor: "#ff7b00", escura: "#b84d00", brilho: "rgba(255, 123, 0, 0.65)"  },
+    { cor: "#ffe600", escura: "#c9a300", brilho: "rgba(255, 230, 0, 0.65)"  },
+    { cor: "#7dff00", escura: "#4ca300", brilho: "rgba(125, 255, 0, 0.65)"  },
+    { cor: "#00e64d", escura: "#008f30", brilho: "rgba(0, 230, 77, 0.65)"   },
+    { cor: "#00e5ff", escura: "#008c9e", brilho: "rgba(0, 229, 255, 0.65)"  },
+    { cor: "#2979ff", escura: "#1546a3", brilho: "rgba(41, 121, 255, 0.65)" },
+    { cor: "#651fff", escura: "#380b9e", brilho: "rgba(101, 31, 255, 0.65)" },
+    { cor: "#aa00ff", escura: "#660099", brilho: "rgba(170, 0, 255, 0.65)"  },
+    { cor: "#ff00aa", escura: "#990066", brilho: "rgba(255, 0, 170, 0.65)"  }
   ];
 
-  const TOTAL_LUZES = 56;
+  const TOTAL = 58;
+
+  // Tamanho real do container (onde o canvas é desenhado)
+  const W = container.clientWidth  || 520;
+  const H = container.clientHeight || 620;
+
+  const Y_TOPO_LUZ = 0.185; // começa abaixo do topo (não fica perto da estrela)
+  const Y_BASE_LUZ = 0.80;  // termina acima da base/neve
+  const MARGEM = 0.82;      // mantém a luz bem dentro dos galhos (nunca na borda)
+  const MIN_DIST_PX = W * 0.050; // ~26px no desktop, escala com o container
+
   const pontos = [];
-  const MIN_DIST = 0.058; // distância mínima normalizada (evita aglomeração)
-
-  // Geometria da árvore no canvas:
-  // topo da copa = 15% da altura, base = 86% da altura
-  const TOPO = 0.15;
-  const BASE = 0.86;
-  const LARGURA_MAX = 0.90; // 90% da largura do container
-
-  // Função que calcula a meia-largura disponível (%) em uma dada altura yPct
-  function meiaLarguraEm(yPct) {
-    const p = Math.max(0, Math.min(1, (yPct - TOPO) / (BASE - TOPO)));
-    // Afunila até o topo e mantém uma margem para as luzes ficarem dentro dos galhos
-    return (LARGURA_MAX * 50) * (0.12 + 0.88 * p) * 0.84;
-  }
-
   let tentativas = 0;
-  while (pontos.length < TOTAL_LUZES && tentativas < 4000) {
+
+  while (pontos.length < TOTAL && tentativas < 15000) {
     tentativas++;
 
-    // Sorteia altura entre 18% e 83% da árvore
-    const yNorm = aleatorio(0.19, 0.83);
-    const yPct = yNorm * 100;
-    const half = meiaLarguraEm(yPct);
+    // Amostragem em área: mais luzes embaixo (onde a árvore é mais larga)
+    const tArea = Math.sqrt(Math.random());
+    const yFrac = Y_TOPO_LUZ + tArea * (Y_BASE_LUZ - Y_TOPO_LUZ);
 
-    // Sorteia posição horizontal dentro do cone naquela altura
-    const offset = aleatorio(-1, 1) * half;
-    const xPct = 50 + offset;
-    const xNorm = xPct / 100;
+    // Meia-largura REAL da árvore naquela altura (com margem de segurança)
+    const halfFrac = meiaLarguraFracArvore(yFrac) * MARGEM;
+    if (halfFrac <= 0.005) continue;
 
-    // Confere distância mínima dos pontos já criados
+    // X sorteado dentro do cone, em fração da largura
+    const offsetFrac = aleatorio(-1, 1) * halfFrac;
+    const xFrac = 0.5 + offsetFrac;
+
+    const px = xFrac * W;
+    const py = yFrac * H;
+
+    // Confere distância mínima dos pontos já colocados
     let muitoPerto = false;
     for (const p of pontos) {
-      const dx = xNorm - p.xNorm;
-      const dy = yNorm - p.yNorm;
-      if (Math.hypot(dx, dy) < MIN_DIST) {
+      if (Math.hypot(px - p.px, py - p.py) < MIN_DIST_PX) {
         muitoPerto = true;
         break;
       }
     }
 
     if (!muitoPerto) {
-      pontos.push({ xPct, yPct, xNorm, yNorm });
+      pontos.push({ px, py, xFrac, yFrac });
     }
   }
 
-  // Embaralha as cores para que nenhuma cor fique concentrada em um lado
-  const coresEmbaralhadas = [];
+  // Embaralha a paleta para distribuir as cores pelo arco-íris inteiro
+  const cores = [];
   for (let i = 0; i < pontos.length; i++) {
-    coresEmbaralhadas.push(PALETA_ARCO_IRIS[i % PALETA_ARCO_IRIS.length]);
+    cores.push(PALETA_ARCO_IRIS[i % PALETA_ARCO_IRIS.length]);
   }
-  for (let i = coresEmbaralhadas.length - 1; i > 0; i--) {
+  for (let i = cores.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [coresEmbaralhadas[i], coresEmbaralhadas[j]] = [coresEmbaralhadas[j], coresEmbaralhadas[i]];
+    [cores[i], cores[j]] = [cores[j], cores[i]];
   }
 
-  // Cria cada elemento .luz com cor e ritmo de piscada independentes
+  // Cria os elementos .luz
   pontos.forEach((pt, idx) => {
-    const corObj = coresEmbaralhadas[idx];
+    const corObj = cores[idx];
     const luz = document.createElement("div");
     luz.className = "luz";
+    if (Math.random() < 0.30) luz.classList.add("luz-grande");
 
-    // Sorteia um dos 3 ritmos de piscada
-    const ritmo = aleatorioInt(1, 3);
-    luz.classList.add("piscar-" + ritmo);
-
-    // Cor via variáveis CSS
+    // Cor base via variáveis CSS
     luz.style.setProperty("--luz-cor", corObj.cor);
     luz.style.setProperty("--luz-escura", corObj.escura);
     luz.style.setProperty("--luz-brilho", corObj.brilho);
 
-    // Posição aleatória espalhada pela árvore
-    luz.style.left = pt.xPct.toFixed(2) + "%";
-    luz.style.top  = pt.yPct.toFixed(2) + "%";
+    // Posição (em % do container) — sempre dentro do cone da árvore
+    luz.style.left = (pt.xFrac * 100).toFixed(3) + "%";
+    luz.style.top  = (pt.yFrac * 100).toFixed(3) + "%";
 
-    // Atraso NEGATIVO + duração aleatória = nunca piscam sincronizadas
-    const duracao = aleatorio(1.15, 2.85);
-    const atraso = -aleatorio(0, 5.0);
-    luz.style.animationDuration = duracao.toFixed(2) + "s";
-    luz.style.animationDelay = atraso.toFixed(2) + "s";
+    // Ritmo de piscada + giro de cor (arco-íris) totalmente independentes
+    const ritmo = aleatorioInt(1, 3);
+    const duracaoPisca = aleatorio(1.15, 2.85);
+    const atrasoPisca = -aleatorio(0, 5.0);
 
-    // Leve variação de escala inicial para parecer mais orgânico
-    const escalaBase = aleatorio(0.86, 1.16);
-    luz.style.width  = (13 * escalaBase).toFixed(1) + "px";
-    luz.style.height = (13 * escalaBase).toFixed(1) + "px";
+    const duracaoCor = aleatorio(9, 17);
+    const atrasoCor = -aleatorio(0, 12);
+
+    luz.style.animation =
+      `piscarArco${ritmo} ${duracaoPisca.toFixed(2)}s ease-in-out ` +
+      `${atrasoPisca.toFixed(2)}s infinite, ` +
+      `corArcoIris ${duracaoCor.toFixed(2)}s linear ` +
+      `${atrasoCor.toFixed(2)}s infinite`;
 
     container.appendChild(luz);
   });
 }
 
 /* ============================================================
-   3. ÁRVORE REALISTA — folhas de pinheiro + neve (canvas)
+   3. ÁRVORE REALISTA — galhos, agulhas, pinhas, frutinhas,
+      tronco com casca e neve (tudo em canvas)
    ============================================================ */
 let canvasArvore = null;
 let arvoreResizeTimer = null;
+
+// Contadores de detalhes por redesenho
+let _pinhasDesenhadas = 0;
+let _frutinhasDesenhadas = 0;
+const MAX_PINHAS = 16;
+const MAX_FRUTINHAS = 12;
 
 function inicializarArvore() {
   canvasArvore = $("#canvas-arvore");
@@ -1108,185 +1183,393 @@ function desenharArvore() {
   ctx.clearRect(0, 0, w, h);
 
   const cx = w / 2;
-  const treeTopY    = h * 0.15;
-  const treeBottomY = h * 0.86;
-  const baseWidth   = w * 0.90;
+  const treeTopY = h * GEOM.TOPO;
+  const treeBottomY = h * GEOM.BASE;
+  const baseHalf = (w * GEOM.LARGURA_BASE) / 2;
 
-  // --- 1. Tronco ---
+  _pinhasDesenhadas = 0;
+  _frutinhasDesenhadas = 0;
+
+  // 1) Massa escura interna da copa (dá profundidade entre os galhos)
+  desenharMassaInterna(ctx, cx, treeTopY, treeBottomY, baseHalf);
+
+  // 2) Tronco (com casca e raízes)
   desenharTronco(ctx, cx, treeBottomY, h, w);
 
-  // --- 2. Camadas de galhos (de baixo para cima) ---
-  const numTiers = 16;
+  // 3) Galhos com raminhos, agulhas, neve, pinhas e frutinhas
+  const numTiers = 20;
 
   for (let tier = 0; tier < numTiers; tier++) {
-    const tierT = tier / (numTiers - 1);
+    const tierT = tier / (numTiers - 1); // 0 = base, 1 = topo
     const tierY = treeBottomY - tierT * (treeBottomY - treeTopY);
-    const tierWidth = baseWidth * (1 - tierT * 0.88);
-    const halfWidth = tierWidth / 2;
+    const tierHalf = baseHalf * (1 - tierT * 0.88);
+    const numBranches = 5 + Math.floor((1 - tierT) * 5);
 
-    const numBranches = 5 + Math.floor((1 - tierT) * 6);
+    // Galhos dos dois lados
+    for (let side = -1; side <= 1; side += 2) {
+      for (let i = 0; i < numBranches; i++) {
+        const t = (i + 1) / numBranches;
+        const baseX = cx + side * tierHalf * 0.04;
+        const baseY = tierY - 5 + Math.random() * 7;
 
-    // Galhos do lado esquerdo
-    for (let i = 0; i < numBranches; i++) {
-      const t = (i + 1) / numBranches;
-      const tipX = cx - halfWidth * (0.15 + 0.85 * t);
-      const tipY = tierY + 10 + i * 2.5 + Math.random() * 9;
-      const baseX = cx - halfWidth * 0.05;
-      const baseY = tierY - 4 + Math.random() * 8;
-      desenharGalho(ctx, baseX, baseY, tipX, tipY, tierT);
+        const tipX = cx + side * tierHalf * (0.18 + 0.82 * t) * aleatorio(0.94, 1.03);
+        // Galhos pendem levemente para baixo nas pontas
+        const tipY = tierY + 9 + i * 2.2 + Math.random() * 9 + t * tierHalf * 0.10;
+
+        desenharGalho(ctx, baseX, baseY, tipX, tipY, tierT);
+      }
     }
 
-    // Galhos do lado direito
-    for (let i = 0; i < numBranches; i++) {
-      const t = (i + 1) / numBranches;
-      const tipX = cx + halfWidth * (0.15 + 0.85 * t);
-      const tipY = tierY + 10 + i * 2.5 + Math.random() * 9;
-      const baseX = cx + halfWidth * 0.05;
-      const baseY = tierY - 4 + Math.random() * 8;
-      desenharGalho(ctx, baseX, baseY, tipX, tipY, tierT);
-    }
-
-    // Galho central
-    if (tierT < 0.88) {
-      const cTipX = cx + (Math.random() - 0.5) * halfWidth * 0.42;
-      const cTipY = tierY + 18 + Math.random() * 16;
-      desenharGalho(ctx, cx, tierY - 6, cTipX, cTipY, tierT);
+    // Galho central (preenche o meio)
+    if (tierT < 0.90) {
+      const cTipX = cx + (Math.random() - 0.5) * tierHalf * 0.42;
+      const cTipY = tierY + 16 + Math.random() * 16;
+      desenharGalho(ctx, cx, tierY - 5, cTipX, cTipY, tierT);
     }
   }
 
-  // --- 3. Líder no topo ---
-  for (let i = 0; i < 3; i++) {
+  // 4) Líderes no topo (onde a estrela se apoia)
+  for (let i = 0; i < 4; i++) {
     const spread = 10 + i * 5;
-    const baseY = treeTopY + 22 + i * 10;
+    const baseY = treeTopY + 24 + i * 9;
     desenharGalho(ctx, cx, baseY, cx - spread, baseY - 8, 1);
     desenharGalho(ctx, cx, baseY, cx + spread, baseY - 8, 1);
   }
-  desenharGalho(ctx, cx, treeTopY + 26, cx, treeTopY - 4, 1);
+  desenharGalho(ctx, cx, treeTopY + 30, cx, treeTopY - 4, 1);
 
-  // --- 4. Neve acumulada na base ---
+  // 5) Luz quente vinda da estrela (dá brilho à copa)
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const luzEstrela = ctx.createRadialGradient(
+    cx, treeTopY + 24, 0,
+    cx, treeTopY + 24, w * 0.58
+  );
+  luzEstrela.addColorStop(0,    "rgba(255, 226, 130, 0.20)");
+  luzEstrela.addColorStop(0.35, "rgba(255, 205, 95, 0.075)");
+  luzEstrela.addColorStop(1,    "rgba(255, 205, 95, 0)");
+  ctx.fillStyle = luzEstrela;
+  ctx.fillRect(0, 0, w, h);
+  ctx.restore();
+
+  // 6) Neve acumulada na base (por cima do tronco)
   desenharNeveBase(ctx, cx, h, w);
 }
 
-/* --- Trônco --- */
-function desenharTronco(ctx, cx, bottomY, h, w) {
-  const trunkWidth = w * 0.095;
-  const trunkTop = bottomY - h * 0.02;
-  const trunkBottom = h * 0.97;
+/* --- Massa interna (cone escuro) --- */
+function desenharMassaInterna(ctx, cx, treeTopY, treeBottomY, baseHalf) {
+  const grad = ctx.createLinearGradient(0, treeTopY, 0, treeBottomY);
+  grad.addColorStop(0,    "rgba(18, 62, 30, 0.55)");
+  grad.addColorStop(0.35, "rgba(14, 52, 26, 0.72)");
+  grad.addColorStop(0.75, "rgba(10, 42, 20, 0.82)");
+  grad.addColorStop(1,    "rgba(6, 30, 14, 0.90)");
 
-  const grad = ctx.createLinearGradient(
-    cx - trunkWidth / 2, 0,
-    cx + trunkWidth / 2, 0
-  );
-  grad.addColorStop(0,    "#150b05");
-  grad.addColorStop(0.25, "#3a2415");
-  grad.addColorStop(0.5,  "#6a4525");
-  grad.addColorStop(0.75, "#3a2415");
-  grad.addColorStop(1,    "#150b05");
-
-  ctx.fillStyle = grad;
+  ctx.save();
   ctx.beginPath();
-  ctx.moveTo(cx - trunkWidth / 2, trunkBottom);
-  ctx.lineTo(cx - trunkWidth / 2 * 0.85, trunkTop);
-  ctx.lineTo(cx + trunkWidth / 2 * 0.85, trunkTop);
-  ctx.lineTo(cx + trunkWidth / 2, trunkBottom);
+  ctx.moveTo(cx - baseHalf * 0.10, treeTopY + 2);
+  ctx.lineTo(cx + baseHalf * 0.10, treeTopY + 2);
+  ctx.lineTo(cx + baseHalf * 0.86, treeBottomY);
+  ctx.lineTo(cx - baseHalf * 0.86, treeBottomY);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Sombra central para volume
+  ctx.beginPath();
+  ctx.moveTo(cx - baseHalf * 0.06, treeTopY + (treeBottomY - treeTopY) * 0.06);
+  ctx.lineTo(cx + baseHalf * 0.06, treeTopY + (treeBottomY - treeTopY) * 0.06);
+  ctx.lineTo(cx + baseHalf * 0.52, treeBottomY);
+  ctx.lineTo(cx - baseHalf * 0.52, treeBottomY);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(4, 22, 10, 0.35)";
+  ctx.fill();
+  ctx.restore();
+}
+
+/* --- Tronco detalhado --- */
+function desenharTronco(ctx, cx, bottomY, h, w) {
+  const trunkTop = bottomY - h * 0.015;
+  const trunkBottom = h * 0.965;
+  const topHalf = w * 0.036;
+  const bottomHalf = w * 0.058; // raízes mais largas
+
+  const grad = ctx.createLinearGradient(cx - bottomHalf, 0, cx + bottomHalf, 0);
+  grad.addColorStop(0,    "#120a04");
+  grad.addColorStop(0.22, "#2f1d10");
+  grad.addColorStop(0.48, "#5c3a1e");
+  grad.addColorStop(0.72, "#2f1d10");
+  grad.addColorStop(1,    "#120a04");
+
+  ctx.beginPath();
+  ctx.moveTo(cx - bottomHalf, trunkBottom);
+  ctx.quadraticCurveTo(cx - bottomHalf * 0.72, trunkBottom - 12, cx - topHalf, trunkTop);
+  ctx.lineTo(cx + topHalf, trunkTop);
+  ctx.quadraticCurveTo(cx + bottomHalf * 0.72, trunkBottom - 12, cx + bottomHalf, trunkBottom);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Sulcos de casca
+  ctx.strokeStyle = "rgba(15, 8, 3, 0.55)";
+  for (let i = 0; i < 9; i++) {
+    const t = i / 8;
+    const x = cx + (t - 0.5) * (topHalf + bottomHalf) * 0.95;
+    const y0 = trunkTop + 2 + Math.random() * 4;
+    const y1 = trunkBottom - 2;
+    ctx.lineWidth = 0.7 + Math.random() * 0.9;
+    ctx.beginPath();
+    ctx.moveTo(x, y0);
+    ctx.bezierCurveTo(
+      x + (Math.random() - 0.5) * 6, (y0 + y1) / 2,
+      x + (Math.random() - 0.5) * 8, (y0 + y1) / 2 + 10,
+      x + (Math.random() - 0.5) * 5, y1
+    );
+    ctx.stroke();
+  }
+
+  // Realce de luz (lado direito)
+  const luzGrad = ctx.createLinearGradient(cx, 0, cx + bottomHalf, 0);
+  luzGrad.addColorStop(0,   "rgba(255, 210, 120, 0)");
+  luzGrad.addColorStop(0.6, "rgba(255, 210, 120, 0.14)");
+  luzGrad.addColorStop(1,   "rgba(255, 210, 120, 0.02)");
+  ctx.fillStyle = luzGrad;
+  ctx.beginPath();
+  ctx.moveTo(cx + topHalf * 0.15, trunkTop);
+  ctx.lineTo(cx + topHalf, trunkTop);
+  ctx.quadraticCurveTo(cx + bottomHalf * 0.72, trunkBottom - 12, cx + bottomHalf, trunkBottom);
+  ctx.lineTo(cx + bottomHalf * 0.45, trunkBottom);
   ctx.closePath();
   ctx.fill();
 
-  // Textura de casca
-  ctx.strokeStyle = "rgba(20, 10, 5, 0.45)";
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 7; i++) {
-    const tx = cx + (i - 3) * (trunkWidth / 8);
-    ctx.beginPath();
-    ctx.moveTo(tx, trunkTop + 4);
-    ctx.lineTo(tx + (Math.random() - 0.5) * 4, trunkBottom);
-    ctx.stroke();
-  }
+  // Neve no ombro das raízes
+  ctx.fillStyle = "rgba(240, 248, 255, 0.9)";
+  ctx.beginPath();
+  ctx.ellipse(cx - bottomHalf * 0.35, trunkBottom - 6, bottomHalf * 0.55, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(cx + bottomHalf * 0.40, trunkBottom - 4, bottomHalf * 0.42, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
 }
 
-/* --- Um galho com agulhas + neve --- */
+/* --- Galho com raminhos, agulhas, neve e detalhes --- */
 function desenharGalho(ctx, x1, y1, x2, y2, tierT) {
   const dx = x2 - x1;
   const dy = y2 - y1;
-  const len = Math.sqrt(dx * dx + dy * dy);
-  const angle = Math.atan2(dy, dx);
+  const len = Math.hypot(dx, dy);
+  if (len < 4) return;
+  const ang = Math.atan2(dy, dx);
 
-  // Galho principal
-  ctx.strokeStyle = "rgba(45, 30, 18, 0.78)";
-  ctx.lineWidth = 2.1;
   ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2, y2);
-  ctx.stroke();
 
-  // Agulhas de pinheiro
-  const numAgulhas = Math.max(12, Math.floor(len * 0.58));
+  // Galho principal em 3 segmentos (espessura diminui para a ponta)
+  const segs = 3;
+  for (let s = 0; s < segs; s++) {
+    const t0 = s / segs;
+    const t1 = (s + 1) / segs;
+    ctx.beginPath();
+    ctx.moveTo(x1 + dx * t0, y1 + dy * t0);
+    ctx.lineTo(x1 + dx * t1, y1 + dy * t1);
+    ctx.lineWidth = Math.max(0.9, 2.6 - s * 0.55);
+    ctx.strokeStyle = `rgba(${52 - s * 6}, ${34 - s * 4}, ${20 - s * 2}, ${(0.86 - s * 0.09).toFixed(2)})`;
+    ctx.stroke();
+  }
 
-  for (let i = 0; i < numAgulhas; i++) {
-    const t = i / numAgulhas;
+  // Raminhos secundários
+  const nSub = len > 48 ? 3 : 2;
+  for (let i = 0; i < nSub; i++) {
+    const t = 0.38 + i * (0.5 / nSub) + Math.random() * 0.08;
+    const sx = x1 + dx * t;
+    const sy = y1 + dy * t;
+    const lado = (i % 2 === 0) ? 1 : -1;
+    const subAng = ang + lado * aleatorio(0.55, 0.95);
+    const subLen = len * aleatorio(0.26, 0.42);
+    const ex = sx + Math.cos(subAng) * subLen;
+    const ey = sy + Math.sin(subAng) * subLen + subLen * 0.08;
+
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(ex, ey);
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = "rgba(48, 31, 18, 0.75)";
+    ctx.stroke();
+
+    desenharAgulhas(ctx, sx, sy, ex, ey, tierT, 0.85);
+    desenharNeveNoGalho(ctx, sx, sy, ex, ey, 0.85);
+  }
+
+  // Agulhas e neve do galho principal
+  desenharAgulhas(ctx, x1, y1, x2, y2, tierT, 1.0);
+  desenharNeveNoGalho(ctx, x1, y1, x2, y2, 1.0);
+
+  // Pinha pendurada (rara)
+  if (_pinhasDesenhadas < MAX_PINHAS && Math.random() < 0.030) {
+    const tt = aleatorio(0.45, 0.85);
+    const px = x1 + dx * tt;
+    const py = y1 + dy * tt + 8;
+    desenharPinha(ctx, px, py, aleatorio(5.5, 8.5), aleatorio(-0.5, 0.5));
+    _pinhasDesenhadas++;
+  }
+
+  // Frutinhas vermelhas (raras)
+  if (_frutinhasDesenhadas < MAX_FRUTINHAS && Math.random() < 0.018) {
+    const tt = aleatorio(0.4, 0.8);
+    const px = x1 + dx * tt;
+    const py = y1 + dy * tt - 6;
+    desenharFrutinhas(ctx, px, py, 6);
+    _frutinhasDesenhadas++;
+  }
+}
+
+/* --- Agulhas de pinheiro individuais --- */
+function desenharAgulhas(ctx, x1, y1, x2, y2, tierT, densidade) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 3) return;
+  const ang = Math.atan2(dy, dx);
+  const perp = ang + Math.PI / 2;
+
+  const num = Math.max(4, Math.floor(len * 0.55 * densidade));
+
+  for (let i = 0; i < num; i++) {
+    const t = (i + 0.5) / num;
     const px = x1 + dx * t;
     const py = y1 + dy * t;
 
-    const perp = angle + Math.PI / 2;
-    const side = i % 2 === 0 ? 1 : -1;
-    const jitter = (Math.random() - 0.5) * 0.9;
-    const needleAngle = perp + side * (Math.PI * 0.35) + jitter;
+    const lado = (i % 2 === 0) ? 1 : -1;
+    const jitter = aleatorio(-0.45, 0.45);
+    const needleAng = perp + lado * aleatorio(0.65, 1.15) + jitter;
 
-    const lenFactor = Math.sin(t * Math.PI) * 0.5 + 0.5;
-    const needleLen = (5.5 + Math.random() * 6.5) * lenFactor;
+    const fatorLen = Math.sin(Math.min(1, t * 1.15) * Math.PI) * 0.55 + 0.6;
+    const needleLen = aleatorio(5, 11) * fatorLen * (len > 30 ? 1 : 0.8);
 
-    const nx = px + Math.cos(needleAngle) * needleLen;
-    const ny = py + Math.sin(needleAngle) * needleLen;
+    const nx = px + Math.cos(needleAng) * needleLen;
+    const ny = py + Math.sin(needleAng) * needleLen;
 
-    const baseShade = 0.3 + tierT * 0.4 + Math.random() * 0.3;
-    const r = Math.floor(15 + baseShade * 35 + Math.random() * 12);
-    const g = Math.floor(50 + baseShade * 80 + Math.random() * 20);
-    const b = Math.floor(15 + baseShade * 25 + Math.random() * 12);
+    const brilho = 0.30 + tierT * 0.34 + Math.random() * 0.30;
+    const r = Math.round(12 + brilho * 34 + Math.random() * 12);
+    const g = Math.round(46 + brilho * 78 + Math.random() * 22);
+    const b = Math.round(14 + brilho * 24 + Math.random() * 12);
 
-    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.88)`;
-    ctx.lineWidth = 0.75 + Math.random() * 0.65;
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(0.78 + Math.random() * 0.2).toFixed(2)})`;
+    ctx.lineWidth = 0.7 + Math.random() * 0.7;
     ctx.beginPath();
     ctx.moveTo(px, py);
     ctx.lineTo(nx, ny);
     ctx.stroke();
+
+    // Agulha "com geada" ocasional
+    if (Math.random() < 0.06) {
+      ctx.strokeStyle = "rgba(220, 240, 255, 0.75)";
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(nx, ny);
+      ctx.stroke();
+    }
   }
 
-  // Neve acumulada no topo do galho
-  let snowDir = angle - Math.PI / 2;
-  if (Math.sin(snowDir) > 0) snowDir += Math.PI;
+  // Broto mais claro na ponta (parte de cima da árvore)
+  if (tierT > 0.4) {
+    const angTopo = ang + aleatorio(-0.25, 0.25);
+    ctx.strokeStyle = "rgba(90, 150, 70, 0.85)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 + Math.cos(angTopo) * 7, y2 + Math.sin(angTopo) * 7);
+    ctx.stroke();
+  }
+}
 
-  const snowOffset = 3.2;
-  const numSnow = Math.floor(len * 0.34);
+/* --- Neve acumulada sobre o galho --- */
+function desenharNeveNoGalho(ctx, x1, y1, x2, y2, fator) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 6) return;
+  const ang = Math.atan2(dy, dx);
 
-  for (let i = 0; i < numSnow; i++) {
-    if (Math.random() < 0.35) continue;
+  let dirNeve = ang - Math.PI / 2;
+  if (Math.sin(dirNeve) > 0) dirNeve += Math.PI; // aponta para cima
+
+  const num = Math.floor(len * 0.42 * fator);
+  const offset = 3.4;
+
+  for (let i = 0; i < num; i++) {
+    if (Math.random() < 0.32) continue;
 
     const t = Math.random();
-    const px = x1 + dx * t + Math.cos(snowDir) * snowOffset;
-    const py = y1 + dy * t + Math.sin(snowDir) * snowOffset;
+    const px = x1 + dx * t + Math.cos(dirNeve) * offset + aleatorio(-2.5, 2.5);
+    const py = y1 + dy * t + Math.sin(dirNeve) * offset + aleatorio(-1.5, 1.5);
+    const r = aleatorio(1.4, 3.2) * fator;
 
-    const snowSize = 1.6 + Math.random() * 2.7;
-
-    ctx.fillStyle = `rgba(248, 252, 255, ${0.75 + Math.random() * 0.25})`;
+    // Sombra azulada (volume)
+    ctx.fillStyle = "rgba(170, 196, 228, 0.45)";
     ctx.beginPath();
-    ctx.arc(
-      px + (Math.random() - 0.5) * 5,
-      py + (Math.random() - 0.5) * 3,
-      snowSize, 0, Math.PI * 2
-    );
+    ctx.arc(px, py + r * 0.55, r * 0.9, 0, Math.PI * 2);
     ctx.fill();
 
-    if (Math.random() < 0.5) {
-      ctx.fillStyle = `rgba(190, 210, 240, ${0.3 + Math.random() * 0.2})`;
+    // Neve
+    ctx.fillStyle = `rgba(250, 253, 255, ${(0.78 + Math.random() * 0.22).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(px, py, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/* --- Pinha detalhada --- */
+function desenharPinha(ctx, x, y, size, ang) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(ang);
+
+  const grad = ctx.createLinearGradient(0, -size, 0, size);
+  grad.addColorStop(0,    "#6b4726");
+  grad.addColorStop(0.55, "#4a2f17");
+  grad.addColorStop(1,    "#2e1c0d");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, size * 0.58, size, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Escamas
+  for (let i = -2; i <= 2; i++) {
+    const yy = i * size * 0.32;
+    for (let j = -1; j <= 1; j++) {
+      const xx = j * size * 0.28 + ((i % 2 === 0) ? 0 : size * 0.14);
+
       ctx.beginPath();
-      ctx.arc(
-        px + (Math.random() - 0.5) * 4,
-        py + snowSize * 0.6,
-        snowSize * 0.7, 0, Math.PI * 2
-      );
-      ctx.fill();
+      ctx.arc(xx, yy, size * 0.24, Math.PI * 0.1, Math.PI * 0.9);
+      ctx.strokeStyle = "rgba(20, 12, 5, 0.55)";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(xx, yy - 0.8, size * 0.20, Math.PI * 0.15, Math.PI * 0.85);
+      ctx.strokeStyle = "rgba(180, 140, 90, 0.35)";
+      ctx.stroke();
     }
+  }
+
+  ctx.restore();
+}
+
+/* --- Frutinhas vermelhas (cachecóis de Natal) --- */
+function desenharFrutinhas(ctx, x, y, raio) {
+  const qtd = 3 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < qtd; i++) {
+    const bx = x + aleatorio(-raio, raio);
+    const by = y + aleatorio(-raio, raio);
+    const r = aleatorio(1.4, 2.6);
+
+    const g = ctx.createRadialGradient(bx - r * 0.3, by - r * 0.3, 0.2, bx, by, r);
+    g.addColorStop(0,    "#ff9a9a");
+    g.addColorStop(0.45, "#e02424");
+    g.addColorStop(1,    "#7c0d0d");
+
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(bx, by, r, 0, Math.PI * 2);
+    ctx.fill();
   }
 }
 
@@ -1627,11 +1910,11 @@ function configurarPresentes() {
 /* ============================================================
    8. MÚSICA — JINGLE BELLS TOCADA NO PIANO (Web Audio API)
       Síntese realista de piano:
-      - PeriodicWave com 24 harmônicos (timbre de corda percutida)
-      - 3 osciladores por nota (uníssono levemente desafinado + corpo)
-      - Filtro passa-baixa dinâmico que fecha conforme a nota decai
-      - Ruído curtinho de martelo na batida
-      - Reverb acústico suave gerado por convolução
+      - PeriodicWave com 24 harmônicos
+      - 3 osciladores por nota (uníssono desafinado + sub-corda)
+      - Filtro passa-baixa dinâmico fechando conforme decai
+      - Ruído de martelo na batida
+      - Reverb acústico por convolução
       - Acompanhamento de mão esquerda (baixo + acordes)
    ============================================================ */
 let contextoAudio = null;
@@ -1639,11 +1922,10 @@ let musicaTocando = false;
 let nosAgendados = [];
 let loopMusicaId = null;
 
-// Barramento do piano (master -> filtro -> dry + reverb)
 let pianoEntrada = null;
 let pianoMaster = null;
+let ondaPiano = null;
 
-// Notas expandidas (inclui oitava grave C3–B3 para o acompanhamento)
 const NOTAS = {
   "G2": 98.00,  "A2": 110.00, "B2": 123.47,
   "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61,
@@ -1654,7 +1936,6 @@ const NOTAS = {
   "G5": 783.99, "A5": 880.00
 };
 
-// Melodia principal de Jingle Bells (mão direita)
 const MELODIA_JINGLE = [
   ["E5", 1], ["E5", 1], ["E5", 2],
   ["E5", 1], ["E5", 1], ["E5", 2],
@@ -1664,47 +1945,37 @@ const MELODIA_JINGLE = [
   ["E5", 1], ["D5", 1], ["D5", 1], ["E5", 1], ["D5", 2], ["G5", 2]
 ];
 
-// Acompanhamento de piano (mão esquerda: baixos e arpejos suaves)
-// [tempoNoCompasso, nota, duracao, volumeRelativo]
+// Acompanhamento de piano (mão esquerda)
 const ACOMPANHAMENTO_JINGLE = [
-  // Compasso 1–2 (E E E | E E E) -> Dó maior
   [0,  "C3", 1.8, 0.065], [0.5, "G3", 1.2, 0.045],
   [2,  "C3", 1.8, 0.060], [2.5, "E3", 1.2, 0.045],
   [4,  "C3", 1.8, 0.065], [4.5, "G3", 1.2, 0.045],
   [6,  "C3", 1.8, 0.060], [6.5, "E3", 1.2, 0.045],
 
-  // Compasso 3 (E G C D E) -> Dó -> Sol
   [8,  "C3", 1.6, 0.065], [8.5, "G3", 1.2, 0.045],
   [10, "G3", 1.6, 0.062], [10.5, "B3", 1.2, 0.045],
   [11, "D4", 1.8, 0.042],
 
-  // Compasso 4–5 (F F F F | F E E E E) -> Fá maior / Dó maior
   [12, "F3", 1.8, 0.065], [12.5, "A3", 1.2, 0.048],
   [14, "F3", 1.6, 0.060], [14.5, "C4", 1.2, 0.045],
   [16, "C3", 1.8, 0.065], [16.5, "G3", 1.2, 0.045],
   [18, "C3", 1.8, 0.060], [18.5, "E3", 1.2, 0.045],
 
-  // Compasso 6 (E D D E) -> Dó -> Sol7
   [20, "C3", 1.6, 0.065], [20.5, "G3", 1.2, 0.045],
   [22, "G3", 1.6, 0.062], [22.5, "B3", 1.2, 0.045],
   [23, "F3", 1.6, 0.050],
 
-  // Compasso 7 (D G) -> Sol7 -> Dó (resolução)
   [24, "G3", 2.0, 0.065], [24.5, "B3", 1.4, 0.046],
   [26, "D4", 2.0, 0.046],
   [28, "C3", 2.4, 0.068], [28.4, "E3", 1.8, 0.048],
   [28.8, "G3", 1.8, 0.046], [29.2, "C4", 2.2, 0.048]
 ];
 
-// Onda periódica de piano (harmônicos decaindo naturalmente)
-let ondaPiano = null;
-
 function criarOndaPiano(ctxAudio) {
   const numHarmonicos = 24;
   const real = new Float32Array(numHarmonicos + 1);
   const imag = new Float32Array(numHarmonicos + 1);
 
-  // Perfil harmônico de piano acústico (mais rico nos médios-graves)
   for (let k = 1; k <= numHarmonicos; k++) {
     let amp;
     if (k === 1) amp = 1.00;
@@ -1717,14 +1988,12 @@ function criarOndaPiano(ctxAudio) {
     else if (k === 8) amp = 0.064;
     else amp = 0.62 / Math.pow(k, 1.65);
 
-    // Alterna levemente a fase/paridade para suavizar o ataque
     imag[k] = amp * (k % 2 === 0 ? 0.92 : 1.0);
   }
 
   return ctxAudio.createPeriodicWave(real, imag, { disableNormalization: false });
 }
 
-// Gera um impulso de reverb acústico suave (2.2s)
 function criarReverbPiano(ctxAudio) {
   const taxa = ctxAudio.sampleRate;
   const duracao = 2.2;
@@ -1735,11 +2004,9 @@ function criarReverbPiano(ctxAudio) {
     const dados = buffer.getChannelData(canal);
     for (let i = 0; i < comprimento; i++) {
       const t = i / comprimento;
-      // Decaimento exponencial natural + primeiras reflexões
       const envelope = Math.pow(1 - t, 2.7);
       dados[i] = (Math.random() * 2 - 1) * envelope * 0.55;
     }
-    // Pequenas reflexões iniciais de sala
     const reflexos = canal === 0
       ? [[0.022, 0.35], [0.049, 0.24], [0.081, 0.16]]
       : [[0.027, 0.33], [0.055, 0.22], [0.089, 0.15]];
@@ -1758,17 +2025,14 @@ function configurarCadeiaPiano() {
   pianoEntrada = contextoAudio.createGain();
   pianoEntrada.gain.value = 1.0;
 
-  // Filtro de corpo do piano (aquece o timbre)
   const filtroCorpo = contextoAudio.createBiquadFilter();
   filtroCorpo.type = "lowpass";
   filtroCorpo.frequency.value = 7200;
   filtroCorpo.Q.value = 0.55;
 
-  // Saída seca (som direto)
   const ganhoSeco = contextoAudio.createGain();
   ganhoSeco.gain.value = 0.84;
 
-  // Saída com reverb (sala aconchegante)
   const ganhoReverb = contextoAudio.createGain();
   ganhoReverb.gain.value = 0.28;
 
@@ -1791,7 +2055,6 @@ function configurarCadeiaPiano() {
   }
 }
 
-// Ruído curtinho de martelo da tecla do piano
 function tocarMarteloPiano(inicio, volume) {
   const duracao = 0.018;
   const taxa = contextoAudio.sampleRate;
@@ -1825,11 +2088,9 @@ function tocarMarteloPiano(inicio, volume) {
   nosAgendados.push({ oscs: [fonte], gains: [gain] });
 }
 
-// Toca uma nota no piano com múltiplos osciladores + envelope acústico
 function tocarNotaPiano(freq, inicio, duracao, volume) {
   const tempoTotal = Math.max(duracao * 1.55, 1.85);
 
-  // 3 osciladores (uníssono desafinado + sub-corda fundamental)
   const osc1 = contextoAudio.createOscillator();
   const osc2 = contextoAudio.createOscillator();
   const osc3 = contextoAudio.createOscillator();
@@ -1842,7 +2103,6 @@ function tocarNotaPiano(freq, inicio, duracao, volume) {
   osc2.frequency.setValueAtTime(freq, inicio);
   osc3.frequency.setValueAtTime(freq, inicio);
 
-  // Leve desafinação entre "cordas" do piano (cria batimento quente)
   osc1.detune.setValueAtTime(-2.2, inicio);
   osc2.detune.setValueAtTime(+3.0, inicio);
   osc3.detune.setValueAtTime(0, inicio);
@@ -1854,7 +2114,6 @@ function tocarNotaPiano(freq, inicio, duracao, volume) {
   g2.gain.value = 0.38;
   g3.gain.value = 0.26;
 
-  // Filtro dinâmico: abre na batida e escurece conforme decai
   const filtroNota = contextoAudio.createBiquadFilter();
   filtroNota.type = "lowpass";
   const freqAberta = Math.min(Math.max(freq * 8.5, 1800), 5600);
@@ -1866,7 +2125,6 @@ function tocarNotaPiano(freq, inicio, duracao, volume) {
     inicio + Math.max(duracao * 1.15, 0.85)
   );
 
-  // Envelope principal do piano (ataque rápido + decaimento longo)
   const env = contextoAudio.createGain();
   env.gain.setValueAtTime(0.0001, inicio);
   env.gain.linearRampToValueAtTime(volume, inicio + 0.011);
@@ -1894,14 +2152,13 @@ function tocarNotaPiano(freq, inicio, duracao, volume) {
     filtro: filtroNota
   });
 
-  // Martelo curtinho na batida da tecla
   tocarMarteloPiano(inicio, volume);
 }
 
 function agendarMelodia(inicioEm) {
   const tempoBase = 0.42;
 
-  // Agenda melodia (mão direita)
+  // Melodia (mão direita)
   let tempo = inicioEm;
   for (const [nota, dur] of MELODIA_JINGLE) {
     const freq = NOTAS[nota];
@@ -1911,7 +2168,7 @@ function agendarMelodia(inicioEm) {
     tempo += duracaoSeg;
   }
 
-  // Agenda acompanhamento de piano (mão esquerda)
+  // Acompanhamento (mão esquerda)
   for (const [batida, nota, dur, vol] of ACOMPANHAMENTO_JINGLE) {
     const freq = NOTAS[nota];
     if (!freq) continue;
