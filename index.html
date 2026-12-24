@@ -1120,7 +1120,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
   const randInt = (min, max) => Math.floor(rand(min, max + 1));
   const pick    = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const clamp   = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const lerp    = (a, b, t) => a + (b - a) * t;
 
   function getLayerCanvas(name) {
     return document.querySelector(`canvas[data-layer="${name}"]`);
@@ -1184,9 +1183,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
      ========================================================== */
   const state = {
     paused: false,
-    mouse: { x: 0.5, y: 0.5 },
-    musicPlaying: false,
-    dpr: Math.min(window.devicePixelRatio || 1, 2)
+    mouse: { x: 0.5, y: 0.5 }
   };
 
   /* ==========================================================
@@ -2010,7 +2007,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
   })();
 
   /* ==========================================================
-     PIANO SYNTH — reserva automática
+     PIANO — reserva automática (Jingle Bells)
      ========================================================== */
   const Piano = (() => {
     let audioCtx = null;
@@ -2296,7 +2293,14 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
   })();
 
   /* ==========================================================
-     MUSIC — música principal (musica.mp3) com fallback ao Piano
+     MUSIC — musica.mp3 (principal) com fallback ao Piano
+     Estratégia:
+       1) Tenta autoplay ao carregar (pode ser bloqueado pelo browser)
+       2) Se bloqueado, aguarda o primeiro toque para iniciar
+       3) Se musica.mp3 falhar (404 / arquivo corrompido / formato
+          inválido), usa Piano automaticamente
+       4) Botão ♪ pausa/retoma; depois de pausar manualmente,
+          não reinicia automaticamente com toques na página
      ========================================================== */
   const Music = (() => {
     const audio = new Audio('musica.mp3');
@@ -2304,77 +2308,81 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
     audio.preload = 'auto';
     audio.volume = 0.85;
 
-    let audioCtx = null;
-    let source = null;
-    let analyser = null;
-    let dataArray = null;
-
     let playing = false;
     let useFile = false;
-    let triedFile = false;
-    let bassSmooth = 0;
+    let userPaused = false;
+    let gestureListenersAttached = false;
+    let currentPlayPromise = null;
 
-    function setupAudio() {
-      if (audioCtx) return;
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-        source = audioCtx.createMediaElementSource(audio);
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.75;
-        source.connect(analyser);
-        analyser.connect(audioCtx.destination);
-        dataArray = new Uint8Array(analyser.frequencyBinCount);
-      } catch (e) {
-        console.warn('Music: analisador indisponível', e);
-      }
+    // Diagnóstico no console
+    audio.addEventListener('canplaythrough', () => {
+      console.log('🎵 [Music] musica.mp3 carregada e pronta para tocar.');
+    }, { once: true });
+
+    audio.addEventListener('error', () => {
+      const err = audio.error;
+      console.error('🎵 [Music] ERRO ao carregar musica.mp3:', err ? {
+        code: err.code,
+        message: err.message,
+        explicacao: {
+          1: 'MEDIA_ERR_ABORTED (carregamento abortado)',
+          2: 'MEDIA_ERR_NETWORK (erro de rede)',
+          3: 'MEDIA_ERR_DECODE (arquivo corrompido / não decodifica)',
+          4: 'MEDIA_ERR_SRC_NOT_SUPPORTED (formato não suportado)'
+        }[err.code] || 'desconhecido'
+      } : 'sem detalhes');
+    });
+
+    audio.addEventListener('playing', () => {
+      console.log('🎵 [Music] música tocando agora.');
+    });
+
+    function syncUI() {
+      const btn = document.getElementById('musicToggle');
+      if (!btn) return;
+      btn.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
 
-    function startFile() {
-      setupAudio();
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audio.play().then(() => {
+    function tryPlayFile() {
+      if (currentPlayPromise) return currentPlayPromise;
+      currentPlayPromise = audio.play().then(() => {
+        currentPlayPromise = null;
         useFile = true;
         playing = true;
+        userPaused = false;
+        syncUI();
+        console.log('🎵 [Music] musica.mp3 iniciada.');
         return true;
-      }).catch(() => {
-        useFile = false;
-        playing = false;
+      }).catch(err => {
+        currentPlayPromise = null;
+        console.warn('🎵 [Music] play() rejeitado:', err && err.name, '-', err && err.message);
         return false;
       });
+      return currentPlayPromise;
     }
 
     function startPiano() {
       try { Piano.start(); } catch (_) {}
       useFile = false;
       playing = true;
+      userPaused = false;
+      syncUI();
+      console.log('🎵 [Music] musica.mp3 não pôde tocar — usando piano de reserva.');
     }
 
     function start() {
-      if (playing) return;
-      if (!triedFile) {
-        triedFile = true;
-        startFile().then(ok => {
-          if (!ok) startPiano();
-          syncUI();
-        });
-        return;
-      }
-      if (useFile) {
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        audio.play()
-          .then(() => { playing = true; syncUI(); })
-          .catch(() => { startPiano(); syncUI(); });
-      } else {
-        startPiano();
-        syncUI();
-      }
+      if (playing) return Promise.resolve(true);
+      return tryPlayFile().then(ok => {
+        if (!ok) startPiano();
+        detachGestureListeners();
+        return ok;
+      });
     }
 
     function stop() {
       if (!playing) return;
+      userPaused = true;
       if (useFile) {
         try { audio.pause(); } catch (_) {}
       } else {
@@ -2384,46 +2392,61 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
       syncUI();
     }
 
-    function syncUI() {
-      const btn = document.getElementById('musicToggle');
-      if (!btn) return;
-      btn.classList.toggle('is-playing', playing);
-      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    }
-
-    function update() {
-      if (!playing) {
-        bassSmooth *= 0.94;
+    /* Listener de "primeiro toque" para desbloquear autoplay */
+    const onGesture = (e) => {
+      // Ignora cliques no botão de música (ele tem handler próprio)
+      if (e && e.target && typeof e.target.closest === 'function' &&
+          e.target.closest('.music-toggle')) {
         return;
       }
-      if (useFile && analyser && dataArray) {
-        analyser.getByteFrequencyData(dataArray);
-        let sum = 0;
-        for (let i = 0; i < 8; i++) sum += dataArray[i];
-        const bass = sum / 8 / 255;
-        bassSmooth = bassSmooth * 0.72 + bass * 0.28;
-      } else {
-        const t = performance.now() * 0.001;
-        bassSmooth = 0.55 + 0.18 * Math.sin(t * 8.2);
+      // Se o usuário pausou manualmente, respeita
+      if (userPaused) return;
+      // Se já está tocando, remove listeners
+      if (playing) {
+        detachGestureListeners();
+        return;
       }
+      // Tenta iniciar imediatamente (dentro do gesto do usuário)
+      const result = tryPlayFile();
+      result.then(ok => {
+        if (!ok) startPiano();
+        detachGestureListeners();
+      });
+    };
+
+    function attachGestureListeners() {
+      if (gestureListenersAttached) return;
+      gestureListenersAttached = true;
+      document.addEventListener('pointerdown', onGesture, { passive: true });
+      document.addEventListener('touchstart',  onGesture, { passive: true });
+      document.addEventListener('click',       onGesture, { passive: true });
+      document.addEventListener('keydown',     onGesture, { passive: true });
+      console.log('🎵 [Music] aguardando interação do usuário (autoplay bloqueado pelo navegador).');
     }
 
-    // Se o arquivo der erro no meio da reprodução, cai no piano
-    audio.addEventListener('error', () => {
-      if (!triedFile) return;
-      if (playing && useFile) {
-        useFile = false;
-        startPiano();
-      }
-    });
+    function detachGestureListeners() {
+      if (!gestureListenersAttached) return;
+      gestureListenersAttached = false;
+      document.removeEventListener('pointerdown', onGesture);
+      document.removeEventListener('touchstart',  onGesture);
+      document.removeEventListener('click',       onGesture);
+      document.removeEventListener('keydown',     onGesture);
+    }
 
-    // Log de diagnóstico
-    audio.addEventListener('canplaythrough', () => {
-      console.log('🎵 Music: musica.mp3 carregada e pronta.');
-    }, { once: true });
+    /* Boot: tenta autoplay imediato */
+    function boot() {
+      tryPlayFile().then(ok => {
+        if (ok) {
+          console.log('🎵 [Music] autoplay aceito pelo navegador!');
+          detachGestureListeners();
+        } else {
+          attachGestureListeners();
+        }
+      });
+    }
 
     return {
-      start, stop, update,
+      boot, start, stop,
       isPlaying: () => playing,
       isUsingFile: () => useFile
     };
@@ -2508,7 +2531,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
   })();
 
   /* ==========================================================
-     MUSIC TOGGLE
+     MUSIC TOGGLE — botão ♪
      ========================================================== */
   const MusicToggle = (() => {
     const btn = $('#musicToggle');
@@ -2521,18 +2544,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
         if (Music.isPlaying()) Music.stop();
         else Music.start();
       });
-
-      if (TOCAR_MUSICA) {
-        const activate = () => {
-          if (!Music.isPlaying()) Music.start();
-          document.removeEventListener('click', activate);
-          document.removeEventListener('touchstart', activate);
-          document.removeEventListener('keydown', activate);
-        };
-        document.addEventListener('click', activate, { once: true });
-        document.addEventListener('touchstart', activate, { once: true });
-        document.addEventListener('keydown', activate, { once: true });
-      }
     }
 
     return { init };
@@ -2568,7 +2579,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
       StarField.draw(now);
       Snow.draw(now);
       Fireworks.draw();
-      Music.update();
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -2592,6 +2602,13 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
     MusicToggle.init();
     bindGlobalEvents();
     startRenderLoop();
+
+    // Tenta tocar a música assim que abre a página.
+    // O navegador pode bloquear (autoplay policy) — nesse caso,
+    // o primeiro toque na tela inicia automaticamente.
+    if (TOCAR_MUSICA) {
+      Music.boot();
+    }
 
     console.log(
       `%c🎄 Feliz Natal, ${NOME}! %cFeito com carinho por Thalyson.`,
