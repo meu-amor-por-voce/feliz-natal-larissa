@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Feliz Natal, Larissa ❄️</title>
+<meta name="description" content="Uma mensagem especial de Natal feita com carinho para a Larissa.">
+<meta name="author" content="Thalyson">
+
+<!-- ============================================================
+     ▼▼▼  PERSONALIZAÇÃO  ▼▼▼
+     ============================================================ -->
+<script>
+  window.CONFIG = {
+    NOME_DELA: "Larissa",
+    MENSAGEM_1:
+      "Larissa,\n" +
+      "este primeiro presente é um abraço bem apertado.\n" +
+      "Que o seu Natal seja doce como você,\n" +
+      "e que a sua alegria contagie quem estiver por perto. 🎄❤️",
+    MENSAGEM_2:
+      "Este segundo presente é um pedido:\n" +
+      "que o ano que vem te traga tudo o que você sonha,\n" +
+      "que cada plano dê certo,\n" +
+      "e que eu possa estar ao seu lado pra ver tudo acontecer. ✨",
+    MENSAGEM_3:
+      "Larissa,\n" +
+      "você é o meu presente favorito,\n" +
+      "todos os dias do ano. 🎁❤️",
+    ASSINATURA: "Com todo o meu amor,\nThalyson",
+    TOCAR_MUSICA: true
+  };
+</script>
+<!-- ▲▲▲ FIM DA PERSONALIZAÇÃO ▲▲▲ -->
+
+<style>
+/* ============================================================
+   1. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --azul-noite:      #050914;
+  --azul-profundo:   #0a1428;
+  --azul-meio:       #13294b;
+  --dourado:         #f5c842;
+  --dourado-claro:   #ffe680;
+  --branco-gelo:     #e8f0ff;
+  --branco-suave:    #c9d6ee;
+  --fonte-titulo: 'Georgia', 'Times New Roman', serif;
+  --fonte-corpo:  'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: var(--azul-noite);
+  color: var(--branco-gelo);
+  font-family: var(--fonte-corpo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% -20%, #1a3a6b 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 110%, #0d2a1a 0%, transparent 60%),
+    linear-gradient(180deg,
+      #020510 0%,
+      #050914 25%,
+      #0a1428 60%,
+      #102542 100%);
+  background-attachment: fixed;
+}
+
+/* ============================================================
+   2. CANVAS FULL-SCREEN
+   ============================================================ */
+#canvas-fundo,
+#canvas-neve,
+#canvas-fogos {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: block;
+}
+
+#canvas-fundo  { z-index: 1; }
+#canvas-neve   { z-index: 5; }
+#canvas-fogos  { z-index: 8; }
+
+/* ============================================================
+   3. WRAPPER DE CONTEÚDO
+   ============================================================ */
+.conteudo {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 900px;
+  padding: 40px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 48px;
+}
+
+/* ============================================================
+   4. CABEÇALHO
+   ============================================================ */
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: flutuarEntrada 2.2s cubic-bezier(.22,.9,.28,1) both;
+}
+
+.saudacao {
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--branco-suave);
+  font-weight: 500;
+  opacity: 0.85;
+  padding-left: 0.35em;
+}
+
+.titulo-principal {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-align: center;
+  background: linear-gradient(180deg,
+    #fff9e0 0%,
+    var(--dourado-claro) 35%,
+    var(--dourado) 65%,
+    #c9a030 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(245, 200, 66, 0.55))
+          drop-shadow(0 0 44px rgba(245, 200, 66, 0.25));
+  animation: brilharTitulo 4s ease-in-out infinite;
+}
+
+.titulo-principal .emoji {
+  -webkit-text-fill-color: initial;
+  color: initial;
+  font-size: 0.85em;
+  filter: drop-shadow(0 0 14px rgba(255,255,255,0.7));
+  display: inline-block;
+  animation: balancarLeve 3.5s ease-in-out infinite;
+}
+
+.linha-dourada {
+  width: min(280px, 70vw);
+  height: 2px;
+  border: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--dourado) 20%,
+    var(--dourado-claro) 50%,
+    var(--dourado) 80%,
+    transparent 100%);
+  box-shadow: 0 0 12px rgba(245,200,66,0.7);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   5. ÁRVORE DE NATAL (agora: canvas realista + estrela + luzes)
+   ============================================================ */
+.cena-arvore {
+  position: relative;
+  width: 340px;
+  max-width: 88vw;
+  height: 420px;
+  margin: 8px auto 0;
+  animation: flutuarEntrada 2.4s 0.3s cubic-bezier(.22,.9,.28,1) both;
+  filter: drop-shadow(0 12px 40px rgba(0,0,0,0.55));
+}
+
+/* Canvas onde a árvore é desenhada (folhas + neve + tronco) */
+#canvas-arvore {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+
+/* Brilho quente atrás da árvore */
+.cena-arvore::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 460px;
+  height: 460px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle,
+    rgba(245, 200, 66, 0.18) 0%,
+    rgba(245, 200, 66, 0.06) 35%,
+    transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: pulsarLuz 4s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* Estrela no topo */
+.estrela-topo {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 72px;
+  z-index: 4;
+  animation: girarEstrela 8s linear infinite,
+             pulsarEstrela 2.4s ease-in-out infinite;
+}
+
+.estrela-topo svg { width: 100%; height: 100%; display: block; }
+
+.estrela-topo svg path {
+  fill: var(--dourado-claro);
+  filter: drop-shadow(0 0 12px var(--dourado))
+          drop-shadow(0 0 28px rgba(245,200,66,0.6));
+}
+
+/* Luzes coloridas (posicionadas via JS) */
+.luzes-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.luz {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: piscarLuz 1.6s ease-in-out infinite;
+}
+
+.luz.vermelha {
+  background: radial-gradient(circle, #fff 0%, #ff4545 40%, #b71c1c 100%);
+  box-shadow: 0 0 10px #ff4545, 0 0 22px #d92b2b, 0 0 36px rgba(217,43,43,0.5);
+}
+.luz.dourada {
+  background: radial-gradient(circle, #fff 0%, #ffe680 40%, #c9a030 100%);
+  box-shadow: 0 0 10px #ffe680, 0 0 22px #f5c842, 0 0 36px rgba(245,200,66,0.5);
+}
+.luz.azul {
+  background: radial-gradient(circle, #fff 0%, #7fc8ff 40%, #1e6fb8 100%);
+  box-shadow: 0 0 10px #7fc8ff, 0 0 22px #4a9ee0, 0 0 36px rgba(74,158,224,0.5);
+}
+.luz.branca {
+  background: radial-gradient(circle, #fff 0%, #e8f0ff 40%, #b0c4de 100%);
+  box-shadow: 0 0 10px #ffffff, 0 0 22px #e8f0ff, 0 0 36px rgba(232,240,255,0.5);
+}
+
+/* ============================================================
+   6. PRESENTES
+   ============================================================ */
+.cena-presentes {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  min-height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: -6px;
+  animation: flutuarEntrada 2.6s 0.6s cubic-bezier(.22,.9,.28,1) both;
+}
+
+.presente {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+  animation: balancarLeve 5s ease-in-out infinite;
+}
+
+.presente:nth-child(1) { animation-delay: 0.0s; }
+.presente:nth-child(2) { animation-delay: 1.2s; }
+.presente:nth-child(3) { animation-delay: 0.6s; }
+
+.presente:hover { transform: translateY(-10px) scale(1.06); }
+.presente:active { transform: translateY(-4px) scale(0.98); }
+
+.presente .caixa {
+  position: relative;
+  width: 92px;
+  height: 78px;
+  border-radius: 6px;
+  box-shadow:
+    inset -8px -8px 18px rgba(0,0,0,0.35),
+    inset 6px 6px 14px rgba(255,255,255,0.18),
+    0 10px 26px rgba(0,0,0,0.5);
+}
+
+.presente.p1 .caixa { background: linear-gradient(135deg, #d92b2b 0%, #8b1414 100%); }
+.presente.p2 .caixa { background: linear-gradient(135deg, #2a9549 0%, #145a2a 100%); }
+.presente.p3 .caixa { background: linear-gradient(135deg, #4a9ee0 0%, #1e5a8b 100%); }
+
+.presente .tampa {
+  position: absolute;
+  top: -10px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 18px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+}
+.presente.p1 .tampa { background: linear-gradient(180deg, #ff4545 0%, #b71c1c 100%); }
+.presente.p2 .tampa { background: linear-gradient(180deg, #38b85c 0%, #1a7038 100%); }
+.presente.p3 .tampa { background: linear-gradient(180deg, #6cb8f0 0%, #2a72b0 100%); }
+
+/* Neve acumulada em cima do presente */
+.presente::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 2px;
+  right: 2px;
+  height: 12px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.95) 0%,
+    rgba(240,248,255,0.65) 55%,
+    transparent 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  filter: blur(0.8px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.presente .fita-v {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: calc(100% + 10px);
+  background: linear-gradient(180deg,
+    var(--dourado-claro) 0%,
+    var(--dourado) 50%,
+    #b8901e 100%);
+  box-shadow: 0 0 10px rgba(245,200,66,0.55);
+  z-index: 2;
+}
+
+.presente .fita-h {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  transform: translateY(-50%);
+  width: calc(100% + 12px);
+  height: 14px;
+  background: linear-gradient(90deg,
+    var(--dourado-claro) 0%,
+    var(--dourado) 50%,
+    #b8901e 100%);
+  box-shadow: 0 0 10px rgba(245,200,66,0.55);
+  z-index: 2;
+}
+
+.presente .laco {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 20px;
+  z-index: 3;
+}
+.presente .laco::before,
+.presente .laco::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 20px;
+  border-radius: 50% 50% 50% 0;
+  background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
+  box-shadow: 0 0 10px rgba(245,200,66,0.7);
+}
+.presente .laco::before {
+  left: 0;
+  transform: rotate(-15deg);
+  border-radius: 50% 50% 0 50%;
+}
+.presente .laco::after {
+  right: 0;
+  transform: rotate(15deg);
+  border-radius: 50% 50% 50% 0;
+}
+
+.presente .dica {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dourado-claro);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.35s ease;
+  text-shadow: 0 0 8px rgba(245,200,66,0.7);
+  font-weight: 600;
+}
+
+.presente:hover .dica { opacity: 1; }
+
+/* ============================================================
+   7. OVERLAY DA MENSAGEM
+   ============================================================ */
+.overlay-mensagem {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center,
+    rgba(5, 9, 20, 0.82) 0%,
+    rgba(2, 5, 12, 0.96) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.overlay-mensagem.ativa {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cartao-mensagem {
+  position: relative;
+  max-width: 720px;
+  width: 100%;
+  padding: 56px 44px 48px;
+  border-radius: 22px;
+  background: linear-gradient(160deg,
+    rgba(20, 42, 75, 0.92) 0%,
+    rgba(10, 20, 40, 0.95) 100%);
+  border: 1.5px solid rgba(245, 200, 66, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(245, 200, 66, 0.15),
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 90px rgba(245, 200, 66, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: scale(0.86) translateY(30px);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(.22,.9,.28,1) 0.15s,
+              opacity 0.7s ease 0.15s;
+}
+
+.overlay-mensagem.ativa .cartao-mensagem {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.cartao-mensagem::before,
+.cartao-mensagem::after {
+  content: "❄";
+  position: absolute;
+  font-size: 1.2rem;
+  color: var(--dourado);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 8px var(--dourado));
+}
+.cartao-mensagem::before { top: 18px; left: 22px; }
+.cartao-mensagem::after  { bottom: 18px; right: 22px; }
+
+.titulo-cartao {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  color: var(--dourado-claro);
+  margin-bottom: 8px;
+  text-shadow: 0 0 20px rgba(245,200,66,0.55);
+  letter-spacing: 0.02em;
+}
+
+.subtitulo-cartao {
+  font-size: 0.86rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--branco-suave);
+  opacity: 0.7;
+  padding-left: 0.4em;
+  margin-bottom: 30px;
+}
+
+.divisor-cartao {
+  width: 160px;
+  height: 1.5px;
+  margin: 0 auto 30px;
+  background: linear-gradient(90deg,
+    transparent, var(--dourado), transparent);
+  box-shadow: 0 0 10px rgba(245,200,66,0.6);
+}
+
+.texto-cartao {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.05rem, 2.8vw, 1.32rem);
+  line-height: 1.85;
+  color: var(--branco-gelo);
+  white-space: pre-line;
+  text-shadow: 0 0 12px rgba(232, 240, 255, 0.15);
+  margin-bottom: 34px;
+}
+
+.assinatura-cartao {
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--dourado-claro);
+  opacity: 0.92;
+  letter-spacing: 0.04em;
+  white-space: pre-line;
+}
+
+.botao-fechar {
+  margin-top: 34px;
+  padding: 13px 40px;
+  font-size: 0.82rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--azul-noite);
+  background: linear-gradient(135deg,
+    var(--dourado-claro) 0%,
+    var(--dourado) 100%);
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow:
+    0 6px 22px rgba(245, 200, 66, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding-left: calc(40px + 0.28em);
+}
+
+.botao-fechar:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 30px rgba(245, 200, 66, 0.7),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.botao-fechar:active { transform: translateY(0) scale(0.98); }
+
+/* ============================================================
+   8. BOTÃO DE MÚSICA
+   ============================================================ */
+.botao-musica {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 60;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 200, 66, 0.5);
+  background: rgba(10, 20, 40, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--dourado-claro);
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 22px rgba(245, 200, 66, 0.35),
+    inset 0 0 12px rgba(245, 200, 66, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.botao-musica:hover {
+  transform: scale(1.09);
+  box-shadow:
+    0 0 32px rgba(245, 200, 66, 0.7),
+    inset 0 0 16px rgba(245, 200, 66, 0.2);
+}
+
+.botao-musica.tocando {
+  animation: pulsarBotao 1.8s ease-in-out infinite;
+}
+
+/* ============================================================
+   9. RODAPÉ
+   ============================================================ */
+.rodape {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--branco-suave);
+  opacity: 0.55;
+  padding-left: 0.32em;
+  animation: flutuarEntrada 2.8s 0.9s cubic-bezier(.22,.9,.28,1) both;
+}
+
+/* ============================================================
+   10. KEYFRAMES
+   ============================================================ */
+@keyframes flutuarEntrada {
+  0%   { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes brilharTitulo {
+  0%, 100% {
+    filter: drop-shadow(0 0 22px rgba(245,200,66,0.55))
+            drop-shadow(0 0 44px rgba(245,200,66,0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgba(245,200,66,0.9))
+            drop-shadow(0 0 70px rgba(245,200,66,0.5));
+  }
+}
+
+@keyframes balancarLeve {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-4px) rotate(-1.2deg); }
+  75%      { transform: translateY(-2px) rotate(1.2deg); }
+}
+
+@keyframes pulsarLuz {
+  0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes girarEstrela {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes pulsarEstrela {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px var(--dourado))
+            drop-shadow(0 0 28px rgba(245,200,66,0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px var(--dourado-claro))
+            drop-shadow(0 0 50px rgba(245,200,66,0.9));
+  }
+}
+
+@keyframes piscarLuz {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.15); }
+}
+
+@keyframes pulsarBotao {
+  0%, 100% { box-shadow: 0 0 22px rgba(245,200,66,0.35); }
+  50%      { box-shadow: 0 0 40px rgba(245,200,66,0.85); }
+}
+
+/* ============================================================
+   11. RESPONSIVO
+   ============================================================ */
+@media (max-width: 600px) {
+  .conteudo { padding: 28px 18px 70px; gap: 32px; }
+
+  .cena-arvore {
+    width: 280px;
+    height: 360px;
+  }
+  .estrela-topo { width: 56px; height: 56px; }
+
+  .presente .caixa { width: 72px; height: 62px; }
+  .presente .fita-v { width: 12px; }
+  .presente .fita-h { height: 10px; }
+  .presente .laco { width: 24px; height: 16px; }
+  .presente .laco::before,
+  .presente .laco::after { width: 12px; height: 16px; }
+
+  .cena-presentes { gap: 18px; }
+
+  .cartao-mensagem { padding: 40px 24px 34px; }
+  .botao-musica { width: 46px; height: 46px; font-size: 1.15rem; bottom: 18px; right: 18px; }
+}
+
+@media (max-width: 380px) {
+  .cena-presentes { gap: 12px; }
+}
+
+/* ============================================================
+   12. ACESSIBILIDADE
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CANVAS DE FUNDO
+     ============================================================ -->
+<canvas id="canvas-fundo" aria-hidden="true"></canvas>
+<canvas id="canvas-neve"  aria-hidden="true"></canvas>
+<canvas id="canvas-fogos" aria-hidden="true"></canvas>
+
+<!-- ============================================================
+     CONTEÚDO PRINCIPAL
+     ============================================================ -->
+<main class="conteudo">
+
+  <header class="cabecalho">
+    <div class="saudacao">Uma mensagem especial para</div>
+    <h1 class="titulo-principal">
+      <span id="nome-dela">Larissa</span><br>
+      Feliz Natal <span class="emoji">🎄</span>
+    </h1>
+    <hr class="linha-dourada" aria-hidden="true">
+  </header>
+
+  <!-- Árvore realista (desenhada em canvas) + estrela + luzes -->
+  <section class="cena-arvore" aria-label="Árvore de Natal iluminada">
+    <canvas id="canvas-arvore" aria-hidden="true"></canvas>
+
+    <div class="estrela-topo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 5 L61 38 L96 38 L68 58 L79 92 L50 71 L21 92 L32 58 L4 38 L39 38 Z"/>
+      </svg>
+    </div>
+
+    <div class="luzes-container" id="luzes-container" aria-hidden="true"></div>
+  </section>
+
+  <!-- Presentes -->
+  <section class="cena-presentes" aria-label="Presentes de Natal">
+    <div class="presente p1" role="button" tabindex="0"
+         aria-label="Abrir presente vermelho" data-presente="1">
+      <div class="caixa">
+        <div class="tampa"></div>
+        <div class="fita-v"></div>
+        <div class="fita-h"></div>
+      </div>
+      <div class="laco"></div>
+      <div class="dica">clique aqui</div>
+    </div>
+
+    <div class="presente p2" role="button" tabindex="0"
+         aria-label="Abrir presente verde" data-presente="2">
+      <div class="caixa">
+        <div class="tampa"></div>
+        <div class="fita-v"></div>
+        <div class="fita-h"></div>
+      </div>
+      <div class="laco"></div>
+      <div class="dica">clique aqui</div>
+    </div>
+
+    <div class="presente p3" role="button" tabindex="0"
+         aria-label="Abrir presente azul" data-presente="3">
+      <div class="caixa">
+        <div class="tampa"></div>
+        <div class="fita-v"></div>
+        <div class="fita-h"></div>
+      </div>
+      <div class="laco"></div>
+      <div class="dica">clique aqui</div>
+    </div>
+  </section>
+
+  <footer class="rodape">✦ feito com carinho ✦</footer>
+</main>
+
+<!-- ============================================================
+     OVERLAY DA MENSAGEM
+     ============================================================ -->
+<div class="overlay-mensagem" id="overlay-mensagem" role="dialog" aria-modal="true" aria-labelledby="titulo-cartao">
+  <div class="cartao-mensagem">
+    <h2 class="titulo-cartao" id="titulo-cartao">Feliz Natal 🎄</h2>
+    <div class="subtitulo-cartao" id="subtitulo-cartao">para você</div>
+    <div class="divisor-cartao"></div>
+    <p class="texto-cartao" id="texto-cartao"></p>
+    <p class="assinatura-cartao" id="assinatura-cartao"></p>
+    <button class="botao-fechar" id="botao-fechar" type="button">Fechar</button>
+  </div>
+</div>
+
+<button class="botao-musica" id="botao-musica" type="button"
+        aria-label="Ligar ou desligar música">♪</button>
+
+<!-- ============================================================
+     JAVASCRIPT PRINCIPAL
+     ============================================================ -->
+<script>
+"use strict";
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+const $ = (sel) => document.querySelector(sel);
+const aleatorio = (min, max) => Math.random() * (max - min) + min;
+const aleatorioInt = (min, max) => Math.floor(aleatorio(min, max + 1));
+const escolher = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+function prepararCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  canvas.width  = Math.floor(w * dpr);
+  canvas.height = Math.floor(h * dpr);
+  canvas.style.width  = w + "px";
+  canvas.style.height = h + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+/* ============================================================
+   1. APLICAR CONFIG
+   ============================================================ */
+function aplicarConfig() {
+  const cfg = window.CONFIG || {};
+  const nome = (cfg.NOME_DELA || "Meu Amor").trim();
+  $("#nome-dela").textContent = nome;
+  $("#subtitulo-cartao").textContent = "para " + nome;
+  document.title = "Feliz Natal, " + nome + " ❄️";
+}
+
+/* ============================================================
+   2. LUZES DA ÁRVORE
+   ============================================================ */
+function criarLuzesDaArvore() {
+  const container = $("#luzes-container");
+  if (!container) return;
+  const cores = ["vermelha", "dourada", "azul", "branca"];
+
+  // Faixas verticais da árvore (proporção do container)
+  const faixas = [
+    { topo: 0.16, base: 0.38, larg: 0.16, qtd: 5 },
+    { topo: 0.36, base: 0.62, larg: 0.24, qtd: 8 },
+    { topo: 0.58, base: 0.86, larg: 0.32, qtd: 11 }
+  ];
+
+  faixas.forEach((faixa) => {
+    const n = faixa.qtd;
+    for (let k = 0; k < n; k++) {
+      const t = n === 1 ? 0.5 : k / (n - 1);
+      const y = (faixa.topo + (faixa.base - faixa.topo) * (k / n)) * 100;
+      const xPct = 50 + (t - 0.5) * 2 * faixa.larg * 100;
+      const luz = document.createElement("div");
+      luz.className = "luz " + escolher(cores);
+      luz.style.left = xPct + "%";
+      luz.style.top  = y + "%";
+      luz.style.animationDelay = (Math.random() * 2).toFixed(2) + "s";
+      luz.style.animationDuration = aleatorio(1.2, 2.4).toFixed(2) + "s";
+      container.appendChild(luz);
+    }
+  });
+}
+
+/* ============================================================
+   3. ÁRVORE REALISTA — folhas de pinheiro + neve (canvas)
+   ============================================================ */
+let canvasArvore = null;
+let arvoreResizeTimer = null;
+
+function inicializarArvore() {
+  canvasArvore = $("#canvas-arvore");
+  if (!canvasArvore) return;
+
+  const tentarDesenhar = (attempt) => {
+    const w = canvasArvore.offsetWidth;
+    const h = canvasArvore.offsetHeight;
+    if (w < 10 || h < 10) {
+      if ((attempt || 0) < 25) {
+        setTimeout(() => tentarDesenhar((attempt || 0) + 1), 60);
+      }
+      return;
+    }
+    desenharArvore();
+  };
+
+  tentarDesenhar(0);
+
+  window.addEventListener("resize", () => {
+    clearTimeout(arvoreResizeTimer);
+    arvoreResizeTimer = setTimeout(desenharArvore, 280);
+  });
+}
+
+function desenharArvore() {
+  const canvas = canvasArvore;
+  if (!canvas) return;
+
+  const w = canvas.offsetWidth;
+  const h = canvas.offsetHeight;
+  if (w < 10 || h < 10) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width  = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w / 2;
+  const treeTopY    = h * 0.14;
+  const treeBottomY = h * 0.86;
+  const baseWidth   = w * 0.90;
+
+  // --- 1. Tronco ---
+  desenharTronco(ctx, cx, treeBottomY, h, w);
+
+  // --- 2. Camadas de galhos (de baixo para cima → topo fica por cima) ---
+  const numTiers = 14;
+
+  for (let tier = 0; tier < numTiers; tier++) {
+    const tierT = tier / (numTiers - 1);           // 0 = base, 1 = topo
+    const tierY = treeBottomY - tierT * (treeBottomY - treeTopY);
+    const tierWidth = baseWidth * (1 - tierT * 0.88);
+    const halfWidth = tierWidth / 2;
+
+    const numBranches = 4 + Math.floor((1 - tierT) * 6);
+
+    // Galhos do lado esquerdo
+    for (let i = 0; i < numBranches; i++) {
+      const t = (i + 1) / numBranches;
+      const tipX = cx - halfWidth * (0.15 + 0.85 * t);
+      const tipY = tierY + 8 + i * 2 + Math.random() * 8;
+      const baseX = cx - halfWidth * 0.05;
+      const baseY = tierY - 4 + Math.random() * 8;
+      desenharGalho(ctx, baseX, baseY, tipX, tipY, tierT);
+    }
+
+    // Galhos do lado direito (espelhado)
+    for (let i = 0; i < numBranches; i++) {
+      const t = (i + 1) / numBranches;
+      const tipX = cx + halfWidth * (0.15 + 0.85 * t);
+      const tipY = tierY + 8 + i * 2 + Math.random() * 8;
+      const baseX = cx + halfWidth * 0.05;
+      const baseY = tierY - 4 + Math.random() * 8;
+      desenharGalho(ctx, baseX, baseY, tipX, tipY, tierT);
+    }
+
+    // Galho central (preenche o meio)
+    if (tierT < 0.88) {
+      const cTipX = cx + (Math.random() - 0.5) * halfWidth * 0.4;
+      const cTipY = tierY + 15 + Math.random() * 15;
+      desenharGalho(ctx, cx, tierY - 6, cTipX, cTipY, tierT);
+    }
+  }
+
+  // --- 3. "Líder" no topo (conecta visualmente à estrela) ---
+  for (let i = 0; i < 3; i++) {
+    const spread = 8 + i * 4;
+    const baseY = treeTopY + 18 + i * 8;
+    desenharGalho(ctx, cx, baseY, cx - spread, baseY - 6, 1);
+    desenharGalho(ctx, cx, baseY, cx + spread, baseY - 6, 1);
+  }
+  desenharGalho(ctx, cx, treeTopY + 22, cx, treeTopY - 4, 1);
+
+  // --- 4. Neve acumulada na base ---
+  desenharNeveBase(ctx, cx, h, w);
+}
+
+/* --- Trônco --- */
+function desenharTronco(ctx, cx, bottomY, h, w) {
+  const trunkWidth = w * 0.09;
+  const trunkTop = bottomY - h * 0.02;
+  const trunkBottom = h * 0.97;
+
+  const grad = ctx.createLinearGradient(
+    cx - trunkWidth / 2, 0,
+    cx + trunkWidth / 2, 0
+  );
+  grad.addColorStop(0,    "#150b05");
+  grad.addColorStop(0.25, "#3a2415");
+  grad.addColorStop(0.5,  "#6a4525");
+  grad.addColorStop(0.75, "#3a2415");
+  grad.addColorStop(1,    "#150b05");
+
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(cx - trunkWidth / 2, trunkBottom);
+  ctx.lineTo(cx - trunkWidth / 2 * 0.85, trunkTop);
+  ctx.lineTo(cx + trunkWidth / 2 * 0.85, trunkTop);
+  ctx.lineTo(cx + trunkWidth / 2, trunkBottom);
+  ctx.closePath();
+  ctx.fill();
+
+  // Textura de casca
+  ctx.strokeStyle = "rgba(20, 10, 5, 0.45)";
+  ctx.lineWidth = 0.8;
+  for (let i = 0; i < 6; i++) {
+    const tx = cx + (i - 2.5) * (trunkWidth / 7);
+    ctx.beginPath();
+    ctx.moveTo(tx, trunkTop + 3);
+    ctx.lineTo(tx + (Math.random() - 0.5) * 3, trunkBottom);
+    ctx.stroke();
+  }
+}
+
+/* --- Um galho com agulhas + neve --- */
+function desenharGalho(ctx, x1, y1, x2, y2, tierT) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.sqrt(dx * dx + dy * dy);
+  const angle = Math.atan2(dy, dx);
+
+  // Galho principal (marrom escuro)
+  ctx.strokeStyle = "rgba(45, 30, 18, 0.75)";
+  ctx.lineWidth = 1.8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+
+  // ---- Agulhas de pinheiro ----
+  const numAgulhas = Math.max(10, Math.floor(len * 0.6));
+
+  for (let i = 0; i < numAgulhas; i++) {
+    const t = i / numAgulhas;
+    const px = x1 + dx * t;
+    const py = y1 + dy * t;
+
+    const perp = angle + Math.PI / 2;
+    const side = i % 2 === 0 ? 1 : -1;
+    const jitter = (Math.random() - 0.5) * 0.9;
+    const needleAngle = perp + side * (Math.PI * 0.35) + jitter;
+
+    const lenFactor = Math.sin(t * Math.PI) * 0.5 + 0.5;
+    const needleLen = (5 + Math.random() * 6) * lenFactor;
+
+    const nx = px + Math.cos(needleAngle) * needleLen;
+    const ny = py + Math.sin(needleAngle) * needleLen;
+
+    // Verde natural com variação; topo um pouco mais claro (broto novo)
+    const baseShade = 0.3 + tierT * 0.4 + Math.random() * 0.3;
+    const r = Math.floor(15 + baseShade * 35 + Math.random() * 12);
+    const g = Math.floor(50 + baseShade * 80 + Math.random() * 20);
+    const b = Math.floor(15 + baseShade * 25 + Math.random() * 12);
+
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.88)`;
+    ctx.lineWidth = 0.7 + Math.random() * 0.6;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(nx, ny);
+    ctx.stroke();
+  }
+
+  // ---- Neve acumulada no "topo" do galho ----
+  let snowDir = angle - Math.PI / 2;
+  if (Math.sin(snowDir) > 0) snowDir += Math.PI; // garante que aponta "para cima"
+
+  const snowOffset = 3;
+  const numSnow = Math.floor(len * 0.35);
+
+  for (let i = 0; i < numSnow; i++) {
+    if (Math.random() < 0.35) continue; // neve irregular
+
+    const t = Math.random();
+    const px = x1 + dx * t + Math.cos(snowDir) * snowOffset;
+    const py = y1 + dy * t + Math.sin(snowDir) * snowOffset;
+
+    const snowSize = 1.5 + Math.random() * 2.5;
+
+    ctx.fillStyle = `rgba(248, 252, 255, ${0.75 + Math.random() * 0.25})`;
+    ctx.beginPath();
+    ctx.arc(
+      px + (Math.random() - 0.5) * 5,
+      py + (Math.random() - 0.5) * 3,
+      snowSize, 0, Math.PI * 2
+    );
+    ctx.fill();
+
+    // Sombrinha azulada embaixo → dá volume à neve
+    if (Math.random() < 0.5) {
+      ctx.fillStyle = `rgba(190, 210, 240, ${0.3 + Math.random() * 0.2})`;
+      ctx.beginPath();
+      ctx.arc(
+        px + (Math.random() - 0.5) * 4,
+        py + snowSize * 0.6,
+        snowSize * 0.7, 0, Math.PI * 2
+      );
+      ctx.fill();
+    }
+  }
+}
+
+/* --- Neve irregular na base --- */
+function desenharNeveBase(ctx, cx, h, w) {
+  const baseY = h * 0.92;
+  const baseWidth = w * 0.95;
+
+  // Sombra suave sob a neve
+  ctx.fillStyle = "rgba(120, 150, 190, 0.35)";
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY + 15, baseWidth * 0.55, h * 0.05, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Montes de neve (camada de baixo)
+  for (let i = 0; i < 12; i++) {
+    const t = i / 11;
+    const x = cx + (t - 0.5) * baseWidth * 0.9;
+    const moundW = w * (0.10 + Math.random() * 0.05);
+    const moundH = h * (0.05 + Math.random() * 0.03);
+    const y = baseY + Math.sin(i * 1.3) * h * 0.015;
+
+    const grad = ctx.createLinearGradient(0, y - moundH, 0, y + moundH);
+    grad.addColorStop(0,   "rgba(255, 255, 255, 0.98)");
+    grad.addColorStop(0.6, "rgba(235, 245, 255, 0.92)");
+    grad.addColorStop(1,   "rgba(180, 205, 235, 0.60)");
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(x, y, moundW, moundH, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Brilhos/realces (camada de cima, menor e mais branca)
+  for (let i = 0; i < 8; i++) {
+    const t = i / 7;
+    const x = cx + (t - 0.5) * baseWidth * 0.7;
+    const moundW = w * (0.06 + Math.random() * 0.04);
+    const moundH = h * (0.025 + Math.random() * 0.02);
+    const y = baseY - h * 0.01 + Math.sin(i * 2) * h * 0.01;
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+    ctx.beginPath();
+    ctx.ellipse(x, y, moundW, moundH, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Pontinhos cintilantes
+  for (let i = 0; i < 30; i++) {
+    const x = cx + (Math.random() - 0.5) * baseWidth * 0.8;
+    const y = baseY - Math.random() * h * 0.04;
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.5 + Math.random() * 0.5})`;
+    ctx.beginPath();
+    ctx.arc(x, y, 0.5 + Math.random() * 1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/* ============================================================
+   4. ESTRELAS + AURORA
+   ============================================================ */
+let estrelas = [];
+
+function initEstrelas() {
+  const canvas = $("#canvas-fundo");
+  const { ctx, w, h } = prepararCanvas(canvas);
+  const qtdEstrelas = Math.floor((w * h) / 6000);
+  estrelas = [];
+  for (let i = 0; i < qtdEstrelas; i++) {
+    estrelas.push({
+      x: Math.random() * w,
+      y: Math.random() * h * 0.9,
+      r: aleatorio(0.3, 1.8),
+      brilho: aleatorio(0.3, 1.0),
+      velBrilho: aleatorio(0.002, 0.008),
+      fase: Math.random() * Math.PI * 2
+    });
+  }
+
+  function desenharEstrelas(tempo) {
+    ctx.clearRect(0, 0, w, h);
+
+    const t = tempo * 0.0002;
+    const aur1 = ctx.createRadialGradient(
+      w * (0.3 + 0.15 * Math.sin(t)),
+      h * (0.15 + 0.05 * Math.cos(t * 1.3)),
+      0,
+      w * 0.35, h * 0.25, w * 0.6
+    );
+    aur1.addColorStop(0, "rgba(60, 140, 220, 0.10)");
+    aur1.addColorStop(1, "rgba(60, 140, 220, 0)");
+    ctx.fillStyle = aur1;
+    ctx.fillRect(0, 0, w, h);
+
+    const aur2 = ctx.createRadialGradient(
+      w * (0.72 + 0.10 * Math.cos(t * 0.8)),
+      h * (0.85 + 0.06 * Math.sin(t * 1.1)),
+      0,
+      w * 0.75, h * 0.9, w * 0.55
+    );
+    aur2.addColorStop(0, "rgba(80, 200, 130, 0.09)");
+    aur2.addColorStop(1, "rgba(80, 200, 130, 0)");
+    ctx.fillStyle = aur2;
+    ctx.fillRect(0, 0, w, h);
+
+    for (const s of estrelas) {
+      const twinkle = 0.55 + 0.45 * Math.sin(tempo * s.velBrilho * 3 + s.fase);
+      const alpha = s.brilho * twinkle;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+      ctx.fill();
+
+      if (s.r > 1.2) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 2.4, 0, Math.PI * 2);
+        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.4);
+        grad.addColorStop(0, `rgba(232, 240, 255, ${(alpha * 0.35).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(232, 240, 255, 0)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+    }
+  }
+
+  function loop(tempo) {
+    desenharEstrelas(tempo);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ============================================================
+   5. NEVE CAINDO (mais realista — tamanhos, vento, brilho)
+   ============================================================ */
+let flocos = [];
+
+function initNeve() {
+  const canvas = $("#canvas-neve");
+  const { ctx, w, h } = prepararCanvas(canvas);
+
+  const qtd = Math.min(280, Math.floor((w * h) / 4500));
+  flocos = [];
+  for (let i = 0; i < qtd; i++) {
+    // 3 categorias de tamanho (dá sensação de profundidade)
+    const roll = Math.random();
+    let r;
+    if (roll < 0.55)      r = aleatorio(0.5, 1.6);  // pequenos (longe)
+    else if (roll < 0.85) r = aleatorio(1.6, 3.0);  // médios
+    else                  r = aleatorio(3.0, 4.6);  // grandes (perto)
+
+    flocos.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r,
+      velY: r * 0.35 + aleatorio(0.2, 0.7),
+      deriva: aleatorio(-0.5, 0.5),
+      fase: Math.random() * Math.PI * 2,
+      velFase: aleatorio(0.0005, 0.0015),
+      sway: aleatorio(0.15, 0.6)
+    });
+  }
+
+  function atualizarNeve(tempo) {
+    ctx.clearRect(0, 0, w, h);
+
+    // Vento suave global
+    const wind = Math.sin(tempo * 0.0003) * 0.4;
+
+    for (const f of flocos) {
+      f.y += f.velY;
+      f.x += f.deriva + wind + Math.sin(tempo * f.velFase + f.fase) * f.sway;
+
+      if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+      if (f.x > w + 20) f.x = -20;
+      if (f.x < -20)    f.x = w + 20;
+
+      const alpha = 0.85 * (0.65 + 0.35 * Math.sin(tempo * 0.001 + f.fase));
+
+      // Floco principal (gradiente radial → parece "macio")
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+      grad.addColorStop(0,   `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+      grad.addColorStop(0.7, `rgba(240, 248, 255, ${(alpha * 0.8).toFixed(3)})`);
+      grad.addColorStop(1,   `rgba(220, 235, 255, 0)`);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Halo para flocos maiores (sensação de brilho)
+      if (f.r > 2) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 3, 0, Math.PI * 2);
+        const glow = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3);
+        glow.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.25).toFixed(3)})`);
+        glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = glow;
+        ctx.fill();
+      }
+    }
+  }
+
+  function loop(tempo) {
+    atualizarNeve(tempo);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ============================================================
+   6. FOGOS DE ARTIFÍCIO
+   ============================================================ */
+let particulasFogos = [];
+let canvasFogos, ctxFogos, wFogos, hFogos;
+
+function initFogos() {
+  canvasFogos = $("#canvas-fogos");
+  const prep = prepararCanvas(canvasFogos);
+  ctxFogos = prep.ctx;
+  wFogos = prep.w;
+  hFogos = prep.h;
+
+  function loop() {
+    ctxFogos.globalCompositeOperation = "destination-out";
+    ctxFogos.fillStyle = "rgba(0, 0, 0, 0.14)";
+    ctxFogos.fillRect(0, 0, wFogos, hFogos);
+    ctxFogos.globalCompositeOperation = "lighter";
+
+    for (let i = particulasFogos.length - 1; i >= 0; i--) {
+      const p = particulasFogos[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.grav;
+      p.vx *= 0.985;
+      p.vy *= 0.985;
+      p.vida -= 1;
+      p.alfa = Math.max(0, p.vida / p.vidaMax);
+      if (p.vida <= 0) {
+        particulasFogos.splice(i, 1);
+        continue;
+      }
+
+      ctxFogos.beginPath();
+      ctxFogos.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctxFogos.fillStyle = `hsla(${p.matiz}, 100%, 65%, ${p.alfa.toFixed(3)})`;
+      ctxFogos.fill();
+
+      ctxFogos.beginPath();
+      ctxFogos.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+      const grad = ctxFogos.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+      grad.addColorStop(0, `hsla(${p.matiz}, 100%, 65%, ${(p.alfa * 0.35).toFixed(3)})`);
+      grad.addColorStop(1, `hsla(${p.matiz}, 100%, 65%, 0)`);
+      ctxFogos.fillStyle = grad;
+      ctxFogos.fill();
+    }
+
+    if (Math.random() < 0.004) dispararFogo();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  setTimeout(dispararFogo, 2000);
+}
+
+function dispararFogo(xAlvo, yAlvo) {
+  if (!ctxFogos) return;
+  const x = xAlvo ?? aleatorio(wFogos * 0.15, wFogos * 0.85);
+  const y = yAlvo ?? aleatorio(hFogos * 0.12, hFogos * 0.42);
+  const paletas = [
+    [0, 30, 45],
+    [120, 150, 180],
+    [200, 220, 260],
+    [320, 340, 360],
+    [45, 55, 60]
+  ];
+  const paleta = escolher(paletas);
+  const qtd = aleatorioInt(60, 110);
+  for (let i = 0; i < qtd; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const vel = aleatorio(1.5, 6.5);
+    particulasFogos.push({
+      x, y,
+      vx: Math.cos(ang) * vel,
+      vy: Math.sin(ang) * vel,
+      grav: 0.028,
+      r: aleatorio(0.6, 1.8),
+      vida: aleatorioInt(50, 90),
+      vidaMax: 90,
+      alfa: 1,
+      matiz: escolher(paleta) + aleatorio(-15, 15)
+    });
+  }
+}
+
+/* ============================================================
+   7. INTERAÇÃO — PRESENTES
+   ============================================================ */
+function configurarPresentes() {
+  const presentes = document.querySelectorAll(".presente");
+  const overlay = $("#overlay-mensagem");
+  const cfg = window.CONFIG || {};
+
+  function abrir(presente) {
+    const rect = presente.getBoundingClientRect();
+    dispararFogo(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+    const num = presente.getAttribute("data-presente");
+    const mensagens = {
+      "1": cfg.MENSAGEM_1 || "Feliz Natal!",
+      "2": cfg.MENSAGEM_2 || "Feliz Natal!",
+      "3": cfg.MENSAGEM_3 || "Feliz Natal!"
+    };
+
+    $("#texto-cartao").textContent = mensagens[num] || "Feliz Natal!";
+    $("#assinatura-cartao").textContent = cfg.ASSINATURA || "";
+
+    overlay.classList.add("ativa");
+    document.body.style.overflow = "hidden";
+  }
+
+  presentes.forEach((el) => {
+    el.addEventListener("click", () => abrir(el));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrir(el);
+      }
+    });
+  });
+
+  const fechar = () => {
+    overlay.classList.remove("ativa");
+    document.body.style.overflow = "";
+  };
+  $("#botao-fechar").addEventListener("click", fechar);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) fechar();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("ativa")) fechar();
+  });
+}
+
+/* ============================================================
+   8. MÚSICA — Jingle Bells via Web Audio API
+   ============================================================ */
+let contextoAudio = null;
+let musicaTocando = false;
+let nosAgendados = [];
+let loopMusicaId = null;
+
+const NOTAS = {
+  "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23,
+  "G4": 392.00, "A4": 440.00, "B4": 493.88,
+  "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46,
+  "G5": 783.99, "A5": 880.00
+};
+
+const MELODIA_JINGLE = [
+  ["E5", 1], ["E5", 1], ["E5", 2],
+  ["E5", 1], ["E5", 1], ["E5", 2],
+  ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", 0.5], ["E5", 3],
+  ["F5", 1], ["F5", 1], ["F5", 1.5], ["F5", 0.5],
+  ["F5", 1], ["E5", 1], ["E5", 1], ["E5", 0.5], ["E5", 0.5],
+  ["E5", 1], ["D5", 1], ["D5", 1], ["E5", 1], ["D5", 2], ["G5", 2]
+];
+
+function tocarNota(freq, inicio, duracao, volume) {
+  const osc = contextoAudio.createOscillator();
+  const gain = contextoAudio.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(freq, inicio);
+  gain.gain.setValueAtTime(0, inicio);
+  gain.gain.linearRampToValueAtTime(volume, inicio + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, inicio + duracao);
+  osc.connect(gain);
+  gain.connect(contextoAudio.destination);
+  osc.start(inicio);
+  osc.stop(inicio + duracao + 0.05);
+  return { osc, gain };
+}
+
+function agendarMelodia(inicioEm) {
+  let tempo = inicioEm;
+  const tempoBase = 0.42;
+  for (const [nota, dur] of MELODIA_JINGLE) {
+    const freq = NOTAS[nota];
+    if (!freq) { tempo += dur * tempoBase; continue; }
+    const duracao = dur * tempoBase * 0.92;
+    const no = tocarNota(freq, tempo, duracao, 0.14);
+    nosAgendados.push(no);
+    tempo += dur * tempoBase;
+  }
+  return tempo;
+}
+
+function iniciarMusica() {
+  if (musicaTocando) return;
+  try {
+    if (!contextoAudio) {
+      contextoAudio = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (contextoAudio.state === "suspended") {
+      contextoAudio.resume();
+    }
+    musicaTocando = true;
+    const agora = contextoAudio.currentTime + 0.1;
+    const fim = agendarMelodia(agora);
+    const intervaloMs = (fim - agora + 2) * 1000;
+    loopMusicaId = setInterval(() => {
+      if (!musicaTocando) return;
+      const t = contextoAudio.currentTime + 0.1;
+      agendarMelodia(t);
+    }, intervaloMs);
+    $("#botao-musica").classList.add("tocando");
+  } catch (e) {
+    console.warn("Web Audio não disponível:", e);
+  }
+}
+
+function pararMusica() {
+  if (!musicaTocando) return;
+  musicaTocando = false;
+  if (loopMusicaId) { clearInterval(loopMusicaId); loopMusicaId = null; }
+  nosAgendados.forEach(({ osc, gain }) => {
+    try {
+      const agora = contextoAudio.currentTime;
+      gain.gain.cancelScheduledValues(agora);
+      gain.gain.setValueAtTime(gain.gain.value, agora);
+      gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.15);
+      osc.stop(agora + 0.2);
+    } catch (_) { /* ignora */ }
+  });
+  nosAgendados = [];
+  $("#botao-musica").classList.remove("tocando");
+}
+
+function configurarBotaoMusica() {
+  const btn = $("#botao-musica");
+  btn.addEventListener("click", () => {
+    if (musicaTocando) pararMusica();
+    else iniciarMusica();
+  });
+
+  if (window.CONFIG && window.CONFIG.TOCAR_MUSICA) {
+    const iniciarUmaVez = () => {
+      iniciarMusica();
+      document.removeEventListener("click", iniciarUmaVez);
+      document.removeEventListener("touchstart", iniciarUmaVez);
+    };
+    document.addEventListener("click", iniciarUmaVez, { once: false });
+    document.addEventListener("touchstart", iniciarUmaVez, { once: false });
+  }
+}
+
+/* ============================================================
+   9. RESIZE (recalcula canvas full-screen)
+   ============================================================ */
+let resizeDebounce;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeDebounce);
+  resizeDebounce = setTimeout(() => {
+    if ($("#canvas-fundo")) {
+      const prep = prepararCanvas($("#canvas-fundo"));
+      const qtdEstrelas = Math.floor((prep.w * prep.h) / 6000);
+      estrelas = [];
+      for (let i = 0; i < qtdEstrelas; i++) {
+        estrelas.push({
+          x: Math.random() * prep.w,
+          y: Math.random() * prep.h * 0.9,
+          r: aleatorio(0.3, 1.8),
+          brilho: aleatorio(0.3, 1.0),
+          velBrilho: aleatorio(0.002, 0.008),
+          fase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    if ($("#canvas-neve")) {
+      const prep = prepararCanvas($("#canvas-neve"));
+      const qtd = Math.min(280, Math.floor((prep.w * prep.h) / 4500));
+      flocos = [];
+      for (let i = 0; i < qtd; i++) {
+        const roll = Math.random();
+        let r;
+        if (roll < 0.55)      r = aleatorio(0.5, 1.6);
+        else if (roll < 0.85) r = aleatorio(1.6, 3.0);
+        else                  r = aleatorio(3.0, 4.6);
+
+        flocos.push({
+          x: Math.random() * prep.w,
+          y: Math.random() * prep.h,
+          r,
+          velY: r * 0.35 + aleatorio(0.2, 0.7),
+          deriva: aleatorio(-0.5, 0.5),
+          fase: Math.random() * Math.PI * 2,
+          velFase: aleatorio(0.0005, 0.0015),
+          sway: aleatorio(0.15, 0.6)
+        });
+      }
+    }
+    if ($("#canvas-fogos")) {
+      const prep = prepararCanvas($("#canvas-fogos"));
+      ctxFogos = prep.ctx;
+      wFogos = prep.w;
+      hFogos = prep.h;
+      particulasFogos = [];
+    }
+  }, 250);
+});
+
+/* ============================================================
+   10. INICIALIZAÇÃO
+   ============================================================ */
+window.addEventListener("DOMContentLoaded", () => {
+  aplicarConfig();
+  criarLuzesDaArvore();
+  inicializarArvore();   // ← desenha a árvore realista em canvas
+  initEstrelas();
+  initNeve();
+  initFogos();
+  configurarPresentes();
+  configurarBotaoMusica();
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".presente")) return;
+    if (e.target.closest(".botao-musica")) return;
+    dispararFogo(e.clientX, e.clientY);
+  });
+
+  console.log(
+    "%c🎄 Feliz Natal, Larissa! %cFeito com carinho por Thalyson.",
+    "font-size: 20px; color: #f5c842; font-weight: bold;",
+    "font-size: 12px; color: #c9d6ee;"
+  );
+});
+</script>
+</body>
+</html>
