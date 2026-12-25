@@ -565,7 +565,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-/* Cores originais (1-3) */
 .present[data-present="1"] .present-box {
   background: linear-gradient(135deg, #d92b2b 0%, #8b1414 100%);
 }
@@ -575,8 +574,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
 .present[data-present="3"] .present-box {
   background: linear-gradient(135deg, #4a9ee0 0%, #1e5a8b 100%);
 }
-
-/* Cores novas (4-7) */
 .present[data-present="4"] .present-box {
   background: linear-gradient(135deg, #f5c842 0%, #b8901e 100%);
 }
@@ -788,7 +785,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
   font-size: 0.7rem;
 }
 
-/* Halo suave atrás da carta */
 .present--letter::before {
   content: "";
   position: absolute;
@@ -808,7 +804,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
 }
 
 /* ============================================================
-   9. DIÁLOGO DE MENSAGEM (agora rolável)
+   9. DIÁLOGO DE MENSAGEM
    ============================================================ */
 .dialog-overlay {
   position: fixed;
@@ -1401,13 +1397,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
     </div>
   </section>
 
-  <!-- ============================================================
-       7 PRESENTES — fileira 1: 3 originais | fileira 2: carta sozinha
-       fileira 3: 3 novas
-       ============================================================ -->
   <section class="presents-scene" aria-label="Presentes de Natal">
-
-    <!-- Linha 1 — presentes originais -->
     <div class="present-row">
       <button class="present" data-present="1" type="button" aria-label="Abrir presente vermelho">
         <div class="present-box">
@@ -1440,7 +1430,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
       </button>
     </div>
 
-    <!-- Linha 2 — a carta (sozinha, maior, dourada) -->
     <div class="present-row present-row--letter">
       <button class="present present--letter" data-present="4" type="button" aria-label="Abrir a carta">
         <div class="present-box">
@@ -1453,7 +1442,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
       </button>
     </div>
 
-    <!-- Linha 3 — 3 novas -->
     <div class="present-row">
       <button class="present" data-present="5" type="button" aria-label="Abrir presente roxo">
         <div class="present-box">
@@ -1562,7 +1550,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
     '1': CFG.MENSAGEM_1 || 'Feliz Natal!',
     '2': CFG.MENSAGEM_2 || 'Feliz Natal!',
     '3': CFG.MENSAGEM_3 || 'Feliz Natal!',
-    '4': CFG.CARTA     || 'Uma carta pra você.',
+    '4': CFG.CARTA      || 'Uma carta pra você.',
     '5': CFG.MENSAGEM_4 || 'Feliz Natal!',
     '6': CFG.MENSAGEM_5 || 'Feliz Natal!',
     '7': CFG.MENSAGEM_6 || 'Feliz Natal!'
@@ -1611,10 +1599,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
 
     function parseStartDate() {
       const d = new Date(DATA_CONHECIMENTO);
-      if (isNaN(d.getTime())) {
-        console.error('⏱️ [Counter] DATA_CONHECIMENTO inválida:', DATA_CONHECIMENTO);
-        return null;
-      }
+      if (isNaN(d.getTime())) return null;
       return d;
     }
 
@@ -2405,6 +2390,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
 
   /* ==========================================================
      LIGHTS — pisca-pisca de fio enrolado + bolas de Natal
+     ✦ ALTERADO: blink mais rápido e brilho mais forte
      ========================================================== */
   const Lights = (() => {
     let canvas, ctx, W, H, dpr;
@@ -2488,9 +2474,11 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
           x: p.x,
           y: p.y,
           depth,
-          baseSize: 1.35 + depth * 1.55,
+          /* ✦ ligeiramente maior para suportar o halo mais forte */
+          baseSize: 1.45 + depth * 1.65,
           hue: rand(0, 360),
-          period: rand(1.1, 2.4),
+          /* ✦ period mais curto: pisca ~2x mais rápido */
+          period: rand(0.55, 1.25),
           phaseOffset: Math.random(),
           lastCycle: -1
         });
@@ -2647,8 +2635,12 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
       }
     }
 
+    /* ✦ Luzinhas com brilho reforçado (halos maiores + blend aditivo) */
     function drawLights(now) {
       const t = now * 0.001;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
 
       for (const L of lights) {
         const totalCycles = (t / L.period) + L.phaseOffset;
@@ -2658,37 +2650,65 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
         if (cycleIndex !== L.lastCycle) {
           L.lastCycle = cycleIndex;
           if (cycleIndex > 0) {
-            const jump = rand(50, 180);
+            const jump = rand(55, 180);
             const direction = Math.random() < 0.5 ? 1 : -1;
             L.hue = ((L.hue + jump * direction) % 360 + 360) % 360;
           }
         }
 
-        const sine = Math.sin(cyclePos * Math.PI);
-        const brightness = 0.2 + 0.8 * sine;
-        const scale = 0.7 + 0.4 * sine;
+        /* curva um pouco mais "achatada" no pico — fica mais tempo aceso */
+        const raw = Math.sin(cyclePos * Math.PI);
+        const sine = Math.pow(Math.max(raw, 0), 0.75);
+
+        const brightness = 0.25 + 0.75 * sine;
+        const scale = 0.72 + 0.42 * sine;
         const r = L.baseSize * scale;
 
-        ctx.fillStyle = `hsla(${L.hue}, 100%, 60%, ${(brightness * 0.22).toFixed(3)})`;
+        /* Halo externo grande e mais visível */
+        ctx.fillStyle = `hsla(${L.hue}, 100%, 62%, ${(brightness * 0.42).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(L.x, L.y, r * 4.5, 0, Math.PI * 2);
+        ctx.arc(L.x, L.y, r * 6.0, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = `hsla(${L.hue}, 100%, 62%, ${(brightness * 0.5).toFixed(3)})`;
+        /* Halo intermediário mais quente */
+        ctx.fillStyle = `hsla(${L.hue}, 100%, 66%, ${(brightness * 0.78).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(L.x, L.y, r * 2.2, 0, Math.PI * 2);
+        ctx.arc(L.x, L.y, r * 3.0, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = `hsla(${L.hue}, 100%, 68%, ${brightness.toFixed(3)})`;
+        /* Corpo colorido mais claro */
+        ctx.fillStyle = `hsla(${L.hue}, 100%, 74%, ${brightness.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(L.x, L.y, r, 0, Math.PI * 2);
+        ctx.arc(L.x, L.y, r * 1.15, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = `rgba(255, 255, 255, ${(brightness * 0.95).toFixed(3)})`;
+        /* Núcleo branco brilhante */
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, brightness * 1.15).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(L.x - r * 0.15, L.y - r * 0.15, r * 0.5, 0, Math.PI * 2);
+        ctx.arc(L.x - r * 0.12, L.y - r * 0.12, r * 0.62, 0, Math.PI * 2);
         ctx.fill();
+
+        /* Pequeno flare em cruz nos picos mais fortes */
+        if (brightness > 0.85) {
+          const flareLen = r * 5.5;
+          const flareAlpha = (brightness - 0.85) / 0.15;
+          ctx.strokeStyle = `hsla(${L.hue}, 100%, 80%, ${(flareAlpha * 0.55).toFixed(3)})`;
+          ctx.lineWidth = Math.max(0.8, r * 0.35);
+          ctx.lineCap = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(L.x - flareLen, L.y);
+          ctx.lineTo(L.x + flareLen, L.y);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(L.x, L.y - flareLen);
+          ctx.lineTo(L.x, L.y + flareLen);
+          ctx.stroke();
+        }
       }
+
+      ctx.restore();
     }
 
     function update(now) {
@@ -3053,11 +3073,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
     }
 
     audio.addEventListener('error', () => {
-      const err = audio.error;
-      console.error('🎵 [Music] ERRO ao carregar musica.mp3:', err ? {
-        code: err.code,
-        message: err.message
-      } : 'sem detalhes');
+      console.error('🎵 [Music] erro ao carregar musica.mp3');
     });
 
     audio.addEventListener('playing', () => {
@@ -3180,7 +3196,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
   })();
 
   /* ==========================================================
-     DIALOG — aceita título e assinatura personalizados
+     DIALOG
      ========================================================== */
   const Dialog = (() => {
     const overlay = $('#dialogOverlay');
@@ -3201,7 +3217,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
       if (titleEl) titleEl.textContent = opts.title || TITULO_PADRAO;
       subtitle.textContent = 'para ' + NOME;
 
-      // reseta scroll para o topo a cada abertura
       if (card) card.scrollTop = 0;
 
       overlay.classList.add('is-open');
@@ -3239,7 +3254,7 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
   })();
 
   /* ==========================================================
-     PRESENTS UI — mapeia 1-7 para mensagens + assinaturas certas
+     PRESENTS UI
      ========================================================== */
   const Presents = (() => {
     function open(presentEl) {
@@ -3354,12 +3369,6 @@ canvas[data-layer="fireworks"]  { z-index: 8; }
     if (TOCAR_MUSICA) {
       Music.boot();
     }
-
-    console.log(
-      `%c🎄 Feliz Natal, ${NOME}! %cFeito com carinho por Thalyson.`,
-      'font-size: 20px; color: #f5c842; font-weight: bold;',
-      'font-size: 12px; color: #c9d6ee;'
-    );
   }
 
   if (document.readyState === 'loading') {
